@@ -18,7 +18,7 @@ https://100bee.github.io/
 - `/` — **Gravity** (기본): Three.js 중력 씬(구슬이 모이고 → 떨어지고 → `</>` 모양으로 조립되고 → 화면 밖으로 날아감) 뒤에 프로젝트·이력·연락처
 - `/particle/` — **Particle**: 검은 배경의 WebGL2 파티클을 커서가 유체처럼 흩트리고, 섹션마다 파티클 형태가 바뀝니다. 파일 하나(`particle/index.html`)로 동작하며 빌드가 필요 없습니다.
 - `/orbit/` — **Orbit**: 이전 포트폴리오 디자인(흰 배경, 궤도선, 커서로 조립되는 글자)
-- `/shard/` — **Shard**: 화면 전체가 두꺼운 유리 조각으로 갈라져 있고, 큰 조각에 소개를, 나머지 네 조각에 프로젝트를 새깁니다. 조각이나 메뉴를 누르면 유리가 깨지면서 해당 섹션으로 넘어가고(`#about` `#work` `#journey` `#contact` `#itpt` `#lawg` `#gaze` `#chronote`), 프로젝트마다 배경·맡은 역할·동작 흐름·구현·설계 근거·한계를 각 저장소 문서(ITPT 결과 보고서, Lawg·GazeSignal·Chronote README와 docs) 기준으로 자세히 적었습니다. 파일 하나(`shard/index.html`)로 동작하며 빌드가 필요 없고, Three.js 0.169는 jsDelivr에서 불러옵니다. WebGL2가 없거나 `prefers-reduced-motion`이면 같은 배치의 정적 화면을 보여 줍니다.
+- `/shard/` — **Shard**: 화면 전체가 두꺼운 유리 조각으로 갈라져 있고, 큰 조각에 소개를, 나머지 네 조각에 프로젝트를 새깁니다. 유리 뒤에는 페이지 배경과 같은 점 격자와 빛이 깔려 있어, 조각이 그것을 굴절시킵니다(면은 서리 낀 유리, 가장자리는 렌즈처럼 휘고 RGB가 갈라짐). 포인터를 따라 유리 뒤의 빛과 테두리 하이라이트가 움직입니다. 조각이나 메뉴를 누르면 유리가 깨지면서 해당 섹션으로 넘어가고(`#about` `#work` `#journey` `#contact` `#itpt` `#lawg` `#gaze` `#chronote`), 프로젝트마다 배경·맡은 역할·동작 흐름·구현·설계 근거·한계를 각 저장소 문서(ITPT 결과 보고서, Lawg·GazeSignal·Chronote README와 docs) 기준으로 자세히 적었습니다. 파일 하나(`shard/index.html`)로 동작하며 빌드가 필요 없고, Three.js 0.169는 jsDelivr에서 불러옵니다. WebGL2가 없거나 `prefers-reduced-motion`이면 같은 배치의 정적 화면을 보여 줍니다.
 - `/v1/`, `/v3/` — 예전 주소. 각각 `/orbit/`, `/particle/`로 이동합니다.
 
 Gravity 외의 디자인은 검색 노출을 막고(`noindex`) 기본 주소를 canonical로 둡니다.
