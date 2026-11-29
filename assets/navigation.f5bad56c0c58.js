@@ -40,6 +40,13 @@
       if (event.matches) setMenu(false);
     });
   }
+  const designMenu = document.querySelector('.design-menu');
+  if (designMenu) {
+    document.addEventListener('click', (event) => { if (designMenu.open && !designMenu.contains(event.target)) designMenu.open = false; });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && designMenu.open) { designMenu.open = false; designMenu.querySelector('summary').focus(); }
+    });
+  }
   const year = document.querySelector('#copyright-year');
   if (year) year.textContent = String(new Date().getFullYear());
   const links = [...document.querySelectorAll('.nav-links a')];

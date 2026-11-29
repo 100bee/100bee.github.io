@@ -79,3 +79,16 @@ html{scroll-padding-top:5.5rem}.nav{min-height:72px;flex-wrap:wrap}.nav-links{wi
 @media(max-width:380px){.cover-top{letter-spacing:0}.project-cover{min-height:220px}.cover-bottom>span:last-child{display:none}.gaze-wordmark{font-size:2.4rem}.signal-flow{gap:.45rem;font-size:.75rem}.contact-link{font-size:.875rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+/* design picker */
+.design-menu{position:relative}
+.design-menu summary{list-style:none;cursor:pointer;font:400 .875rem var(--display);color:var(--muted);transition:color .2s}
+.design-menu summary::-webkit-details-marker{display:none}
+.design-menu summary::after{content:"▾";margin-left:.35rem;font-size:.7rem}
+.design-menu summary:hover,.design-menu[open] summary{color:var(--blue)}
+.design-pop{position:absolute;right:0;top:calc(100% + .9rem);z-index:5;min-width:12rem;display:grid;padding:.4rem;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 18px 40px -18px rgb(21 25 34 / .25)}
+.design-pop a,.design-pop .is-current{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.6rem .75rem;border-radius:7px;font:400 .875rem var(--display);color:var(--ink)}
+.design-pop a:hover{background:var(--soft);color:var(--blue)}
+.design-pop a span{font:.7rem var(--mono);color:var(--muted)}
+.design-pop .is-current{color:var(--blue)}
+.design-pop .is-current::after{content:"●";font-size:.55rem}
+@media(max-width:760px){.design-menu{width:100%}.design-pop{position:static;margin-top:.5rem;box-shadow:none}}

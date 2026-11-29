@@ -156,6 +156,7 @@ const scrim = document.getElementById('scrim');
 const openDrawer = () => { drawerOpen = true; drawerEl.classList.add('open'); scrim.classList.add('open'); drawerEl.setAttribute('aria-hidden', 'false'); document.getElementById('close-controls').focus(); };
 function closeDrawer() { drawerOpen = false; drawerEl.classList.remove('open'); scrim.classList.remove('open'); drawerEl.setAttribute('aria-hidden', 'true'); }
 document.getElementById('open-controls').addEventListener('click', openDrawer);
+document.querySelectorAll('[data-open-design]').forEach(b => b.addEventListener('click', openDrawer));
 document.getElementById('close-controls').addEventListener('click', closeDrawer);
 scrim.addEventListener('click', closeDrawer);
 window.addEventListener('keydown', e => { if (e.key === 'Escape' && drawerOpen) closeDrawer(); });
