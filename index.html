@@ -14,7 +14,7 @@
   { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
   </script>
   <link rel="modulepreload" href="https://unpkg.com/three@0.160.0/build/three.module.js" crossorigin>
-  <link rel="stylesheet" href="./assets/gravity.8164ccb4a47c.css">
+  <link rel="stylesheet" href="./assets/gravity.1ab7fb79a5d5.css">
   <script>
   // Boot: hide content behind the loader only when JS runs. If the WebGL module
   // never arrives (CDN blocked, old browser), reveal the page without the scene.
@@ -37,7 +37,7 @@
     window.__gravityTimer = setTimeout(function () { window.__gravityReveal(true); }, 7000);
   })();
   </script>
-  <script type="module" src="./assets/gravity.16822471658e.js"></script>
+  <script type="module" src="./assets/gravity.48af4065554d.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#about">본문으로 건너뛰기</a>
@@ -60,7 +60,7 @@
 <header id="header">
   <a href="#hero" class="wordmark">JISEOK JUNG</a>
   <nav class="nav" aria-label="메인 메뉴">
-    <a href="#about">About</a><a href="#work">Work</a><a href="#journey">Journey</a><a href="#contact">Contact</a><button class="nav-design" type="button" data-open-design aria-haspopup="dialog" aria-controls="drawer">Design</button>
+    <a href="#about">About</a><a href="#work">Work</a><a href="#journey">Journey</a><a href="#contact">Contact</a><a class="nav-design" href="#contact" data-open-design aria-haspopup="dialog" aria-controls="drawer">Design</a>
   </nav>
   <div class="hdr-right">
     <button class="glass-btn" id="open-controls" aria-label="디자인과 색 바꾸기"><i data-icon="sliders"></i></button>
@@ -287,10 +287,12 @@
       <a class="design" href="./orbit/"><span class="design-name">Orbit</span><span class="design-desc">궤도선과 커서 조립</span></a>
     </nav>
   </div>
-  <p class="dr-note">사이트 전체의 색 계열을 고릅니다. 고른 계열 안에서 스크롤에 따라 구슬과 배경의 밝기가 바뀝니다.</p>
-  <div class="dr-sec">
-    <div class="dr-sec-t"><i data-icon="sparkles"></i>Palette</div>
-    <div class="themes" id="themes"></div>
+  <div class="dr-palette">
+    <p class="dr-note">사이트 전체의 색 계열을 고릅니다. 고른 계열 안에서 스크롤에 따라 구슬과 배경의 밝기가 바뀝니다.</p>
+    <div class="dr-sec">
+      <div class="dr-sec-t"><i data-icon="sparkles"></i>Palette</div>
+      <div class="themes" id="themes"></div>
+    </div>
   </div>
   <div class="dr-foot">
     <div class="dr-row"><span>RENDER ENGINE</span><span>THREE.JS WEBGL</span></div>
@@ -298,6 +300,35 @@
     <button class="reset" id="reset-theme"><i data-icon="rotate-ccw"></i>Reset Defaults</button>
   </div>
 </aside>
+
+<script>
+// Drawer (design picker + palette). A classic script, so the design picker still opens
+// when the WebGL module or its CDN is unavailable. gravity.js reads window.__drawer.
+(function () {
+  var drawer = document.getElementById('drawer'), scrim = document.getElementById('scrim');
+  var closeBtn = document.getElementById('close-controls'), lastFocus = null;
+  function isOpen() { return drawer.classList.contains('open'); }
+  function open(e) {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    // Palettes are drawn by gravity.js; without it the drawer shows the designs only.
+    drawer.classList.toggle('lite', !document.querySelector('#themes .theme'));
+    lastFocus = document.activeElement;
+    drawer.classList.add('open'); scrim.classList.add('open'); drawer.setAttribute('aria-hidden', 'false');
+    closeBtn.focus();
+  }
+  function close() {
+    if (!isOpen()) return;
+    drawer.classList.remove('open'); scrim.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true');
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  document.getElementById('open-controls').addEventListener('click', open);
+  document.querySelectorAll('[data-open-design]').forEach(function (b) { b.addEventListener('click', open); });
+  closeBtn.addEventListener('click', close);
+  scrim.addEventListener('click', close);
+  window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) close(); });
+  window.__drawer = { open: open, close: close, isOpen: isOpen };
+})();
+</script>
 
 <script>
 // Icons (lucide, inline SVG) — classic script so they render even without WebGL.
