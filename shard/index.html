@@ -57,6 +57,7 @@ body:not([data-m=hero]) .it,body:not([data-m=hero]) .mark{visibility:hidden}
 .vnav a{padding:9px 12px;font-size:13.5px;color:rgba(var(--fg),.56);text-decoration:none;border-radius:8px;transition:color .15s,background .15s}
 .vnav a:hover{color:var(--ink)}
 .vnav a[aria-current]{color:var(--ink);background:rgba(var(--fg),.08)}
+.vnav .vh0{display:none}
 .view{display:none;padding:calc(27.7vh + 64px) 7vw 16vh max(14.7vw,48px)}
 .view.cur{display:grid;grid-template-columns:minmax(0,27vw) minmax(0,1fr);column-gap:5vw;align-items:start}
 .vh{position:sticky;top:calc(27.7vh + 64px)}
@@ -181,6 +182,7 @@ body:not([data-m=hero]) .it,body:not([data-m=hero]) .mark{visibility:hidden}
 #back.on{opacity:1;pointer-events:auto}
 .static #back{color:var(--ink);background:linear-gradient(160deg,rgba(var(--fg),.16),rgba(var(--fg),.05) 70%);transition:color .15s}
 .static #back:hover{color:var(--lav)}
+body.past #back{opacity:0;pointer-events:none;transition:opacity .2s}
 @media (max-width:999px){
   .view{padding:max(31vh,250px) 7vw 14vh}
   .view.cur{display:block}
@@ -193,6 +195,8 @@ body:not([data-m=hero]) .it,body:not([data-m=hero]) .mark{visibility:hidden}
   .arch{gap:22px}
   .lim li{grid-template-columns:1fr}
   .vnav{top:12px;right:10px}
+  /* the Back shard scrolls away with the page here, so the nav takes over as the way home */
+  body.past .vnav .vh0{display:block;padding-left:11px;padding-right:11px;color:var(--ink);border-right:1px solid rgba(var(--fg),.1);border-radius:8px 0 0 8px;margin-right:2px}
   .vfade{height:86px}
   .vnav a{padding:9px 9px;font-size:13px}
   .vd{padding:9px 9px;font-size:13px}
@@ -212,7 +216,7 @@ body:not([data-m=hero]) .it,body:not([data-m=hero]) .mark{visibility:hidden}
 <div id="items"></div>
 <section id="defs" aria-hidden="true">
   <div class="vfade" aria-hidden="true"></div>
-  <nav class="vnav" aria-label="섹션"><a href="#about">About</a><a href="#work">Work</a><a href="#journey">Journey</a><a href="#contact">Contact</a><button class="vd" type="button" data-open-design aria-haspopup="true" aria-expanded="false">Design</button></nav>
+  <nav class="vnav" aria-label="섹션"><a class="vh0" href="#" aria-label="처음 화면으로">←</a><a href="#about">About</a><a href="#work">Work</a><a href="#journey">Journey</a><a href="#contact">Contact</a><button class="vd" type="button" data-open-design aria-haspopup="true" aria-expanded="false">Design</button></nav>
 
   <!-- ================= ABOUT ================= -->
   <article class="view" data-view="about">
@@ -783,7 +787,7 @@ function showView(v){
   openT=performance.now();D.querySelectorAll('#defs .vb>h3').forEach(h=>SEEN.delete(h));
   const nav=PROJ.some(p=>p.id===v)?'work':v;
   D.querySelectorAll('.vnav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+nav));
-  $('#defs').scrollTop=0;
+  $('#defs').scrollTop=0;backScroll();
   D.querySelectorAll('#defs video').forEach(vd=>{if(vd.closest('.view')?.dataset.view===v){const p=vd.play();if(p&&p.catch)p.catch(()=>{});}else vd.pause();});
 }
 function defsOn(on,delay){
@@ -834,6 +838,16 @@ D.querySelectorAll('.vd').forEach(b=>b.addEventListener('click',e=>{e.stopPropag
 D.addEventListener('pointerdown',e=>{if(dpOpen&&!e.target.closest('#dpop,[data-open-design]'))closeDesign();});
 addEventListener('resize',closeDesign);
 $('#back').addEventListener('click',()=>{location.hash='';});
+/* Under 1000px the views are one column that scrolls beneath the Back shard, so the shard rides up with the page
+   instead of floating over the text; once it is gone the nav's ← takes over. The canvas reads SOFF in the same frame. */
+let SOFF=0,PAST=false;
+function backScroll(){
+  const d=$('#defs'),nar=innerWidth<1000,y=nar?d.scrollTop:0;SOFF=y;
+  $('#back').style.transform=y?`translateY(${-y}px)`:'';
+  // it folds away as its top reaches the nav band (86px here), before it can sit on the nav buttons
+  PAST=nar&&y>0&&y>(SL.c?SL.c[1]-SL.hh:innerHeight*.18)-86-6;D.body.classList.toggle('past',PAST);
+}
+$('#defs').addEventListener('scroll',backScroll,{passive:true});addEventListener('resize',backScroll);
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(dpOpen){const b=dpOpen;closeDesign();b.focus({preventScroll:true});}else if(want())location.hash='';});
 $('#defs .copy').addEventListener('click',async e=>{
   const b=e.currentTarget;let ok=false;
@@ -1054,7 +1068,7 @@ void main(){vec2 q=bdQ();vec3 Lq=bdLight(q);gl_FragColor=vec4(BD0+Lq+bdDot(q,0.)
   SL.mat=glassMat(.35,{value:0},3);SL.om=overMat();SL.cv=D.createElement('canvas');
   SL.glass=new T.Mesh(new T.BufferGeometry(),SL.mat);SL.over=new T.Mesh(new T.BufferGeometry(),SL.om);SL.over.renderOrder=1;
   SL.grp=new T.Group();SL.grp.add(SL.glass,SL.over);SL.grp.visible=false;scene.add(SL.grp);
-  SL.tx=[0,0];SL.ty=[0,0];SL.sc=0;SL.g=null;SL.h=null;
+  SL.tx=[0,0];SL.ty=[0,0];SL.pk=[1,0];SL.sc=0;SL.g=null;SL.h=null;
   const bt=$('#back');
   bt.addEventListener('pointerenter',()=>{SL.hov=1;drawSliver();});bt.addEventListener('pointerleave',()=>{SL.hov=0;drawSliver();});
   bt.addEventListener('focus',()=>{SL.hov=1;drawSliver();});bt.addEventListener('blur',()=>{SL.hov=0;drawSliver();});
@@ -1139,13 +1153,15 @@ function frame(){
   let sc=0;
   if(SL.h!=null){sc=SL.hs*(1-eIn3(clamp((t-SL.h)/.25)));if(t-SL.h>.26){SL.h=null;SL.g=null;}}
   else if(SL.g!=null){const p=(t-SL.g)/.5;sc=p<=0?0:eBack(Math.min(p,1));}
-  SL.sc=sc;SL.grp.visible=sc>.002;SL.grp.scale.setScalar(Math.max(sc,.002));
+  spr(SL.pk,PAST?0:1,dt);sc*=clamp(SL.pk[0],0,1.2);
+  SL.sc=sc;SL.grp.visible=sc>.002&&SL.c[1]-SOFF+SL.hh>-8;SL.grp.scale.setScalar(Math.max(sc,.002));
+  const sMoved=SOFF!==SL.off;SL.off=SOFF;SL.grp.position.y=L.H/2-SL.c[1]+SOFF;
   let sX=0,sY=0;
-  if(SL.hov&&inside){sY=-clamp((PX-SL.c[0])/SL.hw,-1,1)*.14;sX=clamp((SL.c[1]-PY)/SL.hh,-1,1)*.14;}
+  if(SL.hov&&inside){sY=-clamp((PX-SL.c[0])/SL.hw,-1,1)*.14;sX=clamp((SL.c[1]-SOFF-PY)/SL.hh,-1,1)*.14;}
   spr(SL.tx,sX,dt);spr(SL.ty,sY,dt);
   SL.grp.rotation.set(.08+.035*Math.sin(t*6.2832*.95)+SL.tx[0],-.16+.032*Math.sin(t*6.2832*1.1+1.3)+SL.ty[0],0);
   // while a view is being read only the Back sliver is on the canvas: draw it at half rate unless it is moving
-  if(mode==='defs'&&(SL.g==null||t-SL.g>.6)&&SL.h==null&&!SL.hov&&(++fc&1))return;
+  if(mode==='defs'&&(SL.g==null||t-SL.g>.6)&&SL.h==null&&!SL.hov&&!sMoved&&Math.abs(SL.pk[0]-(PAST?0:1))<.01&&(++fc&1))return;
   scene.updateMatrixWorld();camera.updateMatrixWorld();
   if(mode==='hero')for(const it of ITEMS){if(!it.el)continue;const p=pieces[it.owner],r=it.rect;
     setQuad(it.el,r.wd,r.ht,[...proj(p,it.bx,it.by),...proj(p,it.bx+r.wd,it.by),...proj(p,it.bx+r.wd,it.by-r.ht),...proj(p,it.bx,it.by-r.ht)]);}
