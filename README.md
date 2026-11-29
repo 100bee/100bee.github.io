@@ -13,11 +13,12 @@ https://100bee.github.io/
 
 ## 디자인
 
-같은 내용을 세 가지 디자인으로 보여 줍니다. 기본은 Gravity이고, 각 디자인의 Design 메뉴에서 서로 오갈 수 있습니다(Gravity는 상단 `Design` 버튼과 설정 패널, Particle은 오른쪽 위, Orbit은 상단 메뉴).
+같은 내용을 네 가지 디자인으로 보여 줍니다. 기본은 Gravity이고, 각 디자인의 Design 메뉴에서 서로 오갈 수 있습니다(Gravity는 상단 `Design` 버튼과 설정 패널, Particle은 오른쪽 위, Orbit은 상단 메뉴, Shard는 유리 내비와 섹션 메뉴의 `Design`).
 
 - `/` — **Gravity** (기본): Three.js 중력 씬(구슬이 모이고 → 떨어지고 → `</>` 모양으로 조립되고 → 화면 밖으로 날아감) 뒤에 프로젝트·이력·연락처
 - `/particle/` — **Particle**: 검은 배경의 WebGL2 파티클을 커서가 유체처럼 흩트리고, 섹션마다 파티클 형태가 바뀝니다. 파일 하나(`particle/index.html`)로 동작하며 빌드가 필요 없습니다.
 - `/orbit/` — **Orbit**: 이전 포트폴리오 디자인(흰 배경, 궤도선, 커서로 조립되는 글자)
+- `/shard/` — **Shard**: 화면 전체가 두꺼운 유리 조각으로 갈라져 있고, 큰 조각에 소개를, 나머지 네 조각에 프로젝트를 새깁니다. 조각이나 메뉴를 누르면 유리가 깨지면서 해당 섹션으로 넘어가고(`#about` `#work` `#journey` `#contact` `#itpt` `#lawg` `#gaze` `#chronote`), 프로젝트마다 배경·맡은 역할·동작 흐름·구현·설계 근거·한계를 각 저장소 문서(ITPT 결과 보고서, Lawg·GazeSignal·Chronote README와 docs) 기준으로 자세히 적었습니다. 파일 하나(`shard/index.html`)로 동작하며 빌드가 필요 없고, Three.js 0.169는 jsDelivr에서 불러옵니다. WebGL2가 없거나 `prefers-reduced-motion`이면 같은 배치의 정적 화면을 보여 줍니다.
 - `/v1/`, `/v3/` — 예전 주소. 각각 `/orbit/`, `/particle/`로 이동합니다.
 
 Gravity 외의 디자인은 검색 노출을 막고(`noindex`) 기본 주소를 canonical로 둡니다.
@@ -42,7 +43,10 @@ Orbit (`orbit/`)
 
 Particle (`particle/`)
 - `particle/index.html`: 본문·스타일·WebGL 코드가 모두 이 파일 안에 있습니다.
-- `itpt-demo/`, `chronote-demo/`: 세 디자인이 함께 쓰는 로고·영상과 UI 데모
+
+Shard (`shard/`)
+- `shard/index.html`: 본문·스타일·WebGL 코드가 모두 이 파일 안에 있습니다. 프로젝트 상세 내용은 이 파일의 `#defs` 섹션에 있습니다.
+- `itpt-demo/`, `chronote-demo/`: 네 디자인이 함께 쓰는 로고·영상과 UI 데모
 
 CSS·JS를 바꾼 뒤에는 반드시 `npm run build`를 실행하고, 갱신된 HTML과 생성된 해시 파일을 함께 반영합니다. 같은 파일명으로 다른 내용이 캐시되는 것을 방지하기 위한 구성입니다. 이전 해시 파일과 루트의 `styles.css`, `script.js`는 이전 HTML을 캐시한 방문자의 화면을 위해 유지합니다.
 
