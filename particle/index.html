@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://100bee.github.io/">
+<meta name="description" content="소프트웨어 엔지니어 정지석의 포트폴리오. ITPT, Lawg, GazeSignal API, Chronote를 통해 서비스 개발과 AI 연동 경험을 소개합니다.">
+<title>정지석 · Software Engineer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232f54eb'/%3E%3Ctext x='11' y='43' font-family='Arial' font-weight='700' font-size='29' fill='white'%3EJS%3C/text%3E%3C/svg%3E">
+<style>
+/*
+VOICE   the v2 portfolio, word for word, set as a quiet lab logbook
+IDEA    a live specimen under glass: projects index on the left, the whole story reads down the right
+PICTURE GPU point cloud on a signed surface, stirred by the cursor ("커서로 흩트려 보세요")
+COLOUR  pure black, grey-white points, lavender accent #aa88ff
+TYPE    system mono 13px uppercase with Korean system fallback; LAYOUT brand, chips, cards left; reading column right
+*/
+:root{--accent:#aa88ff;--text:#dddddd;--muted:#8a8a8a;--chip:#1c1c1c;--line:#2a2a2a;
+  --mono:"SF Mono","Menlo","Consolas","Liberation Mono","Apple SD Gothic Neo","Malgun Gothic",monospace;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:#000}
+body{color:var(--text);font:13px/1.35 var(--mono);letter-spacing:.02em;text-transform:uppercase;word-break:keep-all;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+#bg{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;touch-action:none}
+/* .ui sits above the canvas by tree order; no z-index, so plus-lighter on the brand and chips reaches the canvas */
+.ui{position:absolute;inset:0;pointer-events:none}
+.ui a,.ui button,.list,.scroll{pointer-events:auto}
+button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;margin:0}
+:focus-visible{outline:1px solid var(--accent);outline-offset:3px}
+.blend{mix-blend-mode:plus-lighter}
+.skip{position:absolute;left:24px;top:-60px;z-index:5;background:#e6e6e6;color:#000;padding:6px 10px;pointer-events:auto}
+.skip:focus{top:12px}
+
+.brand{position:absolute;top:24px;left:24px;display:flex;align-items:center;gap:14px;color:inherit;text-decoration:none}
+.brand svg{display:block;width:40px;height:40px;flex:none}
+.name{font-size:20px;line-height:1.1;color:#fff}
+.sub{font-size:11px;color:var(--muted);margin-top:2px}
+/* design picker, top right next to the counter */
+.designs{position:absolute;z-index:2;top:38px;right:88px;display:flex;align-items:center;gap:14px;font-size:11px;color:#cfcfcf}
+.designs .dl{color:#666}
+.designs a{color:inherit;text-decoration:none;transition:color .2s}
+.designs a:hover{color:#fff}
+.designs .cur{color:var(--accent)}
+.designs .cur::before{content:"● ";font-size:8px;vertical-align:2px}
+.counter{position:absolute;top:24px;right:24px;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:#0a0a0a;display:grid;place-items:center;font-size:14px;color:#fff}
+
+.tags{position:absolute;top:120px;left:24px;width:320px;display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:0;background:var(--chip);padding:5px 9px;font-size:11px;color:#cfcfcf;cursor:pointer;transition:background .2s,color .2s}
+.chip:hover{background:#2c2c2c}
+.chip.on{background:#e6e6e6;color:#000}
+
+.list{position:absolute;top:250px;left:24px;bottom:0;width:320px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.list::-webkit-scrollbar{display:none}
+.card{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:18px 0;cursor:pointer;transition:border-color .3s}
+.card[hidden]{display:none}
+.card.on{border-top-color:var(--accent)}
+.thumb{display:block;position:relative;height:160px;border-radius:2px;background:#0a0a0a;overflow:hidden}
+.thumb video,.thumb img.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.card:hover .thumb video,.card:hover .thumb img.cover{transform:scale(1.03)}
+.meta{display:flex;justify-content:space-between;gap:16px;margin-top:10px;font-size:12px}
+.meta span{white-space:pre-line}
+.meta span:first-child{color:#fff;transition:color .3s}
+.meta span:last-child{color:var(--muted);text-align:right}
+.card.on .meta span:first-child{color:var(--accent)}
+/* covers drawn in the page (v2 draws these two in HTML too) */
+.cv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-transform:none}
+.gm{font-size:22px;color:#fff;letter-spacing:.02em}
+.gm span{color:var(--accent)}
+.gm em{font-style:normal;font-size:10px;color:var(--muted);margin-left:6px;vertical-align:super}
+.sf{display:flex;align-items:center;gap:8px;font-size:10px;color:#9a9a9a}
+.sf span{border:1px solid #333;padding:3px 6px}
+.sf b{font-weight:400;color:#555}
+.gdot{position:absolute;left:50%;top:22px;width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);animation:gz 6s ease-in-out infinite}
+@keyframes gz{0%,100%{transform:translate(-60px,0)}30%{transform:translate(40px,6px)}55%{transform:translate(90px,-4px)}80%{transform:translate(-20px,8px)}}
+.cm{display:flex;align-items:center;gap:10px;font-size:24px;color:#fff}
+.cm img{width:34px;height:34px}
+.cm b{font-weight:400;color:#f07a1a}
+.cf{position:absolute;left:10px;right:10px;bottom:8px;display:flex;justify-content:space-between;font-size:10px;color:#777}
+
+/* reading column: the whole v2 story, scrolled in place */
+.read{position:absolute;right:90px;top:0;bottom:0;width:380px;isolation:isolate}
+.read::before{content:"";position:absolute;inset:76px -80px 0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(0,0,0,.8) 80px,rgba(0,0,0,.8) calc(100% - 80px),transparent)}
+.scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:max(110px,calc(50vh - 240px)) 0 32vh;
+  -webkit-mask-image:linear-gradient(transparent 0,#000 90px,#000 calc(100% - 90px),transparent);mask-image:linear-gradient(transparent 0,#000 90px,#000 calc(100% - 90px),transparent)}
+.scroll::-webkit-scrollbar{display:none}
+.intro[hidden],.detail[hidden]{display:none}
+.read section{margin-bottom:2.6em}
+.read h2{font-size:13px;font-weight:400;line-height:1.35;color:var(--accent);margin:0 0 1em}
+.read p{margin:0 0 1em;text-align:justify}
+.read .lead{color:#fff}
+.read .mut{color:var(--muted)}
+.read ul{list-style:inside;margin:0 0 1em;padding:0}
+.read a,.lnk{display:block;margin:4px 0;padding:0;border:0;background:none;color:inherit;text-align:left;text-decoration:underline;text-underline-offset:2px;cursor:pointer;transition:opacity .3s}
+.read a:hover,.lnk:hover{opacity:.7}
+.row{display:grid;grid-template-columns:30px minmax(0,1fr);gap:2px 10px;padding:10px 0;border-top:1px solid var(--line)}
+.row .i{color:var(--muted)}
+.row .k,.row .v,.row .d{display:block}
+.row .k{color:var(--muted)}
+.row .v{color:#fff}
+.jrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-top:1px solid var(--line)}
+.jrow .dt,.jrow .kd{color:var(--muted)}
+.jrow .kd{text-align:right}
+.jrow .tt{color:#fff}
+.jrow .sb{grid-column:1/-1}
+.tg{display:flex;flex-wrap:wrap;gap:6px;list-style:none!important;margin:0 0 1em!important}
+.tg li{background:var(--chip);padding:4px 8px;font-size:11px;color:#cfcfcf}
+.copy{color:var(--muted);font-size:11px}
+
+/* section focus + first-view reveal (only when JS runs) */
+.js .intro section[data-fx]{transition:opacity .6s}
+.js .intro section[data-fx]:not(.on){opacity:.5}
+.js .intro section[data-fx]>*{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .intro section[data-fx]:not(.seen)>*{opacity:0;transform:translateY(12px)}
+.js .intro section[data-fx]>:nth-child(2){transition-delay:.07s}
+.js .intro section[data-fx]>:nth-child(3){transition-delay:.14s}
+.js .intro section[data-fx]>:nth-child(4){transition-delay:.21s}
+.js .intro section[data-fx]>:nth-child(n+5){transition-delay:.28s}
+/* section index: one tick per section, bottom right */
+.fxbar{position:absolute;right:24px;bottom:18px;display:flex;align-items:center;gap:12px;font-size:11px;color:var(--muted)}
+.fxl{white-space:pre}
+.ticks{display:flex}
+.ticks button{width:14px;height:30px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.ticks i{display:block;width:2px;height:10px;background:#555;transition:height .3s,background .3s}
+.ticks button:hover i{background:#aaa}
+.ticks button.on i{height:18px;background:var(--accent)}
+
+@media (max-width:1100px){.read{right:24px;width:320px}}
+/* phones: the UI layer becomes one scrolling column over the fixed cloud */
+@media (max-width:760px){
+  .ui{display:flex;flex-direction:column;overflow-y:auto;pointer-events:auto;padding:24px 24px 40px;scrollbar-width:none;
+    background-image:linear-gradient(to bottom,transparent 0,transparent 44vh,rgba(0,0,0,.7) 58vh);background-attachment:local}
+  .ui::-webkit-scrollbar{display:none}
+  .brand,.tags,.list{position:static;width:auto}
+  .designs{position:static;margin-top:16px;flex-wrap:wrap}
+  .read,.scroll,.intro{display:contents}
+  .read::before{display:none}
+  .part-a,.detail{order:1;margin-top:54vh;scroll-margin-top:24px}
+  .tags{order:2;margin-top:0}
+  .list{order:3;margin-top:18px;overflow:visible}
+  .part-b{order:4;margin-top:40px}
+  .plist{display:none}
+  .fxbar{display:none}
+  .read p{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){.gdot{animation:none}.js .intro section[data-fx]>*{transition:none;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<div class="ui">
+  <a class="skip" href="#about">본문으로 건너뛰기</a>
+
+  <a class="brand blend" href="../" aria-label="JISEOK JUNG — 기본 디자인(Gravity)으로">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="18.5" fill="none" stroke="#fff" stroke-width="1.6"/>
+      <text x="20" y="24.4" text-anchor="middle" font-family="SF Mono,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="#fff">JS</text>
+    </svg>
+    <span><span class="name" style="display:block">JISEOK JUNG</span><span class="sub" style="display:block">Software Engineer.</span></span>
+  </a>
+
+  <nav class="designs" aria-label="디자인 고르기"><span class="dl">Design</span><a href="../">Gravity</a><span class="cur" aria-current="page">Particle</span><a href="../orbit/">Orbit</a></nav>
+
+  <div class="counter blend" aria-label="보이는 프로젝트 수">04</div>
+
+  <div class="tags" role="group" aria-label="기술로 프로젝트 거르기">
+    <button class="chip on" type="button" data-f="" aria-pressed="true">All</button><button class="chip" type="button" data-f="Spring Boot" aria-pressed="false">Spring Boot</button><button class="chip" type="button" data-f="FastAPI" aria-pressed="false">FastAPI</button><button class="chip" type="button" data-f="React" aria-pressed="false">React</button><button class="chip" type="button" data-f="Next.js" aria-pressed="false">Next.js</button><button class="chip" type="button" data-f="MySQL" aria-pressed="false">MySQL</button><button class="chip" type="button" data-f="MongoDB" aria-pressed="false">MongoDB</button><button class="chip" type="button" data-f="pgvector" aria-pressed="false">pgvector</button><button class="chip" type="button" data-f="OpenAI · STT" aria-pressed="false">OpenAI · STT</button><button class="chip" type="button" data-f="Gemini" aria-pressed="false">Gemini</button><button class="chip" type="button" data-f="OpenCV" aria-pressed="false">OpenCV</button><button class="chip" type="button" data-f="MediaPipe" aria-pressed="false">MediaPipe</button><button class="chip" type="button" data-f="WebSocket" aria-pressed="false">WebSocket</button>
+  </div>
+
+  <div class="list" aria-label="Projects">
+    <button class="card" type="button" data-id="itpt" data-tags="Spring Boot|React|MySQL|OpenAI · STT">
+      <span class="thumb"><video src="../itpt-demo/itpt-intro.mp4" poster="../itpt-demo/ITPT_logo.png" autoplay muted loop playsinline preload="metadata" aria-label="ITPT 서비스 소개 영상"></video></span>
+      <span class="meta"><span>ITPT&#10;웹 서비스 · 졸업 프로젝트</span><span>01&#10;Interview × AI</span></span>
+    </button>
+    <button class="card" type="button" data-id="lawg" data-tags="FastAPI|pgvector|Next.js|Gemini">
+      <span class="thumb"><img class="cover" src="../assets/lawg-mockup.png" width="1280" height="720" alt="Lawg 사건 정리 리포트 화면 시안" loading="lazy"></span>
+      <span class="meta"><span>Lawg&#10;개발 중</span><span>02&#10;RAG &amp; Legal info</span></span>
+    </button>
+    <button class="card" type="button" data-id="gaze" data-tags="FastAPI|OpenCV|MediaPipe|WebSocket">
+      <span class="thumb"><span class="cv"><span class="gm">Gaze<span>Signal</span><em>API</em></span><span class="sf" aria-label="웹캠에서 영상 분석을 거쳐 파생 이벤트를 전달"><span>Webcam</span><b aria-hidden="true">→</b><span>Vision</span><b aria-hidden="true">→</b><span>Events</span></span><i class="gdot" aria-hidden="true"></i></span></span>
+      <span class="meta"><span>GazeSignal API&#10;비전 API</span><span>03&#10;Computer vision</span></span>
+    </button>
+    <button class="card" type="button" data-id="chronote" data-tags="Spring Boot|FastAPI|React|MongoDB">
+      <span class="thumb"><span class="cv"><span class="cm"><img src="../chronote-demo/favicon2.png" width="1024" height="1024" alt="" loading="lazy"><span>chronote<b>.</b></span></span><span class="cf"><span>관심사로 연결되는 대화</span><span>AI matching</span></span></span></span>
+      <span class="meta"><span>Chronote&#10;매칭 · 실시간 채팅</span><span>04&#10;Community × AI</span></span>
+    </button>
+  </div>
+
+  <div class="read" id="read">
+    <div class="scroll">
+      <div class="intro">
+        <div class="part-a">
+          <section data-fx="0">
+            <h2>[ Jiseok Jung · Portfolio ]</h2>
+            <p class="lead">Software Engineer.</p>
+            <p>기술로 문제를 풀고,<br>아이디어를 서비스로 만듭니다.</p>
+            <p class="mut">정지석 — Backend · AI integration</p>
+          </section>
+          <section id="about" data-fx="1">
+            <h2>[ 01 — About ]</h2>
+            <p class="lead">Start from<br>the problem.</p>
+            <p>안녕하세요, 소프트웨어 엔지니어 정지석입니다. 필요한 기능을 구현하는 데서 한 걸음 더 나아가, 서비스의 흐름 안에서 기술이 어떤 역할을 하는지 고민합니다.</p>
+            <div aria-label="사용 기술">
+              <div class="row"><span class="i">01</span><span><span class="k">Backend &amp; API</span><span class="v">Java · Spring Boot · FastAPI</span><span class="d">인증, 도메인 로직, REST · WebSocket 실시간 통신</span></span></div>
+              <div class="row"><span class="i">02</span><span><span class="k">AI &amp; Data</span><span class="v">OpenAI · Gemini · pgvector</span><span class="d">AI 연동, 검색 평가, OpenCV 영상 분석</span></span></div>
+              <div class="row"><span class="i">03</span><span><span class="k">Product &amp; Delivery</span><span class="v">React · Docker · AWS EC2</span><span class="d">사용자 화면부터 실행 환경까지</span></span></div>
+            </div>
+          </section>
+          <section id="approach" data-fx="2">
+            <h2>[ 02 — Approach ]</h2>
+            <p class="lead">Chaos, then form.</p>
+            <p>흩어진 요구사항과 데이터를 하나의 구조로 정리합니다. 면접 서비스와 실시간 채팅을 만들고, RAG 검색 평가와 비전 API로 경험을 넓혀가고 있습니다.</p>
+            <p class="mut">커서로 흩트려 보세요</p>
+          </section>
+          <section data-fx="3">
+            <h2>[ 03 — Selected work ]</h2>
+            <p class="lead">And then,<br>it ships.</p>
+            <p>직접 만들고, 연결하고, 결과를 확인한 네 개의 프로젝트입니다.</p>
+          </section>
+          <section id="work" data-fx="4">
+            <h2>[ 04 — Projects ]</h2>
+            <p class="lead">만들며 쌓은 경험 04</p>
+            <div class="plist">
+              <button class="lnk" type="button" data-open="itpt">01 ITPT -&gt;</button>
+              <button class="lnk" type="button" data-open="lawg">02 Lawg -&gt;</button>
+              <button class="lnk" type="button" data-open="gaze">03 GazeSignal API -&gt;</button>
+              <button class="lnk" type="button" data-open="chronote">04 Chronote -&gt;</button>
+            </div>
+          </section>
+        </div>
+        <div class="part-b">
+          <section id="journey" data-fx="5">
+            <h2>[ 05 — Journey ]</h2>
+            <p class="lead">배우고, 만들어 온 과정.</p>
+            <div class="jrow"><span class="dt">2024.03 — 2026.08</span><span class="kd">Education</span><span class="tt">단국대학교</span><span class="sb">소프트웨어학과</span></div>
+            <div class="jrow"><span class="dt">2025.12 — 2026.03</span><span class="kd">Graduation project</span><span class="tt">ITPT</span><span class="sb">CS 기술 면접 준비 플랫폼 · 서비스 개발과 AI 연동</span></div>
+            <div class="jrow"><span class="dt">2025.06 — 2025.08</span><span class="kd">Team project</span><span class="tt">Chronote</span><span class="sb">AI 기반 학습 관리 · 관심사 매칭과 실시간 채팅</span></div>
+          </section>
+          <section id="contact" data-fx="6">
+            <h2>[ What's next ]</h2>
+            <p class="lead">다음 이야기를<br>함께 만들어 볼까요?</p>
+            <p>프로젝트 이야기부터 새로운 기회까지, 편하게 연락 주세요.</p>
+            <a href="mailto:wjdwltjr3939@naver.com">wjdwltjr3939@naver.com -&gt;</a>
+          </section>
+          <section data-fx="6">
+            <h2>[ Projects ]</h2>
+            <a href="https://itpt.cloud/" target="_blank" rel="noopener noreferrer">ITPT -&gt;</a>
+            <a href="https://github.com/100bee/lawg" target="_blank" rel="noopener noreferrer">Lawg -&gt;</a>
+            <a href="https://github.com/100bee/gaze-signal-api" target="_blank" rel="noopener noreferrer">GazeSignal API -&gt;</a>
+            <a href="https://github.com/100bee/Chronote" target="_blank" rel="noopener noreferrer">Chronote -&gt;</a>
+          </section>
+          <section data-fx="6">
+            <h2>[ Elsewhere ]</h2>
+            <a href="https://github.com/100bee" target="_blank" rel="noopener noreferrer">GitHub -&gt;</a>
+            <a href="../chronote-demo/" target="_blank" rel="noopener noreferrer">Chronote 데모 -&gt;</a>
+            <a href="../">Gravity 디자인 -&gt;</a>
+            <a href="../orbit/">Orbit 디자인 -&gt;</a>
+          </section>
+          <p class="copy">© 2026 Jiseok Jung — Software Engineer</p>
+        </div>
+      </div>
+
+      <div class="detail" id="d-itpt" hidden>
+        <section>
+          <h2>[ 01 / Interview × AI ]</h2>
+          <p class="lead">ITPT — 웹 서비스 · 졸업 프로젝트</p>
+          <p class="lead">말로 연습하고, 피드백으로 성장하는 CS 면접</p>
+          <p>혼자 하는 면접 준비에 반복 연습과 피드백을 더했습니다. 음성 답변을 기록하고 AI 채점, 꼬리질문, 카테고리별 약점 분석으로 연결합니다.</p>
+          <ul class="tg" aria-label="ITPT 기술"><li>Spring Boot</li><li>React</li><li>MySQL</li><li>OpenAI · STT</li></ul>
+        </section>
+        <section>
+          <h2>[ 구현 내용 ]</h2>
+          <ul><li>Clova STT 음성 변환과 OpenAI 채점·피드백 연동</li><li>면접 기록, 점수 추이, 카테고리별 분석 대시보드</li><li>Spring Security · JWT · 소셜 로그인 인증</li><li>관리자 기능, Docker Compose 개발 환경과 AWS EC2 배포</li></ul>
+        </section>
+        <section>
+          <a href="https://itpt.cloud/" target="_blank" rel="noopener noreferrer">서비스 방문 -&gt;</a>
+          <a href="https://github.com/CSInterviewProject/ITPT_PUBLIC" target="_blank" rel="noopener noreferrer">GitHub -&gt;</a>
+          <button class="lnk back" type="button">&lt;- Back</button>
+        </section>
+      </div>
+
+      <div class="detail" id="d-lawg" hidden>
+        <section>
+          <h2>[ 02 / RAG &amp; Legal info ]</h2>
+          <p class="lead">Lawg — 개발 중</p>
+          <p class="lead">게임·커뮤니티 이용자를 위한 온라인 사건 법령 안내</p>
+          <p>평소 말투로 적은 사건을 법률 쟁점으로 바꿔 관련 조문을 찾고, 근거가 있을 때만 사건 정리 리포트를 쓰는 서비스를 개발하고 있습니다.</p>
+          <ul class="tg" aria-label="Lawg 기술"><li>FastAPI</li><li>pgvector</li><li>Next.js</li><li>Gemini</li></ul>
+        </section>
+        <section>
+          <h2>[ 구현 내용 ]</h2>
+          <ul><li>문서 업로드 → 마스킹 → 청킹 → 임베딩 → 검색 파이프라인</li><li>Vector·Keyword·Hybrid 검색 비교 평가 CLI</li><li>검색·답변 두 단계 거절과 출처 ID 검증</li></ul>
+          <p class="mut">리포트 화면은 시안 단계이며, 조문·판례 수집은 아직 시작 전입니다.</p>
+        </section>
+        <section>
+          <a href="https://github.com/100bee/lawg" target="_blank" rel="noopener noreferrer">GitHub -&gt;</a>
+          <a href="https://github.com/100bee/lawg#리포트-구성" target="_blank" rel="noopener noreferrer">리포트 구성 -&gt;</a>
+          <button class="lnk back" type="button">&lt;- Back</button>
+        </section>
+      </div>
+
+      <div class="detail" id="d-gaze" hidden>
+        <section>
+          <h2>[ 03 / Computer vision ]</h2>
+          <p class="lead">GazeSignal API — 비전 API</p>
+          <p class="lead">웹캠의 시각 신호를 구조화된 이벤트로</p>
+          <p>웹캠 영상을 로컬에서 분석해 대략적인 시선 방향, 얼굴 존재, 머리 자세를 전달합니다. 원본 영상 대신 파생된 신호를 REST와 WebSocket으로 연결합니다.</p>
+          <ul class="tg" aria-label="GazeSignal 기술"><li>FastAPI</li><li>OpenCV</li><li>MediaPipe</li><li>WebSocket</li></ul>
+        </section>
+        <section>
+          <h2>[ 구현 내용 ]</h2>
+          <ul><li>얼굴·눈·홍채 랜드마크와 solvePnP 기반 머리 자세 추정</li><li>5점·9점 캘리브레이션, 상태 평활화와 전환 안정화</li><li>최신 프레임 버퍼, 카메라 연결 해제와 느린 소비자 대응</li><li>SQLite 세션 요약과 WebSocket 이벤트 구독</li></ul>
+          <p class="mut">일반 웹캠 기반의 대략적인 방향 추정입니다. 집중도·감정·의도를 판정하지 않습니다.</p>
+        </section>
+        <section>
+          <a href="https://github.com/100bee/gaze-signal-api" target="_blank" rel="noopener noreferrer">GitHub -&gt;</a>
+          <a href="https://github.com/100bee/gaze-signal-api#동작-방식" target="_blank" rel="noopener noreferrer">동작 방식 -&gt;</a>
+          <button class="lnk back" type="button">&lt;- Back</button>
+        </section>
+      </div>
+
+      <div class="detail" id="d-chronote" hidden>
+        <section>
+          <h2>[ 04 / Community × AI ]</h2>
+          <p class="lead">Chronote — 매칭 · 실시간 채팅</p>
+          <p class="lead">같은 관심사를 가진 사람들을 연결하는 AI 매칭</p>
+          <p>관심 주제를 입력하면 한국어 임베딩으로 맞는 채팅방을 찾습니다. 적합한 방이 없으면 새로 만들고, 실시간 그룹 채팅으로 함께 공부합니다.</p>
+          <ul class="tg" aria-label="Chronote 기술"><li>Spring Boot</li><li>FastAPI</li><li>React</li><li>MongoDB</li></ul>
+        </section>
+        <section>
+          <h2>[ 구현 내용 ]</h2>
+          <ul><li>FastAPI 한국어 임베딩 기반 채팅방 유사도 매칭</li><li>STOMP·WebSocket 실시간 그룹 채팅</li><li>MySQL 정형 데이터와 MongoDB 채팅 메시지 저장</li><li>Node.js·Express에서 Java·Spring Boot로 마이그레이션</li></ul>
+          <p class="mut">UI 데모는 기존 학습 관리 화면입니다. 현재 저장소의 전체 백엔드 기능을 실행하는 데모는 아닙니다.</p>
+        </section>
+        <section>
+          <a href="../chronote-demo/" target="_blank" rel="noopener noreferrer">기존 UI 데모 -&gt;</a>
+          <a href="https://github.com/100bee/Chronote" target="_blank" rel="noopener noreferrer">GitHub -&gt;</a>
+          <button class="lnk back" type="button">&lt;- Back</button>
+        </section>
+      </div>
+    </div>
+  </div>
+  <nav class="fxbar" aria-label="섹션 이동"><span class="fxl"></span><span class="ticks"></span></nav>
+</div>
+
+<script>
+{
+/* ---------- portfolio UI: filter chips, project panel, hash links, section forms ---------- */
+document.documentElement.classList.add('js');
+const list = document.querySelector('.list');
+const cards = [...list.querySelectorAll('.card')];
+const chips = [...document.querySelectorAll('.chip')];
+const counter = document.querySelector('.counter');
+const uiLayer = document.querySelector('.ui');
+const scroller = document.querySelector('.scroll');
+const intro = document.querySelector('.intro');
+const details = [...document.querySelectorAll('.detail')];
+const pad = (n) => String(n).padStart(2, '0');
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const phone = () => matchMedia('(max-width: 760px)').matches;
+const activeScroller = () => (phone() ? uiLayer : scroller);
+let kick = 0;          // read by the WebGL loop: opening a project puffs the cloud
+let savedScroll = null, openIdx = -1;
+
+/* which form the cloud holds: a -> b morph, t0 = when b was chosen, active = highlighted project */
+const FXS = { a: 0, b: 0, t0: -99, active: -1 };
+const fxTo = (id) => { if (id === FXS.b) return; FXS.a = FXS.b; FXS.b = id; FXS.t0 = performance.now() / 1000; };
+
+for (const v of document.querySelectorAll('.thumb video')) {
+  v.muted = true;
+  const p = v.play();
+  if (p && p.catch) p.catch(() => {});
+}
+
+/* ---- tech filter ---- */
+let filter = '';
+const applyFilter = () => {
+  let n = 0;
+  for (const c of cards) {
+    const on = !filter || c.dataset.tags.split('|').includes(filter);
+    c.hidden = !on;
+    if (on) n++;
+  }
+  counter.textContent = pad(n);
+  for (const ch of chips) {
+    const on = ch.dataset.f === filter;
+    ch.classList.toggle('on', on);
+    ch.setAttribute('aria-pressed', String(on));
+  }
+};
+for (const ch of chips) ch.addEventListener('click', () => { filter = ch.dataset.f; applyFilter(); });
+
+/* ---- section tracking: the section crossing 35% of the screen sets the form ---- */
+const fxSecs = [...document.querySelectorAll('.intro section[data-fx]')];
+const firstOf = [];
+for (const s of fxSecs) { const k = +s.dataset.fx; if (!firstOf[k]) firstOf[k] = s; }
+const labelOf = (s) => s.querySelector('h2').textContent.replace(/[[\]]/g, '').trim().replace(/^\d+\s*—\s*/, '');
+const fxbar = document.querySelector('.fxbar'), fxl = fxbar.querySelector('.fxl'), ticks = fxbar.querySelector('.ticks');
+ticks.innerHTML = firstOf.map((s, i) => `<button type="button" data-go="${i}" aria-label="${esc(labelOf(s))}"><i></i></button>`).join('');
+let curSec = null, rafPick = 0;
+const setBar = (k) => {
+  for (const b of ticks.children) b.classList.toggle('on', +b.dataset.go === k);
+  fxl.textContent = `${pad(k + 1)} / ${pad(firstOf.length)}  ${labelOf(firstOf[k])}`;
+};
+const pick = () => {
+  rafPick = 0;
+  if (intro.hidden) { fxTo(4); setBar(4); return; }
+  const line = innerHeight * .35, seenLine = innerHeight * .92;
+  let best = fxSecs[0];
+  for (const s of fxSecs) {
+    const r = s.getBoundingClientRect();
+    if (!r.height) continue;
+    if (r.top < line) best = s;
+    if (r.top < seenLine && r.bottom > 0) s.classList.add('seen');
+  }
+  if (best !== curSec) { if (curSec) curSec.classList.remove('on'); best.classList.add('on'); curSec = best; }
+  const k = +best.dataset.fx;
+  fxTo(k); setBar(k);
+};
+const schedule = () => { if (!rafPick) rafPick = requestAnimationFrame(pick); };
+scroller.addEventListener('scroll', schedule, { passive: true });
+uiLayer.addEventListener('scroll', schedule, { passive: true });
+addEventListener('resize', schedule);
+
+/* ---- project panel ---- */
+const show = (id) => {
+  const d = id ? document.getElementById('d-' + id) : null;
+  const panel = d && d.classList.contains('detail') ? d : null;
+  for (const c of cards) c.classList.toggle('on', !!panel && c.dataset.id === id);
+  for (const x of details) x.hidden = x !== panel;
+  intro.hidden = !!panel;
+  openIdx = panel ? cards.findIndex((c) => c.dataset.id === id) : -1;
+  FXS.active = openIdx;
+  if (panel) {
+    if (phone()) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    else scroller.scrollTop = 0;
+  } else if (savedScroll !== null) {
+    activeScroller().scrollTop = savedScroll;
+    savedScroll = null;
+  } else if (id) {
+    const target = document.getElementById(id);
+    if (target) target.scrollIntoView({ block: 'start' });
+  }
+  schedule();
+};
+const open = (id) => {
+  if (intro.hidden === false) savedScroll = activeScroller().scrollTop;
+  if (location.hash.slice(1) === id) show(id); else location.hash = id;
+  kick = 1;
+};
+const close = () => { if (location.hash) location.hash = ''; else show(''); };
+
+list.addEventListener('click', (e) => { const c = e.target.closest('.card'); if (c) open(c.dataset.id); });
+cards.forEach((c, i) => {
+  c.addEventListener('mouseenter', () => { FXS.active = i; });
+  c.addEventListener('mouseleave', () => { FXS.active = openIdx; });
+});
+for (const b of document.querySelectorAll('[data-open]')) b.addEventListener('click', () => open(b.dataset.open));
+for (const b of document.querySelectorAll('.back')) b.addEventListener('click', close);
+ticks.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  const go = () => {
+    const s = firstOf[+b.dataset.go], sc = activeScroller();
+    const top = s.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - innerHeight * .3;
+    sc.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  };
+  if (intro.hidden) { savedScroll = null; close(); requestAnimationFrame(go); } else go();
+});
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && intro.hidden) close(); });
+addEventListener('hashchange', () => show(decodeURIComponent(location.hash.slice(1))));
+show(decodeURIComponent(location.hash.slice(1)));
+applyFilter();
+pick();
+
+/* ---------- WebGL2 ---------- */
+const MATCAP = 'data:image/png;base64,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';
+const canvas = document.getElementById('bg');
+const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance' });
+
+if (gl) try {
+  const isMobile = matchMedia('(pointer: coarse)').matches;
+  const N = isMobile ? 256 : 512, COUNT = N * N;          // 65,536 / 262,144 points
+  const SIM = 256, DYE = 512;
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  const CFG = { velDiss: .98, denDiss: .97, presDiss: .95, presIter: 5, curl: 30, dt: 1 / 60, mouse: .4, force: .25 };   // force scales px deltas into the fluid's texel/s units
+  const hasFloat = !!gl.getExtension('EXT_color_buffer_float');
+  gl.getExtension('EXT_color_buffer_half_float');
+
+  /* ---- shader sources ---- */
+  const VS = `#version 300 es
+in vec2 aPos;
+uniform vec2 texelSize;
+out vec2 vUv; out vec2 vL; out vec2 vR; out vec2 vT; out vec2 vB;
+void main(){
+  vUv = aPos * .5 + .5;
+  vL = vUv - vec2(texelSize.x, 0.); vR = vUv + vec2(texelSize.x, 0.);
+  vT = vUv + vec2(0., texelSize.y); vB = vUv - vec2(0., texelSize.y);
+  gl_Position = vec4(aPos, 0., 1.);
+}`;
+  const H = `#version 300 es
+precision highp float;
+precision highp sampler2D;
+in vec2 vUv; in vec2 vL; in vec2 vR; in vec2 vT; in vec2 vB;
+out vec4 o;
+`;
+  const FS = {
+    copy: H + `uniform sampler2D uTexture; void main(){ o = texture(uTexture, vUv); }`,
+    clear: H + `uniform sampler2D uTexture; uniform float value; void main(){ o = value * texture(uTexture, vUv); }`,
+    splat: H + `uniform sampler2D uTarget; uniform float aspectRatio; uniform vec3 color; uniform vec2 p0; uniform vec2 p1; uniform float radius;
+void main(){
+  vec2 p = vUv, a = p0, b = p1;
+  p.x *= aspectRatio; a.x *= aspectRatio; b.x *= aspectRatio;
+  vec2 pa = p - a, ba = b - a;
+  float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-9), 0., 1.);
+  float d = length(pa - ba * h) / radius;
+  o = vec4(texture(uTarget, vUv).xyz + exp(-d * d * 2.) * color, 1.);
+}`,
+    curl: H + `uniform sampler2D uVelocity; void main(){
+  float L = texture(uVelocity, vL).y, R = texture(uVelocity, vR).y, T = texture(uVelocity, vT).x, B = texture(uVelocity, vB).x;
+  o = vec4(.5 * (R - L - T + B), 0., 0., 1.);
+}`,
+    vorticity: H + `uniform sampler2D uVelocity; uniform sampler2D uCurl; uniform float curl; uniform float dt; void main(){
+  float L = texture(uCurl, vL).x, R = texture(uCurl, vR).x, T = texture(uCurl, vT).x, B = texture(uCurl, vB).x, C = texture(uCurl, vUv).x;
+  vec2 f = .5 * vec2(abs(T) - abs(B), abs(R) - abs(L));
+  f /= length(f) + 1e-4; f *= curl * C; f.y *= -1.;
+  o = vec4(texture(uVelocity, vUv).xy + f * dt, 0., 1.);
+}`,
+    divergence: H + `uniform sampler2D uVelocity; void main(){
+  vec2 C = texture(uVelocity, vUv).xy;
+  float L = texture(uVelocity, vL).x, R = texture(uVelocity, vR).x, T = texture(uVelocity, vT).y, B = texture(uVelocity, vB).y;
+  if (vL.x < 0.) L = -C.x; if (vR.x > 1.) R = -C.x; if (vT.y > 1.) T = -C.y; if (vB.y < 0.) B = -C.y;
+  o = vec4(.5 * (R - L + T - B), 0., 0., 1.);
+}`,
+    pressure: H + `uniform sampler2D uPressure; uniform sampler2D uDivergence; void main(){
+  float L = texture(uPressure, vL).x, R = texture(uPressure, vR).x, T = texture(uPressure, vT).x, B = texture(uPressure, vB).x;
+  o = vec4((L + R + B + T - texture(uDivergence, vUv).x) * .25, 0., 0., 1.);
+}`,
+    gradient: H + `uniform sampler2D uPressure; uniform sampler2D uVelocity; void main(){
+  float L = texture(uPressure, vL).x, R = texture(uPressure, vR).x, T = texture(uPressure, vT).x, B = texture(uPressure, vB).x;
+  o = vec4(texture(uVelocity, vUv).xy - vec2(R - L, T - B), 0., 1.);
+}`,
+    advect: H + `uniform sampler2D uVelocity; uniform sampler2D uSource; uniform vec2 velTexel; uniform float dt; uniform float dissipation; void main(){
+  vec2 c = vUv - dt * texture(uVelocity, vUv).xy * velTexel;
+  o = dissipation * texture(uSource, c);
+}`,
+
+    /* particle simulation: one pass per frame over the 512x512 position texture */
+    sim: H + `uniform sampler2D uPos; uniform sampler2D uOrigin; uniform sampler2D uFluidVel; uniform sampler2D uFluidDen;
+uniform float time; uniform float HZ; uniform float uMouseStrength;
+uniform mat4 uProjView; uniform mat4 uModel; uniform mat3 uCamRot;
+uniform int uShapeA; uniform int uShapeB; uniform float uMix;
+uniform float uPull; uniform float uCurlAmp; uniform float uCurlScale;
+uniform mat3 uAlign; uniform mat3 uAlignInv; uniform vec4 uRad; uniform float uSpread;
+
+vec3 qrot(vec3 v, vec4 q){ return v + 2. * cross(q.xyz, cross(q.xyz, v) + q.w * v); }
+
+/* sculpted ring: v.x = mirrored depth, v.yz = ring plane. Bent radius, lobed depth,
+   elliptical section with a half twist so the surface reads as one folded band */
+float shape(vec3 v){
+  vec2 q = v.yz;
+  float th = atan(q.y, q.x);
+  float R = .25 + .03 * sin(3. * th + .6) + .015 * sin(5. * th + 2.1);
+  float c = .035 + .035 * sin(2. * th + .4);
+  vec2 ab = vec2(.075 + .02 * sin(2. * th + 1.9), .055 + .015 * sin(3. * th + .2));
+  vec2 cs = vec2(length(q) - R, v.x - c);
+  float tw = .5 * th + .3, ct = cos(tw), st = sin(tw);
+  cs = vec2(ct * cs.x - st * cs.y, st * cs.x + ct * cs.y);
+  return (length(cs / ab) - 1.) * min(ab.x, ab.y);
+}
+float shapeRing(vec3 p){
+  p.z = sqrt(p.z * p.z + .0215) - sqrt(.012);
+  p = qrot(p, vec4(.5));
+  return shape(p);
+}
+mat2 rot(float a){ float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
+float sdTorusZ(vec3 q, float R, float r){ return length(vec2(length(q.xy) - R, q.z)) - r; }
+float sdBoxFrame(vec3 p, vec3 b, float e){
+  p = abs(p) - b; vec3 q = abs(p + e) - e;
+  return min(min(
+    length(max(vec3(p.x, q.y, q.z), 0.)) + min(max(p.x, max(q.y, q.z)), 0.),
+    length(max(vec3(q.x, p.y, q.z), 0.)) + min(max(q.x, max(p.y, q.z)), 0.)),
+    length(max(vec3(q.x, q.y, p.z), 0.)) + min(max(q.x, max(q.y, p.z)), 0.));
+}
+/* q: camera-aligned frame, roughly the same units as p */
+float shapeOrbits(vec3 q){
+  float t = time * .35;
+  vec3 a = q; a.yz = rot(t) * a.yz;
+  float d = sdTorusZ(a, .30, .02);
+  vec3 b = q; b.xy = rot(1.05) * b.xy; b.xz = rot(-t * 1.3 + 1.) * b.xz;
+  d = min(d, sdTorusZ(b, .25, .02));
+  vec3 c = q; c.xy = rot(-1.05) * c.xy; c.yz = rot(t * .8 + 2.) * c.yz;
+  d = min(d, sdTorusZ(c, .20, .02));
+  return min(d, length(q) - .045);
+}
+float shapeBox(vec3 q){
+  q.xz = rot(time * .25) * q.xz; q.yz = rot(.55) * q.yz;
+  return sdBoxFrame(q, vec3(.2), .012);
+}
+/* a tapering, twisting plume: waves climb it, the points spin around it */
+float shapeColumn(vec3 q){
+  q.xz = rot(q.y * 4. - time * .6) * q.xz;
+  float r = mix(.12, .035, clamp((q.y + .34) / .68, 0., 1.)) + .018 * sin(q.y * 12. - time * 3.);
+  return max(length(q.xz * vec2(1., 1.4)) / 1.2 - r, abs(q.y) - .34);
+}
+float shapeClusters(vec3 q){
+  float d = 1e3;
+  for (int i = 0; i < 4; i++) {
+    float fi = float(i);
+    vec3 c = vec3(-.33 + .22 * fi, .05 * sin(time * .9 + fi * 1.7) + ((i == 1 || i == 2) ? .05 : -.03), .04 * cos(time * .7 + fi));
+    d = min(d, length(q - c) - uRad[i]);
+  }
+  return d;
+}
+float shapeTimeline(vec3 q){
+  float A = .045, k = 9., ph = time * 1.4;
+  float f = A * sin(k * q.x - ph), fp = A * k * cos(k * q.x - ph);
+  float d = max(length(vec2((q.y - f) / sqrt(1. + fp * fp), q.z)) - .014, abs(q.x) - .44);
+  for (int i = 0; i < 3; i++) {
+    float x = -.3 + .3 * float(i);
+    d = min(d, length(q - vec3(x, A * sin(k * x - ph), 0.)) - .05);
+  }
+  return d;
+}
+float shapePortal(vec3 q){ return sdTorusZ(q, .30 + .012 * sin(time * 1.3), .028); }
+float shapeOf(int id, vec3 p){
+  if (id == 0) return shapeRing(p);
+  vec3 q = uAlign * p;
+  if (id == 1) return shapeOrbits(q);
+  if (id == 2) return shapeBox(q);
+  if (id == 3) return shapeColumn(q);
+  if (id == 4) return shapeClusters(q);
+  if (id == 5) return shapeTimeline(q);
+  return shapePortal(q);
+}
+float sdfShape(vec3 p){
+  float l = length(p);
+  if (l > .8) return l - .7;
+  float b = shapeOf(uShapeB, p);
+  return uMix >= 1. ? b : mix(shapeOf(uShapeA, p), b, uMix);
+}
+vec3 sdfNormal(vec3 p){
+  const float e = .001;
+  vec3 g = vec3(sdfShape(p + vec3(e, 0., 0.)) - sdfShape(p - vec3(e, 0., 0.)),
+                sdfShape(p + vec3(0., e, 0.)) - sdfShape(p - vec3(0., e, 0.)),
+                sdfShape(p + vec3(0., 0., e)) - sdfShape(p - vec3(0., 0., e)));
+  return g / (length(g) + 1e-9);
+}
+/* analytic curl of three sine-sum potentials */
+vec3 gsum(vec3 p, vec3 a, vec3 b, vec3 c, vec3 ph){
+  return a * cos(dot(p, a) + ph.x) + b * cos(dot(p, b) + ph.y) + c * cos(dot(p, c) + ph.z);
+}
+vec3 curlField(vec3 p){
+  vec3 g1 = gsum(p, vec3(3.1, 1.7, -2.3), vec3(-1.3, 4.1, 2.2), vec3(2.6, -2.9, 3.7), vec3(0., 1.3, 2.7));
+  vec3 g2 = gsum(p, vec3(-2.7, 3.3, 1.9), vec3(3.9, 1.1, -3.1), vec3(1.4, -3.6, -2.5), vec3(.7, 2.1, 4.3));
+  vec3 g3 = gsum(p, vec3(1.9, -3.1, 2.9), vec3(-3.4, -1.6, 3.2), vec3(2.2, 3.8, -1.2), vec3(1.9, 3.4, .4));
+  vec3 c = vec3(g3.y - g2.z, g1.z - g3.x, g2.x - g1.y);
+  return c;
+}
+vec3 curlNoise(vec3 p){ vec3 c = curlField(p); return c / (length(c) + 1e-6); }
+void main(){
+  vec3 pos = texture(uPos, vUv).xyz;
+  vec3 origin = texture(uOrigin, vUv).xyz;
+  if (length(pos) > .7) pos /= 2.;
+  pos += curlNoise(pos * .1 + time * .05) * 1. * .0002 * HZ;
+  // section turbulence: the raw (divergence-free) curl, so points swirl without clumping
+  pos += curlField(pos * uCurlScale + time * .2) * uCurlAmp * HZ;
+  // dissolve: each point heads back toward its own random home, which re-spreads them evenly
+  pos += (origin * .42 - pos) * uSpread * HZ;
+  vec3 gradient = sdfNormal(pos);
+  float sdf = sdfShape(pos);
+  pos += cross(pos / (length(pos) + 1e-6), gradient) * .0005;
+  pos += -gradient * sdf * uPull;
+  pos += (origin - pos) * .0002 * HZ;
+  // shape-specific drift, in the camera-aligned frame
+  float fw = uMix >= 1. ? 1. : smoothstep(.5, 1., uMix);
+  if (fw > 0. && (uShapeB == 3 || uShapeB == 6)) {
+    vec3 q = uAlign * pos;
+    if (uShapeB == 3) q.xz = rot(.02 * HZ * fw) * q.xz;
+    else if (uShapeB == 6) q.xy = rot(.004 * HZ * fw) * q.xy;
+    pos = uAlignInv * q;
+  }
+  vec4 clip = uProjView * uModel * vec4(pos, 1.);
+  vec2 suv = clip.xy / clip.w * .5 + .5;
+  if (clip.w > 0. && all(greaterThan(suv, vec2(0.))) && all(lessThan(suv, vec2(1.)))) {
+    vec3 flow = uCamRot * vec3(texture(uFluidVel, suv).xy, 0.);
+    pos += flow * .0001 * HZ * uMouseStrength * min(texture(uFluidDen, suv).r, 1.);
+  }
+  o = vec4(pos, 1.);
+}`
+  };
+
+  const PTS_VS = `#version 300 es
+precision highp float;
+precision highp sampler2D;
+in vec4 aRandom;
+uniform sampler2D uPos; uniform mat4 uProj; uniform mat4 uMV; uniform float uDPR; uniform int uN;
+out vec4 vRandom; out float vScale;
+void main(){
+  vec3 pos = texelFetch(uPos, ivec2(gl_VertexID % uN, gl_VertexID / uN), 0).xyz;
+  pos *= mix(1., 1.5, pow(aRandom.y, 150.));
+  vec4 mv = uMV * vec4(pos, 1.);
+  float scale = smoothstep(3., 15., length(mv.xyz)) * mix(.5, 1., aRandom.z);
+  vRandom = aRandom; vScale = scale;
+  gl_Position = scale < .1 ? vec4(2., 2., 2., 1.) : uProj * mv;
+  gl_PointSize = .04 * uDPR * 2. * scale * (1000. / max(-mv.z, .1));
+}`;
+  const PTS_FS = `#version 300 es
+precision highp float;
+in vec4 vRandom; in float vScale;
+uniform sampler2D uMatcap; uniform float time;
+out vec4 o;
+float sl(float b, float s){ return s < .5 ? 2. * b * s + b * b * (1. - 2. * s) : sqrt(b) * (2. * s - 1.) + 2. * b * (1. - s); }
+float ov(float b, float s){ return b < .5 ? 2. * b * s : 1. - 2. * (1. - b) * (1. - s); }
+vec3 softLight(vec3 b, vec3 s, float k){ return vec3(sl(b.r, s.r), sl(b.g, s.g), sl(b.b, s.b)) * k + b * (1. - k); }
+vec3 overlay(vec3 b, vec3 s, float k){ return vec3(ov(b.r, s.r), ov(b.g, s.g), ov(b.b, s.b)) * k + b * (1. - k); }
+void main(){
+  vec2 uv = gl_PointCoord - .5;
+  if (length(uv) > .5 || vScale < .1) discard;
+  vec3 col = vec3(mix(0., .2, vRandom.x));
+  col = mix(col, vec3(.6, .45, 1.), pow(vRandom.z, 100.));
+  float sparkle = .5 + (.4 + sin(time * 4. + vRandom.y * 20.)) * pow(vRandom.z, 10.) * 2.5;
+  float a = sin(time + vRandom.z * 20.) * .5 + 1., c = cos(a), s = sin(a);
+  vec3 mc = texture(uMatcap, vec2(c * uv.x - s * uv.y, s * uv.x + c * uv.y) + .5).rgb;
+  col = softLight(col, mc, .8);
+  col = overlay(col, mc, .2);
+  o = vec4(max(col * sparkle, 0.), 1.);
+}`;
+
+  /* ---- GL helpers ---- */
+  const compile = (type, src) => {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    return s;
+  };
+  const program = (vs, fs, attr) => {
+    const p = gl.createProgram();
+    gl.attachShader(p, compile(gl.VERTEX_SHADER, vs));
+    gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fs));
+    gl.bindAttribLocation(p, 0, attr || 'aPos');
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    const u = {};
+    for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) {
+      const name = gl.getActiveUniform(p, i).name;
+      u[name] = gl.getUniformLocation(p, name);
+    }
+    return { p, u };
+  };
+  const setTexParams = (filter) => {
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filter);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filter);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  };
+  const target = (w, h, fmt, filter) => {
+    const t = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, t); setTexParams(filter);
+    gl.texImage2D(gl.TEXTURE_2D, 0, fmt[0], w, h, 0, gl.RGBA, fmt[1], null);
+    const f = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, f);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+    const ok = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
+    if (ok) { gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); }
+    return { t, f, w, h, ok };
+  };
+  const pingpong = (w, h, fmt, filter) => {
+    let a = target(w, h, fmt, filter), b = target(w, h, fmt, filter);
+    return { get read() { return a; }, get write() { return b; }, swap() { [a, b] = [b, a]; }, ok: a.ok && b.ok };
+  };
+  const F32 = [gl.RGBA32F, gl.FLOAT], F16 = [gl.RGBA16F, gl.HALF_FLOAT];
+
+  const quad = gl.createVertexArray();
+  gl.bindVertexArray(quad);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+
+  const blit = (rt) => {
+    if (rt) { gl.bindFramebuffer(gl.FRAMEBUFFER, rt.f); gl.viewport(0, 0, rt.w, rt.h); }
+    else { gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, canvas.width, canvas.height); }
+    gl.bindVertexArray(quad);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  };
+  const bindTex = (unit, t) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); return unit; };
+
+  /* ---- programs ---- */
+  const P = {};
+  for (const k in FS) P[k] = program(VS, FS[k]);
+  const pts = program(PTS_VS, PTS_FS, 'aRandom');
+
+  /* ---- fluid targets (half float, linear) ---- */
+  const vel = pingpong(SIM, SIM, F16, gl.LINEAR);
+  const dye = pingpong(DYE, DYE, F16, gl.LINEAR);
+  const pres = pingpong(SIM, SIM, F16, gl.NEAREST);
+  const divT = target(SIM, SIM, F16, gl.NEAREST);
+  const curlT = target(SIM, SIM, F16, gl.NEAREST);
+  const fluidOK = vel.ok && dye.ok && pres.ok && divT.ok && curlT.ok;
+
+  /* ---- particle data: origin uniform in [-1,1]^3, random vec4 in 0..1 ---- */
+  const originData = new Float32Array(COUNT * 4), rnd = new Float32Array(COUNT * 4);
+  for (let i = 0; i < COUNT; i++) {
+    originData[i * 4] = Math.random() * 2 - 1;
+    originData[i * 4 + 1] = Math.random() * 2 - 1;
+    originData[i * 4 + 2] = Math.random() * 2 - 1;
+    originData[i * 4 + 3] = 1;
+    rnd[i * 4] = Math.random(); rnd[i * 4 + 1] = Math.random(); rnd[i * 4 + 2] = Math.random(); rnd[i * 4 + 3] = Math.random();
+  }
+  const originTex = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, originTex); setTexParams(gl.NEAREST);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, N, N, 0, gl.RGBA, gl.FLOAT, originData);
+
+  let pos = hasFloat ? pingpong(N, N, F32, gl.NEAREST) : null;
+  if (!pos || !pos.ok) pos = pingpong(N, N, F16, gl.NEAREST);
+  gl.useProgram(P.copy.p);
+  gl.uniform1i(P.copy.u.uTexture, bindTex(0, originTex));
+  blit(pos.read);
+
+  const ptsVAO = gl.createVertexArray();
+  gl.bindVertexArray(ptsVAO);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, rnd, gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0);
+
+  /* ---- matcap sprite ---- */
+  const matcap = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, matcap); setTexParams(gl.LINEAR);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([140, 140, 140, 255]));
+  const img = new Image();
+  img.onload = () => { gl.bindTexture(gl.TEXTURE_2D, matcap); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); };
+  img.src = MATCAP;
+
+  /* ---- matrices (column-major, three.js conventions) ---- */
+  const D2R = Math.PI / 180;
+  const mul = (a, b) => {
+    const o = new Float32Array(16);
+    for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) {
+      let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k];
+      o[c * 4 + r] = s;
+    }
+    return o;
+  };
+  const perspective = (fov, asp, n, f) => {
+    const t = 1 / Math.tan(fov * D2R / 2);
+    return new Float32Array([t / asp, 0, 0, 0, 0, t, 0, 0, 0, 0, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0]);
+  };
+  const compose = (p, r, s) => {   // position, Euler XYZ in degrees, scale
+    const a = Math.cos(r[0] * D2R), b = Math.sin(r[0] * D2R), c = Math.cos(r[1] * D2R), d = Math.sin(r[1] * D2R), e = Math.cos(r[2] * D2R), f = Math.sin(r[2] * D2R);
+    const ae = a * e, af = a * f, be = b * e, bf = b * f;
+    return new Float32Array([
+      c * e * s[0], (af + be * d) * s[0], (bf - ae * d) * s[0], 0,
+      -c * f * s[1], (ae - bf * d) * s[1], (be + af * d) * s[1], 0,
+      d * s[2], -b * c * s[2], a * c * s[2], 0,
+      p[0], p[1], p[2], 1]);
+  };
+  const lookAtOrigin = (eye) => {
+    const l = Math.hypot(eye[0], eye[1], eye[2]);
+    const z = [eye[0] / l, eye[1] / l, eye[2] / l];
+    const xl = Math.hypot(z[2], z[0]) || 1;
+    const x = [z[2] / xl, 0, -z[0] / xl];
+    const y = [z[1] * x[2] - z[2] * x[1], z[2] * x[0] - z[0] * x[2], z[0] * x[1] - z[1] * x[0]];
+    const dot = (u) => u[0] * eye[0] + u[1] * eye[1] + u[2] * eye[2];
+    return {
+      view: new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x), -dot(y), -dot(z), 1]),
+      rot: new Float32Array([...x, ...y, ...z])
+    };
+  };
+  const MODEL = compose([.343, .16, -1], [-28.4, 390, 4.92], [5, 5, 6]);
+  // camera-aligned frame for the section forms: q = (R*S/5) p
+  const ALIGN = new Float32Array([0, 1, 2, 4, 5, 6, 8, 9, 10].map((i) => MODEL[i] / 5));
+  const inv3 = (m) => {
+    const [a, b, c, d, e, f, g, h, i] = m;
+    const A = e * i - f * h, B = -(d * i - f * g), C = d * h - e * g, det = a * A + b * B + c * C;
+    return new Float32Array([A, -(b * i - c * h), b * f - c * e, B, a * i - c * g, -(a * f - c * d), C, -(a * h - b * g), a * e - b * d].map((v) => v / det));
+  };
+  const ALIGN_INV = inv3(ALIGN);
+  const rad = [.1, .1, .1, .1];
+  const sstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const BASE = [-1.17, 0, 6];
+  const cam = BASE.slice();
+
+  /* ---- pointer ---- */
+  let mx = innerWidth / 2, my = innerHeight / 2, px = mx, py = my, fresh = true, lastSplat = 0;
+  const setPointer = (x, y) => { mx = x; my = y; if (fresh) { px = x; py = y; fresh = false; } };
+  addEventListener('mousemove', (e) => setPointer(e.clientX, e.clientY), { passive: true });
+  addEventListener('touchstart', (e) => { const t = e.touches[0]; if (t) { fresh = true; setPointer(t.clientX, t.clientY); } }, { passive: true });
+  addEventListener('touchmove', (e) => { const t = e.touches[0]; if (t) setPointer(t.clientX, t.clientY); }, { passive: true });
+  document.documentElement.addEventListener('mouseleave', () => { fresh = true; });
+  const cmap = (v, a, b, c, d) => c + (d - c) * Math.min(1, Math.max(0, (v - a) / (b - a)));
+
+  /* ---- resize ---- */
+  const resize = () => {
+    const w = Math.max(1, Math.round(innerWidth * DPR)), h = Math.max(1, Math.round(innerHeight * DPR));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  };
+  addEventListener('resize', resize);
+  resize();
+
+  /* ---- fluid ---- */
+  const splat = (p0, p1, cx, cy, radius) => {
+    const s = P.splat; gl.useProgram(s.p);
+    gl.uniform2f(s.u.texelSize, 1 / SIM, 1 / SIM);
+    gl.uniform1f(s.u.aspectRatio, innerWidth / innerHeight);
+    gl.uniform2f(s.u.p0, p0[0], p0[1]); gl.uniform2f(s.u.p1, p1[0], p1[1]);
+    gl.uniform1f(s.u.radius, radius);
+    gl.uniform1i(s.u.uTarget, bindTex(0, vel.read.t));
+    gl.uniform3f(s.u.color, cx, cy, 1);
+    blit(vel.write); vel.swap();
+    gl.uniform1i(s.u.uTarget, bindTex(0, dye.read.t));
+    gl.uniform3f(s.u.color, 1, 1, 1);
+    blit(dye.write); dye.swap();
+  };
+  const fluidStep = () => {
+    const ts = 1 / SIM;
+    let s = P.curl; gl.useProgram(s.p); gl.uniform2f(s.u.texelSize, ts, ts);
+    gl.uniform1i(s.u.uVelocity, bindTex(0, vel.read.t)); blit(curlT);
+
+    s = P.vorticity; gl.useProgram(s.p); gl.uniform2f(s.u.texelSize, ts, ts);
+    gl.uniform1i(s.u.uVelocity, bindTex(0, vel.read.t)); gl.uniform1i(s.u.uCurl, bindTex(1, curlT.t));
+    gl.uniform1f(s.u.curl, CFG.curl); gl.uniform1f(s.u.dt, CFG.dt);
+    blit(vel.write); vel.swap();
+
+    s = P.divergence; gl.useProgram(s.p); gl.uniform2f(s.u.texelSize, ts, ts);
+    gl.uniform1i(s.u.uVelocity, bindTex(0, vel.read.t)); blit(divT);
+
+    s = P.clear; gl.useProgram(s.p); gl.uniform2f(s.u.texelSize, ts, ts);
+    gl.uniform1i(s.u.uTexture, bindTex(0, pres.read.t)); gl.uniform1f(s.u.value, CFG.presDiss);
+    blit(pres.write); pres.swap();
+
+    s = P.pressure; gl.useProgram(s.p); gl.uniform2f(s.u.texelSize, ts, ts);
+    gl.uniform1i(s.u.uDivergence, bindTex(0, divT.t));
+    for (let i = 0; i < CFG.presIter; i++) {
+      gl.uniform1i(s.u.uPressure, bindTex(1, pres.read.t)); blit(pres.write); pres.swap();
+    }
+
+    s = P.gradient; gl.useProgram(s.p); gl.uniform2f(s.u.texelSize, ts, ts);
+    gl.uniform1i(s.u.uPressure, bindTex(0, pres.read.t)); gl.uniform1i(s.u.uVelocity, bindTex(1, vel.read.t));
+    blit(vel.write); vel.swap();
+
+    s = P.advect; gl.useProgram(s.p); gl.uniform2f(s.u.texelSize, ts, ts);
+    gl.uniform2f(s.u.velTexel, ts, ts); gl.uniform1f(s.u.dt, CFG.dt);
+    gl.uniform1i(s.u.uVelocity, bindTex(0, vel.read.t)); gl.uniform1i(s.u.uSource, bindTex(0, vel.read.t));
+    gl.uniform1f(s.u.dissipation, CFG.velDiss);
+    blit(vel.write); vel.swap();
+    gl.uniform1i(s.u.uVelocity, bindTex(0, vel.read.t)); gl.uniform1i(s.u.uSource, bindTex(1, dye.read.t));
+    gl.uniform1f(s.u.dissipation, CFG.denDiss);
+    blit(dye.write); dye.swap();
+  };
+
+  /* ---- frame ---- */
+  const t0 = performance.now();
+  let last = t0;
+  const frame = (now) => {
+    const dt = Math.min(Math.max((now - last) / 1000, 0), 1 / 20); last = now;
+    const HZ = dt * 60, time = (now - t0) / 1000;
+    const W = innerWidth, Hh = innerHeight;
+
+    // gaze camera; on portrait screens pull back so the whole form fits
+    const asp = W / Hh, back = asp < 1 ? Math.min(2.2, 1 / asp) : 1;
+    const tx = (BASE[0] + (mx / W * 2 - 1) * -1) * back, ty = (BASE[1] + (my / Hh * 2 - 1) * 2) * back, tz = BASE[2] * back;
+    cam[0] += (tx - cam[0]) * .05; cam[1] += (ty - cam[1]) * .05; cam[2] += (tz - cam[2]) * .05;
+    const { view, rot } = lookAtOrigin(cam);
+    const proj = perspective(30, asp, .1, 1000);
+    if (asp < .8) proj[9] = -.18;   // lens shift: lift the form into the top of a phone screen
+    const projView = mul(proj, view), mv = mul(view, MODEL);
+
+    gl.disable(gl.BLEND);
+
+    // cursor -> fluid splat
+    if (fluidOK) {
+      if (kick) {   // a soft radial puff from the cloud's centre
+        kick = 0;
+        const c = [.58, .52];
+        for (let k = 0; k < 8; k++) {
+          const t = k / 8 * Math.PI * 2 + .3, d = [Math.cos(t), Math.sin(t)];
+          splat(c, [c[0] + d[0] * .05 / asp, c[1] + d[1] * .05], d[0] * 160, d[1] * 160, .09);
+        }
+      }
+      const dx = mx - px, dy = my - py, len = Math.hypot(dx, dy);
+      if (len > .01) {
+        const t = performance.now();
+        const radius = cmap(len, 0, 5, 0, 60) * .6 * (isMobile ? .8 : 1);
+        const mult = cmap(len, 0, 15, 0, 10);
+        const p1 = [mx / W, 1 - my / Hh];
+        const p0 = t - lastSplat > 50 ? p1 : [px / W, 1 - py / Hh];
+        splat(p0, p1, dx * mult * CFG.force, -dy * mult * CFG.force, Math.max(radius / 200, 1e-4));
+        lastSplat = t;
+      }
+      fluidStep();
+    }
+    px = mx; py = my;
+
+    // particle simulation
+    let s = P.sim; gl.useProgram(s.p);
+    gl.uniform2f(s.u.texelSize, 1 / N, 1 / N);
+    gl.uniform1i(s.u.uPos, bindTex(0, pos.read.t));
+    gl.uniform1i(s.u.uOrigin, bindTex(1, originTex));
+    gl.uniform1i(s.u.uFluidVel, bindTex(2, vel.read.t));
+    gl.uniform1i(s.u.uFluidDen, bindTex(3, dye.read.t));
+    // section form: morph from shape a to b, with the chaos-then-form special case
+    const e = now / 1000 - FXS.t0;
+    let m = sstep(0, 1.4, e), pull = .5, camp = 0, spread = 0, mouseK = 1;
+    if (m < 1) { const w = Math.sin(Math.PI * m); pull = .5 * (.06 + .94 * sstep(.6, 1, m)); camp = .00025 * w; spread = .05 * w; }
+    if (FXS.b === 2) {   // chaos, then form
+      mouseK = 2.5; m = 1;
+      if (e < 1.6) { pull = 0; camp = .0006; spread = .04; }
+      else { const k = sstep(1.6, 3, e); pull = .5 * k * k; camp = .0006 * (1 - k); spread = .04 * (1 - k); }
+    }
+    for (let i = 0; i < 4; i++) rad[i] += ((FXS.active === i ? .15 : FXS.active < 0 ? .1 : .07) - rad[i]) * .08;
+    gl.uniform1f(s.u.time, time); gl.uniform1f(s.u.HZ, HZ); gl.uniform1f(s.u.uMouseStrength, CFG.mouse * mouseK);
+    gl.uniform1i(s.u.uShapeA, FXS.a); gl.uniform1i(s.u.uShapeB, FXS.b); gl.uniform1f(s.u.uMix, m);
+    gl.uniform1f(s.u.uPull, pull); gl.uniform1f(s.u.uCurlAmp, camp); gl.uniform1f(s.u.uCurlScale, 1.5); gl.uniform1f(s.u.uSpread, spread);
+    gl.uniformMatrix3fv(s.u.uAlign, false, ALIGN); gl.uniformMatrix3fv(s.u.uAlignInv, false, ALIGN_INV);
+    gl.uniform4f(s.u.uRad, rad[0], rad[1], rad[2], rad[3]);
+    gl.uniformMatrix4fv(s.u.uProjView, false, projView);
+    gl.uniformMatrix4fv(s.u.uModel, false, MODEL);
+    gl.uniformMatrix3fv(s.u.uCamRot, false, rot);
+    blit(pos.write); pos.swap();
+
+    // draw points, additive
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+    s = pts; gl.useProgram(s.p);
+    gl.uniform1i(s.u.uPos, bindTex(0, pos.read.t));
+    gl.uniform1i(s.u.uMatcap, bindTex(1, matcap));
+    gl.uniformMatrix4fv(s.u.uProj, false, proj);
+    gl.uniformMatrix4fv(s.u.uMV, false, mv);
+    gl.uniform1f(s.u.uDPR, DPR); gl.uniform1i(s.u.uN, N); gl.uniform1f(s.u.time, time);
+    gl.bindVertexArray(ptsVAO);
+    gl.drawArrays(gl.POINTS, 0, COUNT);
+    gl.disable(gl.BLEND);
+
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+} catch (err) {
+  console.warn('WebGL setup failed', err);
+}
+}
+</script>
+</body>
+</html>

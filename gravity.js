@@ -57,13 +57,15 @@ if (!lateStart) window.scrollTo(0, 0);
 
 const smooth = { current: 0, target: 0, active: false, locked: !lateStart };
 const maxScroll = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-let drawerOpen = false;
+// The drawer itself is driven by a classic script in index.html (so the design
+// picker works without this module); here we only ask whether it is open.
 const drawerEl = document.getElementById('drawer');
+const drawerOpen = () => !!(window.__drawer && window.__drawer.isOpen());
 
 if (!reduceMotion) {
   window.addEventListener('wheel', (e) => {
     if (e.ctrlKey) return;                                   // keep pinch-zoom
-    if (drawerOpen) { if (!drawerEl.contains(e.target)) e.preventDefault(); return; }
+    if (drawerOpen()) { if (!drawerEl.contains(e.target)) e.preventDefault(); return; }
     e.preventDefault();
     if (smooth.locked) return;
     let d = e.deltaY;
@@ -92,7 +94,7 @@ document.addEventListener('click', (e) => {
   const el = id && document.getElementById(id);
   if (!el) return;
   e.preventDefault();
-  if (drawerOpen) closeDrawer();
+  if (drawerOpen()) window.__drawer.close();
   const y = id === 'hero' ? 0 : Math.min(maxScroll(), el.getBoundingClientRect().top + window.scrollY);
   if (reduceMotion || smooth.locked) { window.scrollTo(0, y); }
   else { smooth.current = window.scrollY; smooth.target = y; smooth.active = true; }
@@ -150,15 +152,6 @@ const observeReveals = () => document.querySelectorAll('.reveal:not(.in), .revea
     }, { threshold: 0.35 }).observe(vid);
   }
 }
-
-/* ================= Drawer ================= */
-const scrim = document.getElementById('scrim');
-const openDrawer = () => { drawerOpen = true; drawerEl.classList.add('open'); scrim.classList.add('open'); drawerEl.setAttribute('aria-hidden', 'false'); document.getElementById('close-controls').focus(); };
-function closeDrawer() { drawerOpen = false; drawerEl.classList.remove('open'); scrim.classList.remove('open'); drawerEl.setAttribute('aria-hidden', 'true'); }
-document.getElementById('open-controls').addEventListener('click', openDrawer);
-document.getElementById('close-controls').addEventListener('click', closeDrawer);
-scrim.addEventListener('click', closeDrawer);
-window.addEventListener('keydown', e => { if (e.key === 'Escape' && drawerOpen) closeDrawer(); });
 
 /* ================= WebGL scene ================= */
 const sceneContainer = document.getElementById('scene');

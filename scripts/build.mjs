@@ -8,11 +8,12 @@ import { basename, dirname, extname, join, relative } from 'node:path';
 // cached HTML document still has its styles.
 //
 // Pages:
-//   index.html     — v2 (gravity scene)
-//   v1/index.html  — previous portfolio, kept as an archive
+//   index.html     — Gravity design (default)
+//   orbit/index.html — Orbit design (the previous portfolio)
+//   particle/index.html is self-contained and needs no build
 const pages = [
   { html: 'index.html', sources: ['gravity.css', 'gravity.js'] },
-  { html: 'v1/index.html', sources: ['v1/portfolio.css', 'v1/navigation.js', 'v1/hero.css', 'v1/hero-motion.js', 'v1/cursor-build.css', 'v1/cursor-build.js'] },
+  { html: 'orbit/index.html', sources: ['orbit/portfolio.css', 'orbit/navigation.js', 'orbit/hero.css', 'orbit/hero-motion.js', 'orbit/cursor-build.css', 'orbit/cursor-build.js'] },
 ];
 
 await mkdir('assets', { recursive: true });
@@ -41,9 +42,9 @@ for (const page of pages) {
   await writeFile(page.html, html);
 }
 
-const publicFiles = ['index.html', 'styles.css', 'script.js', 'assets', 'itpt-demo', 'chronote-demo', 'christmas', 'v1/index.html'];
+const publicFiles = ['index.html', 'styles.css', 'script.js', 'assets', 'itpt-demo', 'chronote-demo', 'christmas', 'orbit/index.html', 'particle', 'v1/index.html', 'v3/index.html'];
 for (const file of publicFiles) await access(file);
 await rm('dist', { recursive: true, force: true });
 await mkdir('dist', { recursive: true });
 for (const file of publicFiles) await cp(file, join('dist', file), { recursive: true });
-console.log('Static portfolio built (v2 + v1 archive). Versioned assets and legacy cached-page assets included.');
+console.log('Static portfolio built (Gravity, Orbit, Particle). Versioned assets and legacy cached-page assets included.');

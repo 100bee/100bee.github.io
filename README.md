@@ -11,29 +11,38 @@ https://100bee.github.io/
 
 프로젝트 설명은 2026-09-09 공개 README 기준입니다. Lawg 이미지는 저장소의 리포트 화면 시안입니다. 기존 소개·학력·연락처와 Chronote UI 데모를 유지합니다.
 
-## 버전
+## 디자인
 
-- `/` — v2: Three.js 중력 씬(구슬이 모이고 → 떨어지고 → `</>` 모양으로 조립되고 → 화면 밖으로 날아감) 뒤에 프로젝트·이력·연락처
-- `/v1/` — 이전 포트폴리오. 그대로 보관하며 검색 노출은 막아 두었습니다(`noindex`).
+같은 내용을 세 가지 디자인으로 보여 줍니다. 기본은 Gravity이고, 각 디자인의 Design 메뉴에서 서로 오갈 수 있습니다(Gravity는 상단 `Design` 버튼과 설정 패널, Particle은 오른쪽 위, Orbit은 상단 메뉴).
+
+- `/` — **Gravity** (기본): Three.js 중력 씬(구슬이 모이고 → 떨어지고 → `</>` 모양으로 조립되고 → 화면 밖으로 날아감) 뒤에 프로젝트·이력·연락처
+- `/particle/` — **Particle**: 검은 배경의 WebGL2 파티클을 커서가 유체처럼 흩트리고, 섹션마다 파티클 형태가 바뀝니다. 파일 하나(`particle/index.html`)로 동작하며 빌드가 필요 없습니다.
+- `/orbit/` — **Orbit**: 이전 포트폴리오 디자인(흰 배경, 궤도선, 커서로 조립되는 글자)
+- `/v1/`, `/v3/` — 예전 주소. 각각 `/orbit/`, `/particle/`로 이동합니다.
+
+Gravity 외의 디자인은 검색 노출을 막고(`noindex`) 기본 주소를 canonical로 둡니다.
 - `/christmas/` — ASCII 크리스마스 트리 토이 프로젝트. 파일 하나(`christmas/index.html`)로 동작하며 빌드 과정이 필요 없습니다. 방명록은 Supabase `wishes` 테이블에 저장돼 모든 방문자가 함께 보고(글쓴이는 자기 글만 삭제 가능, `#admin`으로 로그인한 관리자는 모든 글 삭제 가능), 페이지에 넣은 DejaVu Sans Mono 폰트의 라이선스는 `christmas/FONT-LICENSE.txt`에 있습니다.
 
 ## 실행과 배포 준비
 
 - `npm run dev`: http://127.0.0.1:4173
-- `npm run build`: 내용 해시가 붙은 CSS·JS를 `assets/`에 생성하고 각 페이지(`index.html`, `v1/index.html`)의 참조를 갱신한 뒤, 동일한 공개 파일을 `dist/`에 복사합니다.
+- `npm run build`: 내용 해시가 붙은 CSS·JS를 `assets/`에 생성하고 각 페이지(`index.html`, `orbit/index.html`)의 참조를 갱신한 뒤, 동일한 공개 파일을 `dist/`에 복사합니다.
 - GitHub Pages는 기존처럼 `main` 브랜치의 루트에서 배포합니다.
 - 별도 의존성 설치 없이 Python 3와 Node.js 18 이상을 사용합니다. Three.js는 unpkg CDN에서 불러옵니다.
 
 ## 수정할 소스
 
-v2 (루트)
+Gravity (루트)
 - `index.html`: 본문
 - `gravity.css`: 전체 스타일
 - `gravity.js`: 스크롤 진행도, 스무스 스크롤, WebGL 씬·물리, 팔레트 설정 패널
 
-v1 (`v1/`)
-- `v1/index.html`, `v1/portfolio.css`, `v1/navigation.js`, `v1/hero.css`, `v1/hero-motion.js`, `v1/cursor-build.css`, `v1/cursor-build.js`
-- `itpt-demo/`, `chronote-demo/`: 두 버전이 함께 쓰는 로고와 UI 데모
+Orbit (`orbit/`)
+- `orbit/index.html`, `orbit/portfolio.css`, `orbit/navigation.js`, `orbit/hero.css`, `orbit/hero-motion.js`, `orbit/cursor-build.css`, `orbit/cursor-build.js`
+
+Particle (`particle/`)
+- `particle/index.html`: 본문·스타일·WebGL 코드가 모두 이 파일 안에 있습니다.
+- `itpt-demo/`, `chronote-demo/`: 세 디자인이 함께 쓰는 로고·영상과 UI 데모
 
 CSS·JS를 바꾼 뒤에는 반드시 `npm run build`를 실행하고, 갱신된 HTML과 생성된 해시 파일을 함께 반영합니다. 같은 파일명으로 다른 내용이 캐시되는 것을 방지하기 위한 구성입니다. 이전 해시 파일과 루트의 `styles.css`, `script.js`는 이전 HTML을 캐시한 방문자의 화면을 위해 유지합니다.
 

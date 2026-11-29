@@ -14,7 +14,7 @@
   { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
   </script>
   <link rel="modulepreload" href="https://unpkg.com/three@0.160.0/build/three.module.js" crossorigin>
-  <link rel="stylesheet" href="./assets/gravity.83cc3df7d778.css">
+  <link rel="stylesheet" href="./assets/gravity.1ab7fb79a5d5.css">
   <script>
   // Boot: hide content behind the loader only when JS runs. If the WebGL module
   // never arrives (CDN blocked, old browser), reveal the page without the scene.
@@ -37,7 +37,7 @@
     window.__gravityTimer = setTimeout(function () { window.__gravityReveal(true); }, 7000);
   })();
   </script>
-  <script type="module" src="./assets/gravity.13bbe7e2b9a1.js"></script>
+  <script type="module" src="./assets/gravity.48af4065554d.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#about">본문으로 건너뛰기</a>
@@ -60,10 +60,10 @@
 <header id="header">
   <a href="#hero" class="wordmark">JISEOK JUNG</a>
   <nav class="nav" aria-label="메인 메뉴">
-    <a href="#about">About</a><a href="#work">Work</a><a href="#journey">Journey</a><a href="#contact">Contact</a><a href="./v1/" class="nav-v1">v1</a>
+    <a href="#about">About</a><a href="#work">Work</a><a href="#journey">Journey</a><a href="#contact">Contact</a><a class="nav-design" href="#contact" data-open-design aria-haspopup="dialog" aria-controls="drawer">Design</a>
   </nav>
   <div class="hdr-right">
-    <button class="glass-btn" id="open-controls" aria-label="색 테마 바꾸기"><i data-icon="sliders"></i></button>
+    <button class="glass-btn" id="open-controls" aria-label="디자인과 색 바꾸기"><i data-icon="sliders"></i></button>
     <a href="mailto:wjdwltjr3939@naver.com" class="hdr-cta">연락하기<i data-icon="arrow-up-right"></i></a>
   </div>
 </header>
@@ -254,7 +254,8 @@
           <div class="f-col reveal-up" style="--d:0.16s"><div class="f-col-t">Elsewhere</div><ul>
             <li><a href="https://github.com/100bee" target="_blank" rel="noopener noreferrer">GitHub<i data-icon="arrow-up-right"></i></a></li>
             <li><a href="./chronote-demo/" target="_blank" rel="noopener noreferrer">Chronote 데모<i data-icon="arrow-up-right"></i></a></li>
-            <li><a href="./v1/">Portfolio v1<i data-icon="arrow-up-right"></i></a></li>
+            <li><a href="./particle/">Particle 디자인<i data-icon="arrow-up-right"></i></a></li>
+            <li><a href="./orbit/">Orbit 디자인<i data-icon="arrow-up-right"></i></a></li>
           </ul></div>
         </div>
       </div>
@@ -275,21 +276,59 @@
 <div id="scrim"></div>
 <aside id="drawer" aria-hidden="true" aria-labelledby="drawer-title">
   <div class="dr-head">
-    <div class="dr-title" id="drawer-title"><i data-icon="sliders"></i>Color theme</div>
+    <div class="dr-title" id="drawer-title"><i data-icon="sliders"></i>Design</div>
     <button class="dr-close" id="close-controls" aria-label="닫기"><i data-icon="x"></i></button>
   </div>
-  <p class="dr-note">사이트 전체의 색 계열을 고릅니다. 고른 계열 안에서 스크롤에 따라 구슬과 배경의 밝기가 바뀝니다.</p>
   <div class="dr-sec">
-    <div class="dr-sec-t"><i data-icon="sparkles"></i>Palette</div>
-    <div class="themes" id="themes"></div>
+    <div class="dr-sec-t"><i data-icon="layers"></i>Theme</div>
+    <nav class="designs" aria-label="디자인 고르기">
+      <span class="design sel" aria-current="page"><span class="design-name">Gravity</span><span class="design-desc">중력 구슬 씬 · 기본</span></span>
+      <a class="design" href="./particle/"><span class="design-name">Particle</span><span class="design-desc">검은 배경 파티클</span></a>
+      <a class="design" href="./orbit/"><span class="design-name">Orbit</span><span class="design-desc">궤도선과 커서 조립</span></a>
+    </nav>
+  </div>
+  <div class="dr-palette">
+    <p class="dr-note">사이트 전체의 색 계열을 고릅니다. 고른 계열 안에서 스크롤에 따라 구슬과 배경의 밝기가 바뀝니다.</p>
+    <div class="dr-sec">
+      <div class="dr-sec-t"><i data-icon="sparkles"></i>Palette</div>
+      <div class="themes" id="themes"></div>
+    </div>
   </div>
   <div class="dr-foot">
     <div class="dr-row"><span>RENDER ENGINE</span><span>THREE.JS WEBGL</span></div>
     <div class="dr-row"><span>DYNAMICS SOLVER</span><span>3D COLLISION VERLET</span></div>
-    <div class="dr-row"><span>PREVIOUS VERSION</span><a href="./v1/">PORTFOLIO V1 ↗</a></div>
     <button class="reset" id="reset-theme"><i data-icon="rotate-ccw"></i>Reset Defaults</button>
   </div>
 </aside>
+
+<script>
+// Drawer (design picker + palette). A classic script, so the design picker still opens
+// when the WebGL module or its CDN is unavailable. gravity.js reads window.__drawer.
+(function () {
+  var drawer = document.getElementById('drawer'), scrim = document.getElementById('scrim');
+  var closeBtn = document.getElementById('close-controls'), lastFocus = null;
+  function isOpen() { return drawer.classList.contains('open'); }
+  function open(e) {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    // Palettes are drawn by gravity.js; without it the drawer shows the designs only.
+    drawer.classList.toggle('lite', !document.querySelector('#themes .theme'));
+    lastFocus = document.activeElement;
+    drawer.classList.add('open'); scrim.classList.add('open'); drawer.setAttribute('aria-hidden', 'false');
+    closeBtn.focus();
+  }
+  function close() {
+    if (!isOpen()) return;
+    drawer.classList.remove('open'); scrim.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true');
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  document.getElementById('open-controls').addEventListener('click', open);
+  document.querySelectorAll('[data-open-design]').forEach(function (b) { b.addEventListener('click', open); });
+  closeBtn.addEventListener('click', close);
+  scrim.addEventListener('click', close);
+  window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) close(); });
+  window.__drawer = { open: open, close: close, isOpen: isOpen };
+})();
+</script>
 
 <script>
 // Icons (lucide, inline SVG) — classic script so they render even without WebGL.
@@ -304,6 +343,7 @@
     'mail': '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
     'x': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
     'sparkles': '<path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/>',
+    'layers': '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
     'rotate-ccw': '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>'
   };
   document.querySelectorAll('i[data-icon]').forEach(function (el) {
