@@ -12,6 +12,7 @@ html:not(.cb-on) [data-cb-replay] { display: none; }
 .cb-cursor svg { display: block; transform-origin: 2px 2px; transition: transform .12s ease; filter: drop-shadow(0 2px 3px rgb(0 0 0 / .22)); }
 .cb-cursor.is-pressed svg { transform: scale(.86); }
 .cb-label { position: absolute; left: 16px; top: 20px; padding: 4px 9px; border-radius: 3px 999px 999px 999px; color: #fff; white-space: nowrap; font: 500 12px/1.25 "DM Mono", ui-monospace, monospace; letter-spacing: 0; }
+.cb-cursor.cb-flip .cb-label { left: auto; right: -6px; border-radius: 999px 3px 999px 999px; }
 .cb-ring { position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; box-sizing: border-box; border: 2px solid; border-radius: 50%; animation: cb-ring .42s ease-out forwards; }
 @keyframes cb-ring { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
 
@@ -27,5 +28,11 @@ html:not(.cb-on) [data-cb-replay] { display: none; }
 .cb-pressed { transform: scale(.97); transition: transform .12s ease; }
 
 .cb-skip { position: fixed; right: 24px; top: 104px; z-index: 91; min-height: 44px; padding: 0 18px; border: 1px solid #ccd5e3; border-radius: 999px; background: #fff; color: #3b4555; font: 500 13px "Noto Sans KR", sans-serif; cursor: pointer; box-shadow: 0 8px 24px -16px rgb(12 35 88 / .5); }
+@media (max-width: 760px) {
+  .cb-cursor svg { width: 18px; height: 20px; }
+  .cb-label { left: 13px; top: 17px; padding: 3px 7px; font-size: 10px; }
+  .cb-dim { font-size: 10px; top: calc(100% + 6px); }
+  .cb-skip { right: 16px; top: 84px; min-height: 40px; padding: 0 14px; font-size: 12px; }
+}
 .cb-skip:hover { border-color: #14171e; color: #14171e; }
 .cb-skip:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
