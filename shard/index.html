@@ -557,34 +557,48 @@ function spanAtX(poly,x){let a=1e9,b=-1e9;for(let i=0,j=poly.length-1;i<poly.len
 function safeY(poly,xa,xb,m){let a=-1e9,b=1e9;for(let i=0;i<=12;i++){const [t,u]=spanAtX(poly,xa+(xb-xa)*i/12);if(t<1e8){a=Math.max(a,t+m);b=Math.min(b,u-m);}}return [a,b];}
 function cellPoly(c){const {BP,KIND,A,CELLS}=PAT,{pw,ph}=L;
   return CELLS[c].map(i=>{const k=KIND[i];return [BP[i][0]*pw,BP[i][1]*ph,(k===1||k===2?A[0]:k===3?A[1]:0)*pw,(k===4||k===5?A[0]:k===3?A[2]:0)*ph];});}
-function addCard(P,k,box,compact){
+/* lvl (phones only): when the cell is too short for the whole subtitle, drop the least important line instead of
+   cutting the sentence. 0 everything, 1 without the "01 · kind" line, 2 also without "자세히 보기" (the name stays a
+   link and the whole shard is tappable), 3 also a slightly smaller subtitle. Returns whether the subtitle fit in full. */
+function addCard(P,k,box,compact,lvl=0){
   const pr=PROJ[k],{T,pw,ph}=L,key='c'+k;
-  const ms=Math.max(11*T,10),ss=compact?12:Math.max(13.5*T,12),ts=Math.max(11*T,10),gs=compact?12:Math.max(12.5*T,11.5);
+  const ms=Math.max(11*T,10),ss=compact?(lvl>2?11:12):Math.max(13.5*T,12),ts=Math.max(11*T,10),gs=compact?12:Math.max(12.5*T,11.5);
   const g=compact?0:Math.min(Math.max(.03*pw,30),54);
+  const meta=lvl<1,go=lvl<2,lh=compact?(lvl>2?1.3:1.38):1.5;
   // the box is a guide; the cut edges drift and slant, so clamp it to the cell with a margin (bottom row decides the left edge)
   const poly=cellPoly(k+1),mg=Math.max(18,.019*pw),mgy=compact?8:Math.max(14,.014*pw);
-  let y0=box[1]*ph,y1=box[3]*ph;
-  const x0=Math.max(box[0]*pw,safeX(poly,y0-ms,y1+gs*.4,mg)[0]);
-  const x1=Math.min(box[2]*pw,safeX(poly,y0-ms,y0+(y1-y0)*.62,mg)[1]),w=x1-x0;
+  let y0=box[1]*ph,y1=box[3]*ph,ya=y0-ms,yb=y1+gs*.4;
+  if(compact){   // short phone cells: keep the box and the sampled band inside the cell's top and bottom cuts first.
+    // A band that grazes a nearly level cut reads as "no room at all" and the text used to land outside the shard.
+    const pre=safeY(poly,box[0]*pw,box[2]*pw,mgy);
+    if(pre[0]<pre[1]){y0=Math.max(y0,pre[0]);y1=Math.min(y1,pre[1]);ya=Math.max(y0-ms,pre[0]-mgy+1);yb=Math.min(y1+gs*.4,pre[1]+mgy-1);}
+  }
+  const x0=Math.max(box[0]*pw,safeX(poly,ya,yb,mg)[0]);
+  const x1=Math.min(box[2]*pw,safeX(poly,ya,y0+(y1-y0)*.62,mg)[1]),w=x1-x0;
   const gx=Math.min(box[2]*pw,safeX(poly,y1-g,y1+g*.1,mg)[1])-g;
   const sy=safeY(poly,x0,Math.max(x1,gx+g),mgy);y0=Math.max(y0,sy[0]);y1=Math.min(y1,sy[1]-(g?g*.08:gs*.25));
-  let ns=compact?Math.min(.066*pw,24):Math.min(.028*pw,.062*ph);ns=Math.min(ns,w*.98/(textW(pr.name,100,600,-.03)/100));
+  if(y1-y0<ms+ns_min(pw))y1=y0+ms+ns_min(pw);   // never fold a very short cell inside out
+  let ns=compact?Math.min(.066*pw,lvl>2?21:24):Math.min(.028*pw,.062*ph);ns=Math.min(ns,w*.98/(textW(pr.name,100,600,-.03)/100));
   const subs=wrap(pr.sub,ss,400,w);
   let tags=pr.tags;while(textW(tags,ts,400,0)>w&&tags.includes(' · '))tags=tags.slice(0,tags.lastIndexOf(' · '));
   let nSub=subs.length,useTags=!compact;
-  const hgt=()=>ms+ms*1.15+ns+(nSub?ns*.38+nSub*ss*1.5:0)+(useTags?ss*.5+ts*1.25:0);
-  const avail=(y1-y0)-Math.max(gs*2.4,g+10);
+  const hgt=()=>(meta?ms+ms*1.15:ns*.12)+ns+(nSub?ns*.38+nSub*ss*lh:0)+(useTags?ss*.5+ts*1.25:0);
+  const avail=(y1-y0)-(go?Math.max(gs*2.4,g+10):gs*.2);
   while(hgt()>avail){if(useTags)useTags=false;else if(nSub)nSub--;else break;}
   let y=y0+ms*.9;
-  let kt=pr.n+' · '+pr.kind;if(textW(kt,ms,400,0)>w)kt=pr.n+' · '+pr.kind.split(' · ')[0];if(textW(kt,ms,400,0)>w)kt=pr.n;
-  P.push({key:key+'m',t:kt,x:x0,y,s:ms,w:400,tr:0,c:'meta',card:k});
-  y+=ms*1.15+ns*.8;
+  if(meta){
+    let kt=pr.n+' · '+pr.kind;if(textW(kt,ms,400,0)>w)kt=pr.n+' · '+pr.kind.split(' · ')[0];if(textW(kt,ms,400,0)>w)kt=pr.n;
+    P.push({key:key+'m',t:kt,x:x0,y,s:ms,w:400,tr:0,c:'meta',card:k});
+    y+=ms*1.15+ns*.8;
+  }else y=y0+ns*.92;
   P.push({key:key+'n',kind:'link',t:pr.name,href:'#'+pr.id,x:x0,y,s:ns,w:600,tr:-.03,c:'cname',hc:'strong',card:k});
-  if(nSub){y+=ns*.38+ss*1.05;for(let i=0;i<nSub;i++){const t=subs[i]+(i===nSub-1&&nSub<subs.length?'…':'');P.push({key:key+'s'+i,t,x:x0,y,s:ss,w:400,tr:0,c:'csub',card:k});y+=ss*1.5;}y-=ss*1.5;}
+  if(nSub){y+=ns*.38+ss*1.05;for(let i=0;i<nSub;i++){const t=subs[i]+(i===nSub-1&&nSub<subs.length?'…':'');P.push({key:key+'s'+i,t,x:x0,y,s:ss,w:400,tr:0,c:'csub',card:k});y+=ss*lh;}y-=ss*lh;}
   if(useTags){y+=ss*.5+ts*1.25;P.push({key:key+'t',t:tags,x:x0,y,s:ts,w:400,tr:0,c:'tags',card:k});}
-  P.push({key:key+'g',kind:'link',ul:1,t:'자세히 보기 →',href:'#'+pr.id,x:x0,y:y1-gs*.25,s:gs,w:500,tr:0,c:'go',hc:'lav',card:k});
+  if(go)P.push({key:key+'g',kind:'link',ul:1,t:'자세히 보기 →',href:'#'+pr.id,x:x0,y:y1-gs*.25,s:gs,w:500,tr:0,c:'go',hc:'lav',card:k});
   if(g)P.push({key:key+'y',kind:'glyph',type:pr.g,x:gx,y:y1-g*.92,rect:{x:gx,top:y1-g*.92,wd:g,ht:g},card:k});
+  return nSub===subs.length;
 }
+const ns_min=pw=>Math.min(.066*pw,24);
 
 function heroItems(F){
   const {pw,ph,T,portrait}=L,P=[];
@@ -610,7 +624,7 @@ function heroItems(F){
 function buildItems(){
   const {pw,ph,T,portrait,bw,navH,S}=L,N=[];
   let F=portrait?Math.min(.14*pw,.085*ph):Math.min(.078*pw,.2*ph);
-  const limit=portrait?ph*.6:(ph>=400?ph*.94-Math.max(11*T,9)*2.6:ph-10);
+  const limit=portrait?ph*(ph<640?.5:.6):(ph>=400?ph*.94-Math.max(11*T,9)*2.6:ph-10);
   let HI=heroItems(F);while(HI.bottom>limit&&F>22){F*=.9;HI=heroItems(F);}
   const P=HI.P,pad=HI.pad;
   PAT=portrait?makePP(clamp(HI.bottom/ph+.045,.34,.62)):PL;
@@ -619,7 +633,11 @@ function buildItems(){
     P.push({key:'copy',t:'© 2026 Jiseok Jung',x:pad,y:fy,s:fs,w:400,tr:0,c:'foot'});
     P.push({key:'gh',kind:'link',ul:1,ext:1,t:gt,href:'https://github.com/100bee',x:pw-pad-textW(gt,fs,400,0),y:fy,s:fs,w:400,tr:0,c:'foot2',hc:'strong'});
   }
-  for(let k=0;k<4;k++)addCard(P,k,PAT.BOX[k+1],portrait);
+  if(portrait){   // one level for all four cards, so they stay alike
+    let Q=[];
+    for(let lvl=0;lvl<4;lvl++){Q=[];let ok=true;for(let k=0;k<4;k++)ok=addCard(Q,k,PAT.BOX[k+1],true,lvl)&&ok;if(ok)break;}
+    P.push(...Q);
+  }else for(let k=0;k<4;k++)addCard(P,k,PAT.BOX[k+1],false);
   const np=Math.max(30*S,16),cy=navH/2,ms=18*T,nf=16*T;
   const brandX=np+ms+10*T,brandEnd=brandX+textW('Jiseok Jung',nf,600,-.01);
   N.push({key:'mark',kind:'mark',x:np,y:cy,rect:{x:np,top:cy-ms/2,wd:ms,ht:ms}});
