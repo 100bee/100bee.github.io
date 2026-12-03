@@ -49,6 +49,17 @@ window.addEventListener('pointermove', e => {
   mousePos.y = -(e.clientY / window.innerHeight) * 2 + 1;
 });
 document.documentElement.addEventListener('pointerleave', () => { mousePos.x = 99; mousePos.y = 99; });
+// Touch: a tap pushes the balls once (pointerdown), and the push point is cleared
+// when the finger lifts or the browser takes the gesture over for scrolling.
+// Without this the last touched spot kept repelling the balls forever.
+const setPointer = (e) => {
+  mousePos.x = (e.clientX / window.innerWidth) * 2 - 1;
+  mousePos.y = -(e.clientY / window.innerHeight) * 2 + 1;
+};
+const clearTouch = (e) => { if (e.pointerType !== 'mouse') { mousePos.x = 99; mousePos.y = 99; mousePos.isDown = false; } };
+window.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') setPointer(e); }, { passive: true });
+window.addEventListener('pointerup', clearTouch, { passive: true });
+window.addEventListener('pointercancel', clearTouch, { passive: true });
 window.addEventListener('mousedown', () => mousePos.isDown = true);
 window.addEventListener('mouseup',   () => mousePos.isDown = false);
 
@@ -165,11 +176,15 @@ function createGravityScene(container, theme, onReady) {
   camera.position.set(0, 0, 11);
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  // Phones and tablets: lighter geometry, no shadow pass, no transmission pass.
+  const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+  const isMobile = window.innerWidth < 768;
+  const lite = isMobile || isTouch;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, lite ? 1.5 : 2));
   renderer.setSize(container.clientWidth, container.clientHeight);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
-  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.enabled = !lite;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const hemiLight = new THREE.HemisphereLight(0xffffff, new THREE.Color(theme.pal.hero[2]), 1.6);
@@ -177,7 +192,7 @@ function createGravityScene(container, theme, onReady) {
 
   const keyLight = new THREE.DirectionalLight(0xffffff, 1.4);
   keyLight.position.set(-6, 10, 8);
-  keyLight.castShadow = true;
+  keyLight.castShadow = !lite;
   keyLight.shadow.mapSize.width = 2048;
   keyLight.shadow.mapSize.height = 2048;
   keyLight.shadow.camera.near = 0.5;
@@ -212,7 +227,6 @@ function createGravityScene(container, theme, onReady) {
   };
   updateFrustumBounds();
 
-  const isMobile = window.innerWidth < 768;
   const ballCount = isMobile ? 64 : 104;
 
   // --- Palette ---
@@ -226,7 +240,7 @@ function createGravityScene(container, theme, onReady) {
   const curPal = toPal(theme.pal.hero);    // what is shown; eases toward wantPal (smooth theme swaps)
 
   // --- Spheres ---
-  const sphereGeometry = new THREE.SphereGeometry(1, 48, 48);
+  const sphereGeometry = lite ? new THREE.SphereGeometry(1, 28, 20) : new THREE.SphereGeometry(1, 48, 48);
   const balls = [];
   for (let i = 0; i < ballCount; i++) {
     let radius;
@@ -242,15 +256,24 @@ function createGravityScene(container, theme, onReady) {
     const isGlass = Math.random() < 0.22;
 
     if (isGlass) {
-      sphereMat = new THREE.MeshPhysicalMaterial({
-        color: palette.glass, roughness: 0.08, metalness: 0.0,
-        clearcoat: 1.0, clearcoatRoughness: 0.03, transmission: 0.95,
-        ior: 1.485, thickness: 2.2,
-        specularColor: new THREE.Color('#ffffff'), specularIntensity: 1.0,
-        attenuationColor: palette.pastel, attenuationDistance: 1.0,
-        emissive: palette.glass, emissiveIntensity: 0.12,
-        transparent: true,
-      });
+      sphereMat = lite
+        // Transmission costs a second full-scene pass every frame; on phones the
+        // glass balls become glossy clear-coated ones instead.
+        ? new THREE.MeshPhysicalMaterial({
+            color: palette.glass, roughness: 0.1, metalness: 0.0,
+            clearcoat: 1.0, clearcoatRoughness: 0.03,
+            emissive: palette.glass, emissiveIntensity: 0.2,
+            transparent: true,
+          })
+        : new THREE.MeshPhysicalMaterial({
+            color: palette.glass, roughness: 0.08, metalness: 0.0,
+            clearcoat: 1.0, clearcoatRoughness: 0.03, transmission: 0.95,
+            ior: 1.485, thickness: 2.2,
+            specularColor: new THREE.Color('#ffffff'), specularIntensity: 1.0,
+            attenuationColor: palette.pastel, attenuationDistance: 1.0,
+            emissive: palette.glass, emissiveIntensity: 0.12,
+            transparent: true,
+          });
       role = 'glass';
     } else {
       const colorRand = Math.random();
@@ -269,8 +292,8 @@ function createGravityScene(container, theme, onReady) {
     const group = new THREE.Group();
     const sphereMesh = new THREE.Mesh(sphereGeometry, sphereMat);
     sphereMesh.scale.setScalar(radius);
-    sphereMesh.castShadow = true;
-    sphereMesh.receiveShadow = true;
+    sphereMesh.castShadow = !lite;
+    sphereMesh.receiveShadow = !lite;
     group.add(sphereMesh);
     scene.add(group);
 
@@ -289,7 +312,16 @@ function createGravityScene(container, theme, onReady) {
   // --- Shape targets: sample the glyph "</>" from an offscreen canvas ---
   // Centroidal Voronoi relaxation spreads the balls evenly along the strokes, and
   // every ball shrinks to a common radius so the glyph reads cleanly.
+  // Seeded so a re-layout (rotation, font load) lands every ball on the same spot
+  // of the glyph instead of reshuffling the whole shape.
+  const seeded = (seed) => () => {
+    seed = (seed + 0x6D2B79F5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
   const sampleGlyph = (text, n) => {
+    const rnd = seeded(20261203);
     const W = 520, H = 260;
     const cv = document.createElement('canvas');
     cv.width = W; cv.height = H;
@@ -317,7 +349,7 @@ function createGravityScene(container, theme, onReady) {
     for (let i = 0; i < xs.length; i += step) { sx.push(xs[i]); sy.push(ys[i]); }
     const m = sx.length;
     const cx = new Float64Array(n), cy = new Float64Array(n);
-    for (let k = 0; k < n; k++) { const j = (Math.random() * m) | 0; cx[k] = sx[j]; cy[k] = sy[j]; }
+    for (let k = 0; k < n; k++) { const j = (rnd() * m) | 0; cx[k] = sx[j]; cy[k] = sy[j]; }
     const ax = new Float64Array(n), ay = new Float64Array(n), cnt = new Uint32Array(n);
     for (let it = 0; it < 10; it++) {
       ax.fill(0); ay.fill(0); cnt.fill(0);
@@ -332,7 +364,7 @@ function createGravityScene(container, theme, onReady) {
       }
       for (let k = 0; k < n; k++) {
         if (cnt[k]) { cx[k] = ax[k] / cnt[k]; cy[k] = ay[k] / cnt[k]; }
-        else { const j = (Math.random() * m) | 0; cx[k] = sx[j]; cy[k] = sy[j]; }
+        else { const j = (rnd() * m) | 0; cx[k] = sx[j]; cy[k] = sy[j]; }
       }
     }
     return { cx, cy, minX, maxX, minY, maxY, areaPx: xs.length * 4 };
@@ -351,6 +383,8 @@ function createGravityScene(container, theme, onReady) {
     }
   };
 
+  const shapeOrder = balls.map((_, i) => i).sort(() => Math.random() - 0.5);   // shuffled once
+  for (const b of balls) b.shapeZ = (Math.random() - 0.5) * 0.3;
   const assignShapeTargets = () => {
     let s;
     try { s = sampleGlyph(SHAPE_TEXT, balls.length); } catch (e) { s = null; }
@@ -364,10 +398,9 @@ function createGravityScene(container, theme, onReady) {
     const area = s.areaPx * k * k;
     const rShape = Math.sqrt((0.66 * area) / (balls.length * Math.PI));
     // Shuffle so neighbouring balls in the drop pile don't map to neighbouring points.
-    const order = balls.map((_, i) => i).sort(() => Math.random() - 0.5);
-    order.forEach((bi, i) => {
+    shapeOrder.forEach((bi, i) => {
       const b = balls[bi];
-      b.shapeTarget.set((s.cx[i] - midX) * k, -(s.cy[i] - midY) * k + viewportHeight * 0.02, (Math.random() - 0.5) * 0.3);
+      b.shapeTarget.set((s.cx[i] - midX) * k, -(s.cy[i] - midY) * k + viewportHeight * 0.02, b.shapeZ);
       b.shapeRadius = rShape * b.sizeJitter;
     });
   };
@@ -430,29 +463,23 @@ function createGravityScene(container, theme, onReady) {
   const prevMouseWorld = new THREE.Vector3();
   let mouseSpeed = 0;
 
-  const simulateAndRender = () => {
-    animationFrameId = requestAnimationFrame(simulateAndRender);
-    const time = clock.getElapsedTime();
-    updateMouse3D();
+  // The physics constants are tuned per step, so the simulation runs at a fixed
+  // 60 steps/s whatever the display does (30 fps phones used to play at half
+  // speed, 120 Hz screens at double speed).
+  const STEP = 1 / 60;
+  const MAX_STEPS = 3;
+  let acc = 0;
+  let lastTime = 0;
+  let allGone = false;
+  // On touch screens native scrolling is not eased (the wheel smoother is
+  // desktop-only), so a flick would jump the scene across stages. Let the scene
+  // follow the scroll position with a short lag instead.
+  let shownProgress = control.progress;
+  const progressEase = lite ? 0.1 : 1;
 
-    if (control.started && !localStarted) {
-      localStarted = true;
-      entranceStart = time;
-      scatterFar(true);
-    }
-    if (!localStarted) {
-      renderer.render(scene, camera);
-      if (!reportedReady) { reportedReady = true; onReady(); }
-      return;
-    }
-
-    const progress = control.progress;
-
-    // Past the scene every ball has flown behind the camera: stop simulating.
-    if (parked) {
-      if (progress > 3.5) return;
-      parked = false;
-    }
+  const stepSim = (time, isMouseInteracting) => {
+    shownProgress += (control.progress - shownProgress) * progressEase;
+    const progress = shownProgress;
 
     // --- mode blend factors ---
     const heroF = 1 - smoothstep(0.30, 0.80, progress);
@@ -473,10 +500,6 @@ function createGravityScene(container, theme, onReady) {
     const entranceT = easeOutCubic(clamp01((time - entranceStart) / 2.2));
     const attractionBoost = lerp(7.5, 1, entranceT);
 
-    const isMouseInteracting = Math.abs(mousePos.x) < 0.99 || Math.abs(mousePos.y) < 0.99;
-    mouseSpeed = isMouseInteracting ? Math.min(3, mouseWorld3D.distanceTo(prevMouseWorld)) : 0;
-    prevMouseWorld.copy(mouseWorld3D);
-
     let damping = 0.91;
     damping = lerp(damping, 0.992, dropF);
     damping = lerp(damping, 0.90, shapeF);
@@ -484,7 +507,7 @@ function createGravityScene(container, theme, onReady) {
 
     const camZ = camera.position.z;
     const clusterActive = Math.max(heroF, entranceT < 1 ? 1 : 0);
-    let allGone = flyF > 0.98;
+    allGone = flyF > 0.98;
 
     // 1. ACCELERATIONS
     for (let i = 0; i < balls.length; i++) {
@@ -550,7 +573,7 @@ function createGravityScene(container, theme, onReady) {
       const c = b.isGlass ? curPal.glass : curPal[b.role];
       b.material.color.copy(c);
       b.material.emissive.copy(c);
-      if (b.isGlass) b.material.attenuationColor.copy(curPal.pastel);
+      if (b.isGlass && !lite) b.material.attenuationColor.copy(curPal.pastel);
 
       b.material.opacity = flyF > 0.001 ? 1 - smoothstep(camZ - 2.6, camZ - 0.3, b.position.z) : 1;
       if (b.material.opacity > 0.002) allGone = false;
@@ -628,18 +651,68 @@ function createGravityScene(container, theme, onReady) {
       b.meshGroup.position.copy(b.position);
     }
 
+  };
+
+  const simulateAndRender = () => {
+    animationFrameId = requestAnimationFrame(simulateAndRender);
+    const time = clock.getElapsedTime();
+    updateMouse3D();
+
+    if (control.started && !localStarted) {
+      localStarted = true;
+      entranceStart = time;
+      lastTime = time;
+      shownProgress = control.progress;
+      scatterFar(true);
+    }
+    if (!localStarted) {
+      renderer.render(scene, camera);
+      if (!reportedReady) { reportedReady = true; onReady(); }
+      return;
+    }
+
+    // Past the scene every ball has flown behind the camera: stop simulating.
+    if (parked) {
+      if (control.progress > 3.5) return;
+      parked = false;
+      lastTime = time;
+      acc = 0;
+    }
+
+    const isMouseInteracting = Math.abs(mousePos.x) < 0.99 || Math.abs(mousePos.y) < 0.99;
+    mouseSpeed = isMouseInteracting ? Math.min(3, mouseWorld3D.distanceTo(prevMouseWorld)) : 0;
+    prevMouseWorld.copy(mouseWorld3D);
+
+    acc += Math.min(0.1, time - lastTime);
+    lastTime = time;
+    let steps = 0;
+    while (acc >= STEP && steps < MAX_STEPS) {
+      stepSim(time, isMouseInteracting);
+      if (steps === 0) mouseSpeed = 0;      // the swipe/tap kick applies once per frame
+      acc -= STEP;
+      steps++;
+    }
+    if (acc > STEP) acc = 0;                // too slow to keep up: drop the backlog
+    if (!steps) return;                     // nothing moved (high-refresh screens)
+
     renderer.render(scene, camera);
     if (!reportedReady) { reportedReady = true; onReady(); }
-    if (allGone && progress > 3.5) parked = true;
+    if (allGone && shownProgress > 3.5 && control.progress > 3.5) parked = true;
   };
 
   simulateAndRender();
 
   // --- Resize ---
+  let lastW = container.clientWidth, lastH = container.clientHeight;
   const handleResize = () => {
     const width = container.clientWidth;
     const height = container.clientHeight;
     if (!width || !height) return;
+    // A mobile URL bar sliding in or out changes only the height, by a little.
+    // Rebuilding the drawing buffer and the glyph layout for that made the scene
+    // hitch and the shape scramble mid-scroll.
+    if (lite && width === lastW && Math.abs(height - lastH) < 160) return;
+    lastW = width; lastH = height;
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
     renderer.setSize(width, height);
