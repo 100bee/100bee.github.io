@@ -49,6 +49,8 @@ a{color:inherit}
 .room{flex:1;display:flex;flex-direction:column;justify-content:flex-end}
 .shelf{position:relative;width:var(--shelf-w);margin:clamp(20px,4vh,44px) auto 0}
 .tier{position:relative;height:var(--tier-h)}
+.tier.low{height:calc(118*var(--bu))}
+.tier.low .upright{top:calc(18*var(--bu))}
 .tier h2{position:absolute;left:22px;top:4px;margin:0;font-size:12.5px;font-weight:500;color:var(--ink-3);letter-spacing:.01em}
 .row{position:absolute;inset:auto 0 0 0;margin:0;padding:0 calc(26*var(--bu));list-style:none;display:flex;align-items:flex-end;gap:0}
 .row>li{display:block;flex:none}
@@ -99,22 +101,8 @@ a.b-98:hover,a.b-98:focus-visible{box-shadow:inset 2px 2px 0 #fff,inset -2px -2p
 .b-nocss::before{background:repeating-linear-gradient(90deg,transparent 0 3px,rgba(0,0,0,.07) 3px 4px)}
 .b-nocss .ttl{font-family:"Times New Roman",Times,serif;font-weight:400;font-stretch:100%;bottom:calc(16*var(--bu))}
 .b-nocss .sub{display:none}
-/* projects */
-.b-proj{--t:66;--h:218;--fs:19;--bg:#f0f0ed}
-.b-proj .ttl{font-stretch:92%;font-weight:600}
-.b-proj.p2{--bg:#b9bbbb;--h:232;--t:58}
-.b-proj.p3{--bg:#3b3d3f;--fg:#f1f1ef;--h:204;--t:74;--fs:17}
-.b-proj.p4{--bg:#8a8c8e;--fg:#101112;--h:226;--t:60}
-.b-proj::after{content:"";position:absolute;left:0;right:0;bottom:calc(66*var(--bu));height:1px;background:currentColor;opacity:.28}
-/* quiet volumes that only fill the shelf */
-.fill{display:block;width:calc(var(--t)*var(--bu));height:calc(var(--h)*var(--bu));background:var(--bg);border-radius:2px 2px 1px 1px;position:relative;
-  box-shadow:inset 2px 0 0 rgba(255,255,255,.12),inset -2px 0 3px rgba(0,0,0,.2),1px 0 0 rgba(0,0,0,.1)}
-.fill::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.14),transparent 24%,transparent 76%,rgba(0,0,0,.18))}
-.lean{transform:rotate(-9deg);transform-origin:100% 100%;margin-left:calc(34*var(--bu))}
-.gap{width:calc(var(--g,40)*var(--bu))}
-.grow{flex:1 1 auto !important}
-.end{display:block;width:calc(30*var(--bu));height:calc(120*var(--bu));border-right:calc(5*var(--bu)) solid var(--steel);border-bottom:calc(5*var(--bu)) solid var(--steel)}
-.row>li.stack{display:flex;flex-direction:column-reverse;align-items:flex-start;margin-left:calc(-8*var(--bu))}
+.end{display:block;width:calc(34*var(--bu));height:calc(128*var(--bu));margin-left:calc(3*var(--bu));border-right:calc(5*var(--bu)) solid var(--steel);border-bottom:calc(5*var(--bu)) solid var(--steel)}
+.row>li.stack{display:flex;flex-direction:column-reverse;align-items:flex-start}
 .flat{display:flex;align-items:center;height:calc(var(--t)*var(--bu));width:calc(var(--h)*var(--bu));padding:0 calc(16*var(--bu));background:var(--bg);color:var(--fg,#131415);text-decoration:none;
   font-size:calc(13*var(--bu));font-weight:600;font-stretch:88%;border-radius:1px 2px 2px 1px;box-shadow:inset 0 2px 0 rgba(255,255,255,.14),inset 0 -2px 3px rgba(0,0,0,.2);transition:transform .32s var(--ease)}
 a.flat:hover,a.flat:focus-visible{transform:translateX(calc(12*var(--bu)))}
@@ -163,15 +151,12 @@ a.flat:hover,a.flat:focus-visible{transform:translateX(calc(12*var(--bu)))}
 .plate img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#ddd;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
 .plate figcaption{font-size:12.5px;color:var(--ink-3);line-height:1.5}
 .leaf.r{justify-content:center}
-.leaf.r .stackline{margin:0;padding:0;list-style:none;font-size:calc(var(--pw)*.062);font-weight:600;font-stretch:84%;line-height:1.35;color:var(--ink)}
-.leaf.r .stackline li+li{border-top:1px solid var(--rule)}
-.leaf.r .stackline li{padding:.42em 0}
 .x{position:absolute;right:20px;top:18px;z-index:2;font:inherit;font-size:13.5px;font-weight:500;color:var(--ink);background:none;border:0;padding:10px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;opacity:0;transition:opacity .4s ease .3s}
 .stage.is-in .x{opacity:1}
 
 /* ---------- phones ---------- */
 @media (max-width:760px){
-  :root{--shelf-w:calc(100vw - 28px);--bu:calc((100vw - 28px)/400);--tier-h:calc(278*var(--bu))}
+  :root{--shelf-w:calc(100vw - 28px);--bu:calc((100vw - 28px)/392);--tier-h:calc(278*var(--bu))}
   .wall{flex-direction:column;gap:14px;padding-top:26px}
   .wall .lede{font-size:14px}
   .skip{margin:0;order:3}
@@ -190,11 +175,11 @@ a.flat:hover,a.flat:focus-visible{transform:translateX(calc(12*var(--bu)))}
 }
 @media (max-width:760px) and (max-height:620px){ .wall .lede{display:none} }
 @media (min-width:761px){
-  :root{--bu:clamp(.74px,calc((100svh - 330px)/600),1.16px)}
+  :root{--bu:clamp(.74px,min(calc((100svh - 360px)/440),calc((100vw - 96px)/470)),1.5px);--shelf-w:min(calc(560*var(--bu)),calc(100vw - 96px))}
 }
 /* wide screens: the wall text stands beside the shelf like a gallery label */
 @media (min-width:1100px){
-  :root{--shelf-w:min(1120px,calc(100vw - 96px - 372px));--bu:clamp(.74px,calc((100svh - 190px)/640),1.4px)}
+  :root{--bu:clamp(.74px,min(calc((100svh - 210px)/440),calc((100vw - 468px)/470)),1.6px);--shelf-w:min(calc(600*var(--bu)),calc(100vw - 96px - 372px))}
   body{display:grid;grid-template-columns:308px var(--shelf-w);grid-template-rows:1fr auto;column-gap:64px;justify-content:center}
   .wall{width:auto;margin:0;padding:0 0 60px;flex-direction:column;align-self:center;gap:26px}
   .wall h1{font-size:clamp(38px,3.4vw,52px)}
@@ -215,7 +200,7 @@ a.flat:hover,a.flat:focus-visible{transform:translateX(calc(12*var(--bu)))}
 <header class="wall">
   <div>
     <h1><span>정지석의 </span><span>포트폴리오</span></h1>
-    <p class="lede">같은 내용을 일곱 가지 디자인으로 엮어 꽂아 두었습니다. 윗칸에서 디자인을 골라 펼치면 그 디자인으로 읽을 수 있습니다.</p>
+    <p class="lede">같은 내용을 일곱 가지 디자인으로 엮어 꽂아 두었습니다. 책을 골라 펼치면 그 디자인으로 읽을 수 있습니다.</p>
   </div>
   <a class="skip" href="../">책장을 건너뛰고 기본 디자인으로 읽기</a>
 </header>
@@ -223,12 +208,9 @@ a.flat:hover,a.flat:focus-visible{transform:translateX(calc(12*var(--bu)))}
 <main class="room">
   <div class="shelf" id="shelf">
     <section class="tier" aria-labelledby="t1">
-      <h2 id="t1">디자인</h2>
+      <h2 id="t1" class="vh">디자인</h2>
       <span class="upright l"></span><span class="upright r"></span>
       <ul class="row">
-        <li class="d-only"><span class="fill" style="--t:38;--h:214;--bg:#9d9fa0"></span></li>
-        <li class="d-only"><span class="fill" style="--t:30;--h:232;--bg:#e9e9e6"></span></li>
-        <li class="d-only gap" style="--g:26"></li>
         <li><a class="book b-gravity" href="../" data-id="gravity"><span class="ttl"><span>Gravity</span></span><span class="sub"><span>중력 구슬</span></span></a></li>
         <li><a class="book b-particle" href="../particle/" data-id="particle"><span class="ttl"><span>Particle</span></span><span class="sub"><span>입자</span></span></a></li>
         <li><a class="book b-teamwork" href="../teamwork/" data-id="teamwork"><span class="ttl"><span>Teamwork</span></span><span class="sub"><span>여러 커서</span></span></a></li>
@@ -236,38 +218,23 @@ a.flat:hover,a.flat:focus-visible{transform:translateX(calc(12*var(--bu)))}
         <li><a class="book b-386" href="../386/" data-id="386"><span class="ttl"><span>386</span></span><span class="sub"><span>도스 화면</span></span></a></li>
         <li><a class="book b-98" href="../98/" data-id="98"><span class="ttl"><span>98</span></span><span class="sub"><span>바탕화면</span></span></a></li>
         <li><a class="book b-nocss" href="../nocss/" data-id="nocss"><span class="ttl"><span>no css</span></span></a></li>
-        <li class="d-only lean"><span class="fill" style="--t:34;--h:226;--bg:#4a4c4e"></span></li>
-        <li class="d-only grow"></li>
         <li class="d-only"><span class="end"></span></li>
-        <li class="d-only"><span class="fill" style="--t:44;--h:198;--bg:#cfd0cd"></span></li>
-        <li class="d-only"><span class="fill" style="--t:28;--h:240;--bg:#1d1e20"></span></li>
-        <li class="d-only"><span class="fill" style="--t:52;--h:220;--bg:#f1f1ee"></span></li>
-        <li class="d-only"><span class="fill" style="--t:36;--h:206;--bg:#7c7e80"></span></li>
       </ul>
     </section>
     <div class="board"></div>
-    <section class="tier" aria-labelledby="t2">
-      <h2 id="t2">프로젝트</h2>
+    <section class="tier low" aria-labelledby="t2">
+      <h2 id="t2" class="vh">링크</h2>
       <span class="upright l"></span><span class="upright r"></span>
       <ul class="row">
-        <li class="d-only stack">
-          <a class="flat" href="https://github.com/100bee" target="_blank" rel="noopener noreferrer" style="--t:34;--h:214;--bg:#2b2d2f;--fg:#f0f0ee" data-cap="GitHub|github.com/100bee 를 새 탭에서 엽니다.">GitHub</a>
-          <a class="flat" href="../#contact" style="--t:28;--h:190;--bg:#dcdcd9" data-cap="연락하기|기본 디자인의 연락처로 이동합니다.">연락하기</a>
+        <li class="stack">
+          <a class="flat" href="https://github.com/100bee" target="_blank" rel="noopener noreferrer" style="--t:36;--h:226;--bg:#2b2d2f;--fg:#f0f0ee" data-cap="GitHub|github.com/100bee 를 새 탭에서 엽니다.">GitHub</a>
+          <a class="flat" href="../#contact" style="--t:30;--h:200;--bg:#dcdcd9" data-cap="연락하기|기본 디자인의 연락처로 이동합니다.">연락하기</a>
         </li>
-        <li class="d-only grow"></li>
-        <li><a class="book b-proj p1" href="../#work" data-id="itpt"><span class="ttl"><span>ITPT</span></span><span class="sub"><span>면접 연습</span></span></a></li>
-        <li><a class="book b-proj p2" href="../#work" data-id="lawg"><span class="ttl"><span>Lawg</span></span><span class="sub"><span>법령 안내</span></span></a></li>
-        <li><a class="book b-proj p3" href="../#work" data-id="gaze"><span class="ttl"><span>GazeSignal API</span></span><span class="sub"><span>시선 신호</span></span></a></li>
-        <li><a class="book b-proj p4" href="../#work" data-id="chronote"><span class="ttl"><span>Chronote</span></span><span class="sub"><span>AI 매칭</span></span></a></li>
-        <li class="d-only gap" style="--g:22"></li>
-        <li class="d-only"><span class="fill" style="--t:40;--h:188;--bg:#e4e4e1"></span></li>
-        <li class="d-only"><span class="fill" style="--t:32;--h:212;--bg:#5d5f61"></span></li>
-        <li class="d-only gap" style="--g:120"></li>
       </ul>
     </section>
     <div class="board"></div>
   </div>
-  <p class="caption" id="caption" aria-live="polite"><b>책을 골라 펼쳐 보세요</b><span>윗칸은 디자인, 아랫칸은 프로젝트입니다.</span></p>
+  <p class="caption" id="caption" aria-live="polite"><b>책을 골라 펼쳐 보세요</b><span>일곱 권 모두 내용은 같고 디자인만 다릅니다.</span></p>
 </main>
 <div class="floor" aria-hidden="true"></div>
 
@@ -306,18 +273,6 @@ a.flat:hover,a.flat:focus-visible{transform:translateX(calc(12*var(--bu)))}
     nocss:    { name: 'no css', kind: '꾸밈 없는 판본', href: '../nocss/', cta: 'no css로 읽기',
       body: 'CSS를 한 줄도 쓰지 않고 HTML만으로 엮었습니다. 브라우저가 기본으로 보여 주는 모습 그대로, 내용만 남았습니다.',
       facts: [['만든 방식', 'HTML'], ['어울리는 때', '빠르게 내용만 확인할 때']], img: 'nocss' },
-    itpt:     { name: 'ITPT', kind: '웹 서비스, 졸업 프로젝트', href: '../#work', cta: '기본 디자인에서 자세히 읽기',
-      body: '말로 연습하고, 피드백으로 성장하는 CS 기술면접 연습 서비스입니다. 2인 팀에서 백엔드와 AI 연동을 맡았습니다.',
-      stack: ['Spring Boot', 'React', 'MySQL', 'OpenAI'] },
-    lawg:     { name: 'Lawg', kind: 'RAG 법령 안내, 개발 중', href: '../#work', cta: '기본 디자인에서 자세히 읽기',
-      body: '게임과 커뮤니티 이용자가 겪는 온라인 사건에 맞는 법령을 찾아 안내합니다.',
-      stack: ['FastAPI', 'pgvector', 'Next.js', 'Gemini'] },
-    gaze:     { name: 'GazeSignal API', kind: '비전 API', href: '../#work', cta: '기본 디자인에서 자세히 읽기',
-      body: '웹캠에 잡힌 시선과 얼굴의 신호를 구조화된 이벤트로 바꿔 전달하는 API입니다.',
-      stack: ['FastAPI', 'OpenCV', 'MediaPipe', 'WebSocket'] },
-    chronote: { name: 'Chronote', kind: '매칭, 실시간 채팅', href: '../#work', cta: '기본 디자인에서 자세히 읽기',
-      body: '같은 관심사를 가진 사람들을 연결하는 AI 매칭 서비스입니다.',
-      stack: ['AI 매칭', '실시간 채팅'] },
   };
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -349,7 +304,7 @@ a.flat:hover,a.flat:focus-visible{transform:translateX(calc(12*var(--bu)))}
     '<div class="acts"><a class="go" href="' + b.href + '">' + esc(b.cta) + '</a><button class="back" type="button" data-close>덮기</button></div>';
   const plateLeaf = (b) => b.img
     ? '<figure class="plate"><img src="previews/' + b.img + '.jpg" width="960" height="600" alt="' + esc(b.name) + ' 디자인의 첫 화면"><figcaption>' + esc(b.name) + ' 디자인의 첫 화면</figcaption></figure>'
-    : '<ul class="stackline">' + b.stack.map((s) => '<li>' + esc(s) + '</li>').join('') + '</ul>';
+    : '';
 
   const fill = (a, b) => {
     const cs = getComputedStyle(a);
@@ -358,8 +313,7 @@ a.flat:hover,a.flat:focus-visible{transform:translateX(calc(12*var(--bu)))}
     front.innerHTML = '<div class="c-name">' + esc(b.name) + '</div><div class="c-by">정지석의 포트폴리오<br>' + esc(b.kind) + '</div>';
     if (narrow.matches) {
       inside.innerHTML = '';
-      page.innerHTML = '<div class="leaf">' + (b.img ? plateLeaf(b) : '') + textLeaf(b) + (b.img ? '' : plateLeaf(b)) + '</div>';
-      if (!b.img) page.firstChild.querySelector('.stackline').style.cssText = 'margin-top:22px;font-size:20px';
+      page.innerHTML = '<div class="leaf">' + plateLeaf(b) + textLeaf(b) + '</div>';
     } else {
       inside.innerHTML = '<div class="leaf">' + textLeaf(b) + '</div>';
       page.innerHTML = '<div class="leaf r">' + plateLeaf(b) + '</div>';
