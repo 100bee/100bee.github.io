@@ -640,7 +640,6 @@ function buildItems(){
   }else for(let k=0;k<4;k++)addCard(P,k,PAT.BOX[k+1],false);
   const np=Math.max(30*S,16),cy=navH/2,ms=18*T,nf=16*T;
   const brandX=np+ms+10*T,brandEnd=brandX+textW('Jiseok Jung',nf,600,-.01);
-  N.push({key:'mark',kind:'mark',x:np,y:cy,rect:{x:np,top:cy-ms/2,wd:ms,ht:ms}});
   const names=[['About','#about'],['Work','#work'],['Journey','#journey']];
   let showBrand=true;
   if(bw>=640){
@@ -652,10 +651,14 @@ function buildItems(){
     N.push({key:'design',kind:'link',t:'Design',href:'#',x:cx-28*T-dw,y:cy+.364*lf,s:lf,w:400,tr:0,c:'nav',hc:'strong'});
   }else{
     const lf=13*T,g=16;names.push(['Design','#']);const ws=names.map(n=>textW(n[0],lf,400,0));
-    let x=bw-np-(ws.reduce((a,b)=>a+b,0)+g*(names.length-1));
+    const sum=ws.reduce((a,b)=>a+b,0);
+    let x=bw-np-(sum+g*(names.length-1)),sp=g;
     showBrand=x>brandEnd+12;
-    names.forEach((n,i)=>{N.push({key:n[0]==='Design'?'design':'nav'+i,kind:'link',t:n[0],href:n[1],x,y:cy+.364*lf,s:lf,w:400,tr:0,c:'navP',hc:'strong'});x+=ws[i]+g;});
+    // no room for the name: a lone mark says nothing, so drop it and space the four links evenly across the bar
+    if(!showBrand){sp=(bw-sum)/(names.length+1);x=sp;}
+    names.forEach((n,i)=>{N.push({key:n[0]==='Design'?'design':'nav'+i,kind:'link',t:n[0],href:n[1],x,y:cy+.364*lf,s:lf,w:400,tr:0,c:'navP',hc:'strong'});x+=ws[i]+sp;});
   }
+  if(showBrand)N.push({key:'mark',kind:'mark',x:np,y:cy,rect:{x:np,top:cy-ms/2,wd:ms,ht:ms}});
   if(showBrand)N.push({key:'brand',t:'Jiseok Jung',x:brandX,y:cy+.364*nf,s:nf,w:600,tr:-.01,c:'brand'});
   for(const it of [...P,...N]){
     if(!it.rect){const wd=textW(it.t,it.s,it.w,it.tr);
