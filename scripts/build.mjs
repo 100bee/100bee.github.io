@@ -9,11 +9,11 @@ import { basename, dirname, extname, join, relative } from 'node:path';
 //
 // Pages:
 //   index.html     — Gravity design (default)
-//   orbit/index.html — Orbit design (the previous portfolio)
+//   teamwork/index.html — Teamwork design (the previous portfolio; /orbit/ redirects here)
 //   particle/index.html, shard/index.html, 386/index.html and 98/index.html are self-contained and need no build
 const pages = [
   { html: 'index.html', sources: ['gravity.css', 'gravity.js'] },
-  { html: 'orbit/index.html', sources: ['orbit/portfolio.css', 'orbit/navigation.js', 'orbit/hero.css', 'orbit/hero-motion.js', 'orbit/cursor-build.css', 'orbit/cursor-build.js'] },
+  { html: 'teamwork/index.html', sources: ['teamwork/portfolio.css', 'teamwork/navigation.js', 'teamwork/hero.css', 'teamwork/hero-motion.js', 'teamwork/cursor-build.css', 'teamwork/cursor-build.js'] },
 ];
 
 await mkdir('assets', { recursive: true });
@@ -42,9 +42,9 @@ for (const page of pages) {
   await writeFile(page.html, html);
 }
 
-const publicFiles = ['index.html', 'styles.css', 'script.js', 'assets', 'itpt-demo', 'chronote-demo', 'christmas', 'orbit/index.html', 'particle', 'shard', '386', '98', 'v1/index.html', 'v3/index.html'];
+const publicFiles = ['index.html', 'styles.css', 'script.js', 'assets', 'itpt-demo', 'chronote-demo', 'christmas', 'teamwork/index.html', 'orbit/index.html', 'particle', 'shard', '386', '98', 'v1/index.html', 'v3/index.html'];
 for (const file of publicFiles) await access(file);
 await rm('dist', { recursive: true, force: true });
 await mkdir('dist', { recursive: true });
 for (const file of publicFiles) await cp(file, join('dist', file), { recursive: true });
-console.log('Static portfolio built (Gravity, Orbit, Particle, Shard, 386, 98). Versioned assets and legacy cached-page assets included.');
+console.log('Static portfolio built (Gravity, Teamwork, Particle, Shard, 386, 98). Versioned assets and legacy cached-page assets included.');
