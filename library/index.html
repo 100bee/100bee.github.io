@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e6e6e4">
+<meta name="robots" content="noindex">
+<meta name="description" content="소프트웨어 엔지니어 정지석의 포트폴리오 책장. 같은 내용을 일곱 가지 디자인으로 엮었습니다. 책을 골라 펼쳐 보세요.">
+<title>정지석 · 포트폴리오 책장</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23161718'/%3E%3Crect x='17' y='14' width='9' height='36' fill='%23f4f4f2'/%3E%3Crect x='29' y='20' width='7' height='30' fill='%23a9abab'/%3E%3Crect x='39' y='17' width='8' height='33' fill='%236e7072'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Portfolio library: a wall shelf where every design of the portfolio is one edition of the same book.
+   Everything in the room is achromatic; the only colour on the page is the preview inside an opened book. */
+:root{
+  --wall:#e6e6e4; --wall-lo:#d6d6d3; --floor:#bdbdb9;
+  --steel:#18191a; --steel-hi:#2c2d2f;
+  --ink:#131415; --ink-2:#55585b; --ink-3:#85888b;
+  --paper:#f6f6f3; --rule:#cfcfcb;
+  --sans:"Archivo","Noto Sans KR",system-ui,sans-serif;
+  --serif:"Noto Serif KR","Nanum Myeongjo",Georgia,serif;
+  --shelf-w:min(1080px,calc(100vw - 96px));
+  --bu:1px;                 /* book unit: every book size is a multiple of this */
+  --tier-h:calc(292*var(--bu));
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+body{word-break:keep-all;overflow-wrap:break-word}
+html{height:100%;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100%;min-height:100svh;display:flex;flex-direction:column;color:var(--ink);font-family:var(--sans);
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 38%),
+    linear-gradient(180deg,var(--wall) 0,var(--wall) 70%,var(--wall-lo) 100%);
+  background-color:var(--wall);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- wall text ---------- */
+.wall{width:var(--shelf-w);margin:0 auto;padding:clamp(28px,6.2vh,64px) 0 0;display:flex;justify-content:space-between;align-items:flex-start;gap:32px}
+.wall h1{margin:0;font-weight:700;font-stretch:118%;font-size:clamp(28px,3.5vw,46px);line-height:1.08;letter-spacing:-.02em}
+.wall .lede{margin:14px 0 0;max-width:30em;font-family:var(--serif);font-size:15px;line-height:1.8;color:var(--ink-2)}
+.skip{flex:none;margin-top:6px;font-size:13.5px;font-weight:500;text-underline-offset:4px;text-decoration-thickness:1px;color:var(--ink-2)}
+.skip:hover{color:var(--ink)}
+
+/* ---------- shelf ---------- */
+.room{flex:1;display:flex;flex-direction:column;justify-content:flex-end}
+.shelf{position:relative;width:var(--shelf-w);margin:clamp(20px,4vh,44px) auto 0}
+.tier{position:relative;height:var(--tier-h)}
+.tier h2{position:absolute;left:22px;top:4px;margin:0;font-size:12.5px;font-weight:500;color:var(--ink-3);letter-spacing:.01em}
+.row{position:absolute;inset:auto 0 0 0;margin:0;padding:0 calc(26*var(--bu));list-style:none;display:flex;align-items:flex-end;gap:0}
+.row>li{display:block;flex:none}
+.board{position:relative;height:11px;background:linear-gradient(180deg,var(--steel-hi),var(--steel) 45%);border-radius:1.5px;
+  box-shadow:0 14px 22px -10px rgba(0,0,0,.34),0 34px 44px -26px rgba(0,0,0,.28)}
+.board::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(255,255,255,.2)}
+.upright{position:absolute;top:calc(var(--tier-h)*.08);bottom:11px;width:9px;background:linear-gradient(90deg,var(--steel-hi),var(--steel));border-radius:1.5px}
+.upright.l{left:0}.upright.r{right:0}
+
+/* ---------- books ---------- */
+.book{position:relative;display:block;width:calc(var(--t)*var(--bu));height:calc(var(--h)*var(--bu));text-decoration:none;color:var(--fg,#131415);
+  background:var(--bg,#ddd);border-radius:2px 2px 1px 1px;cursor:pointer;
+  box-shadow:inset 2px 0 0 rgba(255,255,255,.14),inset -2px 0 3px rgba(0,0,0,.22),1px 0 0 rgba(0,0,0,.12);
+  transition:transform .32s var(--ease),box-shadow .32s var(--ease)}
+.book::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,.16),rgba(0,0,0,0) 22%,rgba(255,255,255,.07) 46%,rgba(0,0,0,0) 76%,rgba(0,0,0,.2))}
+.book .ttl{position:absolute;left:0;right:0;top:calc(16*var(--bu));bottom:calc(64*var(--bu));display:flex;align-items:center;justify-content:flex-start;
+  writing-mode:vertical-rl;font-size:calc(var(--fs,20)*var(--bu));font-weight:700;font-stretch:78%;letter-spacing:.01em;line-height:1;white-space:nowrap}
+.book .sub{position:absolute;left:0;right:0;bottom:calc(14*var(--bu));height:calc(46*var(--bu));display:flex;align-items:center;justify-content:flex-end;
+  writing-mode:vertical-rl;font-family:var(--serif);font-size:calc(10.5*var(--bu));line-height:1;opacity:.72;white-space:nowrap}
+.book .ttl,.book .sub{width:100%;text-align:center;padding-inline:0}
+.book .ttl>span,.book .sub>span{display:block;margin:0 auto}
+a.book:hover,a.book:focus-visible{transform:translateY(calc(-14*var(--bu)));box-shadow:inset 2px 0 0 rgba(255,255,255,.14),inset -2px 0 3px rgba(0,0,0,.22),0 calc(14*var(--bu)) 14px -8px rgba(0,0,0,.4)}
+a.book[aria-expanded=true]{visibility:hidden}
+/* editions: each spine borrows a little of its design's own manner, in greys */
+.b-gravity{--bg:#f3f3f0;--t:62;--h:236;--fs:22}
+.b-gravity::after{content:"";position:absolute;left:50%;bottom:calc(74*var(--bu));width:calc(13*var(--bu));height:calc(13*var(--bu));margin-left:calc(-6.5*var(--bu));border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9b9d9f 75%)}
+.b-gravity .ttl{bottom:calc(98*var(--bu))}
+.b-particle{--bg:#0f1011;--fg:#e9e9e6;--t:50;--h:252;--fs:19}
+.b-particle::after{content:"";position:absolute;inset:0;border-radius:inherit;opacity:.55;pointer-events:none;
+  background-image:radial-gradient(#fff 0.6px,transparent 1px),radial-gradient(#fff 0.5px,transparent .9px);background-size:7px 9px,11px 13px;background-position:1px 2px,4px 7px;
+  -webkit-mask-image:linear-gradient(180deg,transparent 52%,#000 70%,#000 78%,transparent 96%);mask-image:linear-gradient(180deg,transparent 52%,#000 70%,#000 78%,transparent 96%)}
+.b-particle .ttl{font-weight:500;font-stretch:100%;letter-spacing:.12em;text-transform:uppercase;font-size:calc(13*var(--bu));font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.b-teamwork{--bg:#d8d9d6;--t:58;--h:222;--fs:21}
+.b-teamwork::after{content:"";position:absolute;left:calc(9*var(--bu));right:calc(9*var(--bu));top:calc(10*var(--bu));height:1px;background:currentColor;opacity:.5;box-shadow:0 calc(4*var(--bu)) 0 rgba(19,20,21,.5)}
+.b-teamwork .ttl{top:calc(26*var(--bu))}
+.b-shard{--bg:#2a2c2e;--fg:#f0f0ee;--t:54;--h:244;--fs:21}
+.b-shard::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(118deg,transparent 0 38%,rgba(255,255,255,.13) 38% 39%,rgba(255,255,255,.05) 39% 62%,transparent 62%),linear-gradient(64deg,transparent 0 71%,rgba(255,255,255,.1) 71% 72%,transparent 72%)}
+.b-386{--bg:#6c6e70;--fg:#f4f4f2;--t:46;--h:208;--fs:21}
+.b-386 .ttl{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-weight:700;font-stretch:100%}
+.b-98{--bg:#c3c3c3;--t:52;--h:228;--fs:22;border-radius:0;box-shadow:inset 2px 2px 0 #fff,inset -2px -2px 0 #7d7d7d,1px 0 0 rgba(0,0,0,.2)}
+.b-98::before{display:none}
+.b-98 .ttl{font-family:Tahoma,"MS Sans Serif",Verdana,sans-serif;font-weight:700;font-stretch:100%}
+.b-98::after{content:"";position:absolute;left:calc(6*var(--bu));right:calc(6*var(--bu));top:calc(7*var(--bu));height:calc(15*var(--bu));background:#3d3d3d}
+.b-98 .ttl{top:calc(32*var(--bu))}
+a.b-98:hover,a.b-98:focus-visible{box-shadow:inset 2px 2px 0 #fff,inset -2px -2px 0 #7d7d7d,0 calc(14*var(--bu)) 14px -8px rgba(0,0,0,.4)}
+.b-nocss{--bg:#fbfbf9;--t:26;--h:196;--fs:15;border-radius:0;box-shadow:inset 0 0 0 1px #c9c9c5}
+.b-nocss::before{background:repeating-linear-gradient(90deg,transparent 0 3px,rgba(0,0,0,.07) 3px 4px)}
+.b-nocss .ttl{font-family:"Times New Roman",Times,serif;font-weight:400;font-stretch:100%;bottom:calc(16*var(--bu))}
+.b-nocss .sub{display:none}
+/* projects */
+.b-proj{--t:66;--h:218;--fs:19;--bg:#f0f0ed}
+.b-proj .ttl{font-stretch:92%;font-weight:600}
+.b-proj.p2{--bg:#b9bbbb;--h:232;--t:58}
+.b-proj.p3{--bg:#3b3d3f;--fg:#f1f1ef;--h:204;--t:74;--fs:17}
+.b-proj.p4{--bg:#8a8c8e;--fg:#101112;--h:226;--t:60}
+.b-proj::after{content:"";position:absolute;left:0;right:0;bottom:calc(66*var(--bu));height:1px;background:currentColor;opacity:.28}
+/* quiet volumes that only fill the shelf */
+.fill{display:block;width:calc(var(--t)*var(--bu));height:calc(var(--h)*var(--bu));background:var(--bg);border-radius:2px 2px 1px 1px;position:relative;
+  box-shadow:inset 2px 0 0 rgba(255,255,255,.12),inset -2px 0 3px rgba(0,0,0,.2),1px 0 0 rgba(0,0,0,.1)}
+.fill::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.14),transparent 24%,transparent 76%,rgba(0,0,0,.18))}
+.lean{transform:rotate(-9deg);transform-origin:100% 100%;margin-left:calc(34*var(--bu))}
+.gap{width:calc(var(--g,40)*var(--bu))}
+.grow{flex:1 1 auto !important}
+.end{display:block;width:calc(30*var(--bu));height:calc(120*var(--bu));border-right:calc(5*var(--bu)) solid var(--steel);border-bottom:calc(5*var(--bu)) solid var(--steel)}
+.row>li.stack{display:flex;flex-direction:column-reverse;align-items:flex-start;margin-left:calc(-8*var(--bu))}
+.flat{display:flex;align-items:center;height:calc(var(--t)*var(--bu));width:calc(var(--h)*var(--bu));padding:0 calc(16*var(--bu));background:var(--bg);color:var(--fg,#131415);text-decoration:none;
+  font-size:calc(13*var(--bu));font-weight:600;font-stretch:88%;border-radius:1px 2px 2px 1px;box-shadow:inset 0 2px 0 rgba(255,255,255,.14),inset 0 -2px 3px rgba(0,0,0,.2);transition:transform .32s var(--ease)}
+a.flat:hover,a.flat:focus-visible{transform:translateX(calc(12*var(--bu)))}
+.flat+.flat{margin-left:calc(10*var(--bu))}
+
+/* ---------- caption under the shelf ---------- */
+.caption{width:var(--shelf-w);margin:0 auto;padding:18px 0 clamp(22px,5vh,48px);min-height:92px;display:flex;gap:14px;align-items:baseline}
+.caption b{font-size:15px;font-weight:700;font-stretch:108%;white-space:nowrap}
+.caption span{font-family:var(--serif);font-size:14px;line-height:1.7;color:var(--ink-2)}
+.floor{height:clamp(18px,4.5vh,44px);background:linear-gradient(180deg,#a9a9a5,var(--floor) 30%,#c9c9c5);box-shadow:inset 0 1px 0 rgba(0,0,0,.18)}
+
+/* ---------- opened book ---------- */
+.stage{position:fixed;inset:0;z-index:10;perspective:2200px;perspective-origin:50% 46%}
+.stage[hidden]{display:none}
+.scrim{position:absolute;inset:0;background:rgba(214,214,211,.9);opacity:0;transition:opacity .5s ease;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.stage.is-in .scrim{opacity:1}
+.tome{--pw:min(520px,calc((100vw - 120px)/2),calc((100svh - 150px)/1.3));--ph:calc(var(--pw)*1.3);
+  position:absolute;left:0;top:0;width:var(--pw);height:var(--ph);transform-style:preserve-3d;transform-origin:0 50%;
+  transform:translate3d(var(--x,0px),var(--y,0px),0) scale(var(--s,1)) rotateY(var(--r,0deg));
+  transition:transform .72s var(--ease)}
+.tome.no-anim,.tome.no-anim *{transition:none !important}
+.t-spine{position:absolute;left:0;top:0;height:100%;width:var(--sw,40px);transform-origin:0 50%;transform:rotateY(-90deg);background:var(--bg);color:var(--fg);
+  backface-visibility:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.t-page,.t-cover{position:absolute;inset:0}
+.t-page{background:var(--paper);box-shadow:0 30px 60px -24px rgba(0,0,0,.5),inset 22px 0 30px -22px rgba(0,0,0,.28);border-radius:0 3px 3px 0;overflow:hidden;opacity:0;transition:opacity .2s linear .1s}
+.stage.is-in .t-page{opacity:1}
+.t-cover{transform-style:preserve-3d;transform-origin:0 50%;transition:transform .9s cubic-bezier(.3,.6,.2,1)}
+.t-cover>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.t-front{background:var(--bg);color:var(--fg);border-radius:0 3px 3px 0;padding:11% 10%;display:flex;flex-direction:column;justify-content:space-between;
+  box-shadow:inset 12px 0 16px -10px rgba(0,0,0,.35),inset -1px 0 0 rgba(0,0,0,.1)}
+.t-front .c-name{font-size:calc(var(--pw)*.15);font-weight:700;font-stretch:76%;line-height:.95;letter-spacing:-.01em;overflow-wrap:anywhere}
+.t-front .c-by{font-family:var(--serif);font-size:calc(var(--pw)*.034);line-height:1.6;opacity:.75}
+.t-inside{transform:rotateY(180deg);background:var(--paper);color:var(--ink);border-radius:3px 0 0 3px;box-shadow:inset -22px 0 30px -22px rgba(0,0,0,.28);overflow:hidden}
+.tome.is-open .t-cover{transform:rotateY(-180deg)}
+.leaf{height:100%;padding:11% 10% 9%;display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain}
+.leaf h3{margin:0;font-size:calc(var(--pw)*.105);font-weight:700;font-stretch:112%;line-height:1;letter-spacing:-.02em}
+.leaf .kind{margin:10px 0 0;font-size:13px;color:var(--ink-3);font-weight:500}
+.leaf .body{margin:calc(var(--pw)*.07) 0 0;font-family:var(--serif);font-size:15px;line-height:1.95;color:#2b2d2f;max-width:26em}
+.leaf dl{margin:auto 0 0;padding-top:22px;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:13px;line-height:1.6}
+.leaf dt{color:var(--ink-3)}.leaf dd{margin:0;color:var(--ink)}
+.acts{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.go{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;background:var(--ink);color:#fff;text-decoration:none;font-size:14.5px;font-weight:600;border-radius:2px}
+.go:hover{background:#000}
+.back{font:inherit;font-size:13.5px;color:var(--ink-2);background:none;border:0;padding:8px 0;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.plate{margin:0;display:flex;flex-direction:column;gap:12px}
+.plate img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#ddd;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.plate figcaption{font-size:12.5px;color:var(--ink-3);line-height:1.5}
+.leaf.r{justify-content:center}
+.leaf.r .stackline{margin:0;padding:0;list-style:none;font-size:calc(var(--pw)*.062);font-weight:600;font-stretch:84%;line-height:1.35;color:var(--ink)}
+.leaf.r .stackline li+li{border-top:1px solid var(--rule)}
+.leaf.r .stackline li{padding:.42em 0}
+.x{position:absolute;right:20px;top:18px;z-index:2;font:inherit;font-size:13.5px;font-weight:500;color:var(--ink);background:none;border:0;padding:10px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;opacity:0;transition:opacity .4s ease .3s}
+.stage.is-in .x{opacity:1}
+
+/* ---------- phones ---------- */
+@media (max-width:760px){
+  :root{--shelf-w:calc(100vw - 28px);--bu:calc((100vw - 28px)/400);--tier-h:calc(278*var(--bu))}
+  .wall{flex-direction:column;gap:14px;padding-top:26px}
+  .wall .lede{font-size:14px}
+  .skip{margin:0;order:3}
+  .row{padding:0 calc(18*var(--bu))}
+  .d-only{display:none !important}
+  .tier h2{font-size:12px;top:2px;left:16px}
+  .caption{flex-direction:column;gap:2px;min-height:86px;padding-top:14px}
+  .tome{--pw:min(calc(100vw - 36px),420px);--ph:min(calc(var(--pw)*1.55),calc(100svh - 96px))}
+  .t-page{border-radius:3px;box-shadow:0 30px 60px -24px rgba(0,0,0,.5)}
+  .tome.is-open .t-cover{transform:rotateY(-108deg);opacity:0;transition:transform .7s cubic-bezier(.3,.6,.2,1),opacity .35s ease .3s;pointer-events:none}
+  .leaf{padding:22px 22px 20px}
+  .leaf h3{font-size:34px;margin-top:20px}
+  .leaf .body{font-size:14.5px;margin-top:16px;line-height:1.85}
+  .leaf dl{margin-top:20px;padding-top:0}
+  .x{right:8px;top:6px}
+}
+@media (max-width:760px) and (max-height:620px){ .wall .lede{display:none} }
+@media (min-width:761px){
+  :root{--bu:clamp(.74px,calc((100svh - 330px)/600),1.16px)}
+}
+/* wide screens: the wall text stands beside the shelf like a gallery label */
+@media (min-width:1100px){
+  :root{--shelf-w:min(1120px,calc(100vw - 96px - 372px));--bu:clamp(.74px,calc((100svh - 190px)/640),1.4px)}
+  body{display:grid;grid-template-columns:308px var(--shelf-w);grid-template-rows:1fr auto;column-gap:64px;justify-content:center}
+  .wall{width:auto;margin:0;padding:0 0 60px;flex-direction:column;align-self:center;gap:26px}
+  .wall h1{font-size:clamp(38px,3.4vw,52px)}
+  .wall h1 span{display:block}
+  .skip{margin:0}
+  .room{justify-content:center;padding-top:28px}
+  .shelf{margin-top:0}
+  .caption{padding-bottom:18px}
+  .floor{grid-column:1/-1;width:100vw;justify-self:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .book,.flat,.tome,.t-cover,.scrim,.t-page,.x{transition-duration:.01s !important;transition-delay:0s !important}
+}
+</style>
+</head>
+<body>
+
+<header class="wall">
+  <div>
+    <h1><span>정지석의 </span><span>포트폴리오</span></h1>
+    <p class="lede">같은 내용을 일곱 가지 디자인으로 엮어 꽂아 두었습니다. 윗칸에서 디자인을 골라 펼치면 그 디자인으로 읽을 수 있습니다.</p>
+  </div>
+  <a class="skip" href="../">책장을 건너뛰고 기본 디자인으로 읽기</a>
+</header>
+
+<main class="room">
+  <div class="shelf" id="shelf">
+    <section class="tier" aria-labelledby="t1">
+      <h2 id="t1">디자인</h2>
+      <span class="upright l"></span><span class="upright r"></span>
+      <ul class="row">
+        <li class="d-only"><span class="fill" style="--t:38;--h:214;--bg:#9d9fa0"></span></li>
+        <li class="d-only"><span class="fill" style="--t:30;--h:232;--bg:#e9e9e6"></span></li>
+        <li class="d-only gap" style="--g:26"></li>
+        <li><a class="book b-gravity" href="../" data-id="gravity"><span class="ttl"><span>Gravity</span></span><span class="sub"><span>중력 구슬</span></span></a></li>
+        <li><a class="book b-particle" href="../particle/" data-id="particle"><span class="ttl"><span>Particle</span></span><span class="sub"><span>입자</span></span></a></li>
+        <li><a class="book b-teamwork" href="../teamwork/" data-id="teamwork"><span class="ttl"><span>Teamwork</span></span><span class="sub"><span>여러 커서</span></span></a></li>
+        <li><a class="book b-shard" href="../shard/" data-id="shard"><span class="ttl"><span>Shard</span></span><span class="sub"><span>유리 조각</span></span></a></li>
+        <li><a class="book b-386" href="../386/" data-id="386"><span class="ttl"><span>386</span></span><span class="sub"><span>도스 화면</span></span></a></li>
+        <li><a class="book b-98" href="../98/" data-id="98"><span class="ttl"><span>98</span></span><span class="sub"><span>바탕화면</span></span></a></li>
+        <li><a class="book b-nocss" href="../nocss/" data-id="nocss"><span class="ttl"><span>no css</span></span></a></li>
+        <li class="d-only lean"><span class="fill" style="--t:34;--h:226;--bg:#4a4c4e"></span></li>
+        <li class="d-only grow"></li>
+        <li class="d-only"><span class="end"></span></li>
+        <li class="d-only"><span class="fill" style="--t:44;--h:198;--bg:#cfd0cd"></span></li>
+        <li class="d-only"><span class="fill" style="--t:28;--h:240;--bg:#1d1e20"></span></li>
+        <li class="d-only"><span class="fill" style="--t:52;--h:220;--bg:#f1f1ee"></span></li>
+        <li class="d-only"><span class="fill" style="--t:36;--h:206;--bg:#7c7e80"></span></li>
+      </ul>
+    </section>
+    <div class="board"></div>
+    <section class="tier" aria-labelledby="t2">
+      <h2 id="t2">프로젝트</h2>
+      <span class="upright l"></span><span class="upright r"></span>
+      <ul class="row">
+        <li class="d-only stack">
+          <a class="flat" href="https://github.com/100bee" target="_blank" rel="noopener noreferrer" style="--t:34;--h:214;--bg:#2b2d2f;--fg:#f0f0ee" data-cap="GitHub|github.com/100bee 를 새 탭에서 엽니다.">GitHub</a>
+          <a class="flat" href="../#contact" style="--t:28;--h:190;--bg:#dcdcd9" data-cap="연락하기|기본 디자인의 연락처로 이동합니다.">연락하기</a>
+        </li>
+        <li class="d-only grow"></li>
+        <li><a class="book b-proj p1" href="../#work" data-id="itpt"><span class="ttl"><span>ITPT</span></span><span class="sub"><span>면접 연습</span></span></a></li>
+        <li><a class="book b-proj p2" href="../#work" data-id="lawg"><span class="ttl"><span>Lawg</span></span><span class="sub"><span>법령 안내</span></span></a></li>
+        <li><a class="book b-proj p3" href="../#work" data-id="gaze"><span class="ttl"><span>GazeSignal API</span></span><span class="sub"><span>시선 신호</span></span></a></li>
+        <li><a class="book b-proj p4" href="../#work" data-id="chronote"><span class="ttl"><span>Chronote</span></span><span class="sub"><span>AI 매칭</span></span></a></li>
+        <li class="d-only gap" style="--g:22"></li>
+        <li class="d-only"><span class="fill" style="--t:40;--h:188;--bg:#e4e4e1"></span></li>
+        <li class="d-only"><span class="fill" style="--t:32;--h:212;--bg:#5d5f61"></span></li>
+        <li class="d-only gap" style="--g:120"></li>
+      </ul>
+    </section>
+    <div class="board"></div>
+  </div>
+  <p class="caption" id="caption" aria-live="polite"><b>책을 골라 펼쳐 보세요</b><span>윗칸은 디자인, 아랫칸은 프로젝트입니다.</span></p>
+</main>
+<div class="floor" aria-hidden="true"></div>
+
+<div class="stage" id="stage" hidden>
+  <div class="scrim" data-close></div>
+  <button class="x" type="button" data-close>책장으로 돌아가기</button>
+  <div class="tome" id="tome" role="dialog" aria-modal="true" aria-labelledby="tome-title">
+    <div class="t-spine"></div>
+    <div class="t-page" id="t-page"></div>
+    <div class="t-cover"><div class="t-front" id="t-front"></div><div class="t-inside" id="t-inside"></div></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  // Every book is a plain link first: without this script a click goes straight to that design.
+  const BOOKS = {
+    gravity:  { name: 'Gravity', kind: '기본 디자인', href: '../', cta: 'Gravity로 읽기',
+      body: '파란 구슬이 화면 위로 쏟아지고, 스크롤을 내리면 한데 모여 </> 모양을 만듭니다. 커서나 손가락으로 흩트릴 수 있습니다.',
+      facts: [['만든 방식', 'Three.js, 물리 시뮬레이션'], ['어울리는 때', '처음 보는 분께 권합니다']], img: 'gravity' },
+    particle: { name: 'Particle', kind: '검은 배경의 입자', href: '../particle/', cta: 'Particle로 읽기',
+      body: '검은 화면에서 수만 개의 입자가 프로젝트마다 다른 형상으로 흘러 모입니다. 내용은 오른쪽 단에서 차례로 읽습니다.',
+      facts: [['만든 방식', 'WebGL, GPU 입자 시뮬레이션'], ['어울리는 때', '어두운 화면이 편할 때']], img: 'particle' },
+    teamwork: { name: 'Teamwork', kind: '여러 커서가 함께 조립', href: '../teamwork/', cta: 'Teamwork로 읽기',
+      body: 'PM, 개발자, 리뷰어, 디자이너, QA, 인턴의 커서가 모여 글자를 치고 카드를 그리며 페이지를 함께 완성합니다.',
+      facts: [['만든 방식', 'HTML, CSS, 캔버스'], ['어울리는 때', '흰 배경에서 차분히 읽을 때']], img: 'teamwork' },
+    shard:    { name: 'Shard', kind: '유리 조각', href: '../shard/', cta: 'Shard로 읽기',
+      body: '검은 유리판을 조각내 조각마다 내용을 새겼습니다. 프로젝트 조각을 누르면 유리가 깨지며 상세 화면으로 넘어갑니다.',
+      facts: [['만든 방식', 'Three.js, 굴절 셰이더'], ['어울리는 때', '프로젝트부터 보고 싶을 때']], img: 'shard' },
+    386:      { name: '386', kind: '도스 텍스트 모드', href: '../386/', cta: '386으로 읽기',
+      body: '파란 화면과 고정폭 글자, 기능키 메뉴. 예전 PC의 텍스트 모드 프로그램처럼 포트폴리오를 읽습니다.',
+      facts: [['만든 방식', 'HTML과 CSS'], ['어울리는 때', '키보드로 넘기고 싶을 때']], img: '386' },
+    98:       { name: '98', kind: '바탕화면과 창', href: '../98/', cta: '98로 읽기',
+      body: '청록색 바탕화면의 아이콘을 열면 소개와 프로젝트가 창으로 뜹니다. 창을 옮기고 겹쳐 놓고 읽을 수 있습니다.',
+      facts: [['만든 방식', 'HTML, CSS, 창 관리 스크립트'], ['어울리는 때', '여러 내용을 나란히 볼 때']], img: '98' },
+    nocss:    { name: 'no css', kind: '꾸밈 없는 판본', href: '../nocss/', cta: 'no css로 읽기',
+      body: 'CSS를 한 줄도 쓰지 않고 HTML만으로 엮었습니다. 브라우저가 기본으로 보여 주는 모습 그대로, 내용만 남았습니다.',
+      facts: [['만든 방식', 'HTML'], ['어울리는 때', '빠르게 내용만 확인할 때']], img: 'nocss' },
+    itpt:     { name: 'ITPT', kind: '웹 서비스, 졸업 프로젝트', href: '../#work', cta: '기본 디자인에서 자세히 읽기',
+      body: '말로 연습하고, 피드백으로 성장하는 CS 기술면접 연습 서비스입니다. 2인 팀에서 백엔드와 AI 연동을 맡았습니다.',
+      stack: ['Spring Boot', 'React', 'MySQL', 'OpenAI'] },
+    lawg:     { name: 'Lawg', kind: 'RAG 법령 안내, 개발 중', href: '../#work', cta: '기본 디자인에서 자세히 읽기',
+      body: '게임과 커뮤니티 이용자가 겪는 온라인 사건에 맞는 법령을 찾아 안내합니다.',
+      stack: ['FastAPI', 'pgvector', 'Next.js', 'Gemini'] },
+    gaze:     { name: 'GazeSignal API', kind: '비전 API', href: '../#work', cta: '기본 디자인에서 자세히 읽기',
+      body: '웹캠에 잡힌 시선과 얼굴의 신호를 구조화된 이벤트로 바꿔 전달하는 API입니다.',
+      stack: ['FastAPI', 'OpenCV', 'MediaPipe', 'WebSocket'] },
+    chronote: { name: 'Chronote', kind: '매칭, 실시간 채팅', href: '../#work', cta: '기본 디자인에서 자세히 읽기',
+      body: '같은 관심사를 가진 사람들을 연결하는 AI 매칭 서비스입니다.',
+      stack: ['AI 매칭', '실시간 채팅'] },
+  };
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const stage = $('#stage'), tome = $('#tome'), front = $('#t-front'), inside = $('#t-inside'), page = $('#t-page');
+  const spineEl = $('.t-spine', tome), caption = $('#caption');
+  const narrow = matchMedia('(max-width: 760px)');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let current = null, busy = false;
+
+  /* caption under the shelf follows the hovered or focused book */
+  const capDefault = caption.innerHTML;
+  const setCap = (el) => {
+    if (!el) { caption.innerHTML = capDefault; return; }
+    const b = BOOKS[el.dataset.id];
+    const [t, d] = b ? [b.name, b.kind + '. 눌러서 펼칩니다.'] : (el.dataset.cap || '|').split('|');
+    caption.innerHTML = '<b>' + esc(t) + '</b><span>' + esc(d) + '</span>';
+  };
+  document.querySelectorAll('a.book, a.flat').forEach((a) => {
+    a.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') setCap(a); });
+    a.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') setCap(null); });
+    a.addEventListener('focus', () => setCap(a));
+    a.addEventListener('blur', () => setCap(null));
+  });
+
+  const textLeaf = (b) =>
+    '<h3 id="tome-title">' + esc(b.name) + '</h3><p class="kind">' + esc(b.kind) + '</p><p class="body">' + esc(b.body) + '</p>' +
+    (b.facts ? '<dl>' + b.facts.map((f) => '<dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd>').join('') + '</dl>' : '') +
+    '<div class="acts"><a class="go" href="' + b.href + '">' + esc(b.cta) + '</a><button class="back" type="button" data-close>덮기</button></div>';
+  const plateLeaf = (b) => b.img
+    ? '<figure class="plate"><img src="previews/' + b.img + '.jpg" width="960" height="600" alt="' + esc(b.name) + ' 디자인의 첫 화면"><figcaption>' + esc(b.name) + ' 디자인의 첫 화면</figcaption></figure>'
+    : '<ul class="stackline">' + b.stack.map((s) => '<li>' + esc(s) + '</li>').join('') + '</ul>';
+
+  const fill = (a, b) => {
+    const cs = getComputedStyle(a);
+    tome.style.setProperty('--bg', cs.backgroundColor);
+    tome.style.setProperty('--fg', cs.color);
+    front.innerHTML = '<div class="c-name">' + esc(b.name) + '</div><div class="c-by">정지석의 포트폴리오<br>' + esc(b.kind) + '</div>';
+    if (narrow.matches) {
+      inside.innerHTML = '';
+      page.innerHTML = '<div class="leaf">' + (b.img ? plateLeaf(b) : '') + textLeaf(b) + (b.img ? '' : plateLeaf(b)) + '</div>';
+      if (!b.img) page.firstChild.querySelector('.stackline').style.cssText = 'margin-top:22px;font-size:20px';
+    } else {
+      inside.innerHTML = '<div class="leaf">' + textLeaf(b) + '</div>';
+      page.innerHTML = '<div class="leaf r">' + plateLeaf(b) + '</div>';
+    }
+  };
+
+  // where the closed book rests in the middle of the screen, and where it sits once opened
+  const rest = () => {
+    const pw = tome.offsetWidth, ph = tome.offsetHeight, vw = innerWidth, vh = innerHeight;
+    const y = Math.max(narrow.matches ? 56 : 40, (vh - ph) / 2 + (narrow.matches ? 14 : 0));
+    return { closed: { x: (vw - pw) / 2, y }, open: { x: narrow.matches ? (vw - pw) / 2 : vw / 2, y } };
+  };
+  const place = (x, y, s, r) => {
+    tome.style.setProperty('--x', x + 'px'); tome.style.setProperty('--y', y + 'px');
+    tome.style.setProperty('--s', s); tome.style.setProperty('--r', r + 'deg');
+  };
+  const atSpine = (a) => {
+    const r = a.getBoundingClientRect(), ph = tome.offsetHeight, s = r.height / ph;
+    spineEl.style.setProperty('--sw', (r.width / s) + 'px');
+    tome.style.setProperty('--sw', (r.width / s) + 'px');
+    // the tome scales about its left-centre, so line that point up with the spine's left-centre
+    place(r.left, r.top + r.height / 2 - ph / 2, s, 90);
+  };
+  const after = (el, ms) => new Promise((res) => {
+    if (still.matches) return res();
+    let done = false; const fin = () => { if (!done) { done = true; res(); } };
+    el.addEventListener('transitionend', (e) => { if (e.target === el && e.propertyName === 'transform') fin(); }, { once: true });
+    setTimeout(fin, ms);
+  });
+
+  async function open(a, instant) {
+    if (busy || current) return;
+    const b = BOOKS[a.dataset.id]; if (!b) return;
+    busy = true; current = a;
+    stage.hidden = false;
+    fill(a, b);
+    tome.classList.remove('is-open'); tome.classList.add('no-anim');
+    atSpine(a);
+    void tome.offsetWidth;
+    a.setAttribute('aria-expanded', 'true');
+    const R = rest();
+    if (instant || still.matches) {
+      place(R.open.x, R.open.y, 1, 0); tome.classList.add('is-open'); stage.classList.add('is-in');
+      void tome.offsetWidth; tome.classList.remove('no-anim');
+    } else {
+      tome.classList.remove('no-anim');
+      stage.classList.add('is-in');
+      place(R.closed.x, R.closed.y, 1, 0);
+      await after(tome, 800);
+      place(R.open.x, R.open.y, 1, 0);
+      tome.classList.add('is-open');
+      await after($('.t-cover', tome), 1000);
+    }
+    history.replaceState(null, '', '#' + a.dataset.id);
+    const go = $('.go', tome); if (go) go.focus({ preventScroll: true });
+    busy = false;
+  }
+
+  async function close() {
+    if (busy || !current) return;
+    busy = true;
+    const a = current, R = rest();
+    if (!still.matches) {
+      tome.classList.remove('is-open');
+      place(R.closed.x, R.closed.y, 1, 0);
+      await after($('.t-cover', tome), narrow.matches ? 500 : 950);
+      stage.classList.remove('is-in');
+      atSpine(a);
+      await after(tome, 800);
+    }
+    stage.classList.remove('is-in'); stage.hidden = true;
+    a.removeAttribute('aria-expanded');
+    history.replaceState(null, '', location.pathname + location.search);
+    current = null; busy = false;
+    a.focus({ preventScroll: true });
+  }
+
+  document.querySelectorAll('a.book').forEach((a) => a.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;   // new tab and friends keep working
+    e.preventDefault(); open(a);
+  }));
+  stage.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) close(); });
+  addEventListener('keydown', (e) => {
+    if (!current) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (e.key === 'Tab') {                                   // keep focus inside the opened book
+      const f = [...stage.querySelectorAll('a[href], button')].filter((el) => el.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      else if (!stage.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    }
+  });
+  addEventListener('resize', () => {
+    if (!current || busy) return;
+    const a = current, b = BOOKS[a.dataset.id], R = rest();
+    tome.classList.add('no-anim'); fill(a, b); place(R.open.x, R.open.y, 1, 0); void tome.offsetWidth; tome.classList.remove('no-anim');
+  });
+  addEventListener('pageshow', (e) => {                     // back from a design: the book is still in hand, put it back
+    if (e.persisted && current) { stage.classList.remove('is-in'); stage.hidden = true; current.removeAttribute('aria-expanded'); current = null; busy = false; history.replaceState(null, '', location.pathname); }
+  });
+  const want = location.hash.slice(1);
+  if (BOOKS[want]) { const a = document.querySelector('a.book[data-id="' + want + '"]'); if (a) requestAnimationFrame(() => open(a, true)); }
+})();
+</script>
+</body>
+</html>
