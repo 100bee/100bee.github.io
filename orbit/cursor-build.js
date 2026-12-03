@@ -3,7 +3,8 @@
 
   // Multiplayer-style cursors that type and draw parts of the page.
   // The hero intro plays on every visit. Content is plain HTML first: this script only hides and reveals it, so the
-  // page is complete without JavaScript, for reduced motion and on touch screens.
+  // page is complete without JavaScript and for reduced motion. The cursors move on their own (they do not follow a
+  // real pointer), so they also run on phones, with shorter travel and timings: see `compact`.
   const root = document.documentElement;
   if (!root.classList.contains('cb-on')) return;
   window.__cursorBuild = true;
@@ -20,6 +21,11 @@
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const ease = (p) => (p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
   const now = () => performance.now();
+  // Phones: one narrow column, fast flick scrolling. Everything is quicker there and a piece that has already been
+  // scrolled past is shown at once instead of being typed off screen.
+  const compact = matchMedia('(max-width: 760px)').matches;
+  const speed = compact ? .6 : 1;
+  const onScreen = (el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
 
   // ---- shared overlay layer ----------------------------------------------
   const layer = document.createElement('div');
@@ -68,12 +74,14 @@
     tag.textContent = label;
     tag.style.background = color;
     layer.appendChild(el);
+    const tagW = tag.offsetWidth + 22;     // room the label needs to the right of the arrow
     const seed = Math.random() * 10;
     const cur = {
       el, color, x, y,
       set(nx, ny) {
         cur.x = nx; cur.y = ny;
         const t = now() / 1000 + seed;
+        el.classList.toggle('cb-flip', nx > innerWidth - tagW && nx < innerWidth);   // keep the name tag on screen at the right edge
         el.style.transform = 'translate3d(' + (nx + Math.sin(t * 3.7) * 1.2).toFixed(1) + 'px,' + (ny + Math.cos(t * 3.1) * 1.2).toFixed(1) + 'px,0)';
       },
       press(on) { el.classList.toggle('is-pressed', on); },
@@ -363,10 +371,10 @@
           await leave(ctx, C, W + 80, H * .7);
         })(),
         (async () => {
-          await drag(ctx, D, el.art, { dx: Math.min(320, W * .22), dy: 70, ms: 950, grab: [.42, .5], approach: 650 });
+          await drag(ctx, D, el.art, { dx: Math.min(320, W * .22), dy: 70, ms: 950, grab: compact ? [.2, .5] : [.42, .5], approach: 650 });
           await until(ctx, 1850);
           const removeFrame = await frame(ctx, D, el.title, { ms: 420 });
-          await until(ctx, 2450); await drag(ctx, D, el.dot, { dx: 190, dy: -150, ms: 560, approach: 300 });
+          await until(ctx, 2450); await drag(ctx, D, el.dot, { dx: Math.min(190, W * .3), dy: compact ? -90 : -150, ms: 560, approach: 300 });
           await until(ctx, 3050); removeFrame();
           await leave(ctx, D, W * .5, H + 80);
         })(),
@@ -396,13 +404,14 @@
     const ctx = { skip: false, start: now() };
     const label = el.dataset.cursor || 'PM';
     if (el.dataset.cbAfter) await whenDone(document.querySelector(el.dataset.cbAfter));
-    await wait(ctx, Number(el.dataset.cbDelay || 0));
+    await wait(ctx, Number(el.dataset.cbDelay || 0) * speed);
+    if (!onScreen(el)) { done(el); return; }   // scrolled away while waiting its turn
     const r = rectOf(el);
     const fromLeft = r.left + r.width / 2 < innerWidth / 2;
     const cur = spawn(label, fromLeft ? -50 : innerWidth + 40, clamp(r.top + 40 + (Math.random() - .5) * 260, 20, innerHeight - 20));
     try {
-      if (el.dataset.cb === 'draw') await draw(ctx, cur, el, { pad: 0, ms: 620, approach: 620 });
-      else await type(ctx, cur, el, { approach: 560 });
+      if (el.dataset.cb === 'draw') await draw(ctx, cur, el, { pad: 0, ms: 620 * speed, approach: 620 * speed });
+      else await type(ctx, cur, el, { approach: 560 * speed, ms: compact ? clamp(el.textContent.length * 14, 260, 800) : 0 });
       if (el.dataset.cbClick) await clickOn(ctx, cur, (el.closest('a, article, section') || document).querySelector(el.dataset.cbClick));
     } catch (e) {
       done(el);
@@ -418,7 +427,7 @@
         io.unobserve(entry.target);
         playOne(entry.target);
       }
-    }, { threshold: .35, rootMargin: '0px 0px -12% 0px' });
+    }, compact ? { threshold: .15, rootMargin: '0px 0px -8% 0px' } : { threshold: .35, rootMargin: '0px 0px -12% 0px' });
     pieces.forEach((p) => io.observe(p));
   } else {
     pieces.forEach(done);
