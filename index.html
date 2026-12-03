@@ -1,360 +1,423 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ecefff">
-  <meta name="description" content="소프트웨어 엔지니어 정지석의 포트폴리오. ITPT, Lawg, GazeSignal API, Chronote를 통해 서비스 개발과 AI 연동 경험을 소개합니다.">
-  <title>정지석 · Software Engineer</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232f54eb'/%3E%3Ctext x='11' y='43' font-family='Arial' font-weight='700' font-size='29' fill='white'%3EJS%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;600;700&family=Raleway:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script type="importmap">
-  { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
-  </script>
-  <link rel="modulepreload" href="https://unpkg.com/three@0.160.0/build/three.module.js" crossorigin>
-  <link rel="stylesheet" href="./assets/gravity.529c1bd24588.css">
-  <script>
-  // Boot: hide content behind the loader only when JS runs. If the WebGL module
-  // never arrives (CDN blocked, old browser), reveal the page without the scene.
-  (function () {
-    var d = document.documentElement;
-    d.classList.add('js', 'is-loading');
-    try { var t = localStorage.getItem('jiseok-portfolio-theme'); if (/^(blue|rose|green|mono)$/.test(t)) d.setAttribute('data-theme', t); } catch (e) {}
-    try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
-    window.__gravityReveal = function (withoutScene) {
-      if (window.__gravityRevealed) return;
-      window.__gravityRevealed = true;
-      clearTimeout(window.__gravityTimer);
-      if (withoutScene) d.classList.add('no-scene');
-      d.classList.remove('is-loading');
-      document.body.classList.add('revealed');
-      var l = document.getElementById('loader');
-      if (l) l.style.display = 'none';
-      if (withoutScene) document.querySelectorAll('.reveal, .reveal-up').forEach(function (el) { el.classList.add('in'); });
-    };
-    window.__gravityTimer = setTimeout(function () { window.__gravityReveal(true); }, 7000);
-  })();
-  </script>
-  <script type="module" src="./assets/gravity.ae50e419f421.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e6e6e4">
+<link rel="canonical" href="https://100bee.github.io/">
+<meta name="description" content="소프트웨어 엔지니어 정지석의 포트폴리오 책장. 같은 내용을 일곱 가지 디자인으로 엮었습니다. 책을 골라 펼쳐 보세요.">
+<title>정지석 · 포트폴리오 책장</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23161718'/%3E%3Crect x='17' y='14' width='9' height='36' fill='%23f4f4f2'/%3E%3Crect x='29' y='20' width='7' height='30' fill='%23a9abab'/%3E%3Crect x='39' y='17' width='8' height='33' fill='%236e7072'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Portfolio library: a wall shelf where every design of the portfolio is one edition of the same book.
+   Everything in the room is achromatic; the only colour on the page is the preview inside an opened book. */
+:root{
+  --wall:#e6e6e4; --wall-lo:#d6d6d3; --floor:#bdbdb9;
+  --steel:#18191a; --steel-hi:#2c2d2f;
+  --ink:#131415; --ink-2:#55585b; --ink-3:#85888b;
+  --paper:#f6f6f3; --rule:#cfcfcb;
+  --sans:"Archivo","Noto Sans KR",system-ui,sans-serif;
+  --serif:"Noto Serif KR","Nanum Myeongjo",Georgia,serif;
+  --shelf-w:min(1080px,calc(100vw - 96px));
+  --bu:1px;                 /* book unit: every book size is a multiple of this */
+  --tier-h:calc(292*var(--bu));
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+body{word-break:keep-all;overflow-wrap:break-word}
+html{height:100%;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100%;min-height:100svh;display:flex;flex-direction:column;color:var(--ink);font-family:var(--sans);
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 38%),
+    linear-gradient(180deg,var(--wall) 0,var(--wall) 70%,var(--wall-lo) 100%);
+  background-color:var(--wall);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- wall text ---------- */
+.wall{width:var(--shelf-w);margin:0 auto;padding:clamp(28px,6.2vh,64px) 0 0;display:flex;justify-content:space-between;align-items:flex-start;gap:32px}
+.wall h1{margin:0;font-weight:700;font-stretch:118%;font-size:clamp(28px,3.5vw,46px);line-height:1.08;letter-spacing:-.02em}
+.wall .lede{margin:14px 0 0;max-width:30em;font-family:var(--serif);font-size:15px;line-height:1.8;color:var(--ink-2)}
+.skip{flex:none;margin-top:6px;font-size:13.5px;font-weight:500;text-underline-offset:4px;text-decoration-thickness:1px;color:var(--ink-2)}
+.skip:hover{color:var(--ink)}
+
+/* ---------- shelf ---------- */
+.room{flex:1;display:flex;flex-direction:column;justify-content:flex-end}
+.shelf{position:relative;width:var(--shelf-w);margin:clamp(20px,4vh,44px) auto 0}
+.tier{position:relative;height:var(--tier-h)}
+.tier.low{height:calc(118*var(--bu))}
+.tier.low .upright{top:calc(18*var(--bu))}
+.tier h2{position:absolute;left:22px;top:4px;margin:0;font-size:12.5px;font-weight:500;color:var(--ink-3);letter-spacing:.01em}
+.row{position:absolute;inset:auto 0 0 0;margin:0;padding:0 calc(26*var(--bu));list-style:none;display:flex;align-items:flex-end;gap:0}
+.row>li{display:block;flex:none}
+.board{position:relative;height:11px;background:linear-gradient(180deg,var(--steel-hi),var(--steel) 45%);border-radius:1.5px;
+  box-shadow:0 14px 22px -10px rgba(0,0,0,.34),0 34px 44px -26px rgba(0,0,0,.28)}
+.board::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(255,255,255,.2)}
+.upright{position:absolute;top:calc(var(--tier-h)*.08);bottom:11px;width:9px;background:linear-gradient(90deg,var(--steel-hi),var(--steel));border-radius:1.5px}
+.upright.l{left:0}.upright.r{right:0}
+
+/* ---------- books ---------- */
+.book{position:relative;display:block;width:calc(var(--t)*var(--bu));height:calc(var(--h)*var(--bu));text-decoration:none;color:var(--fg,#131415);
+  background:var(--bg,#ddd);border-radius:2px 2px 1px 1px;cursor:pointer;
+  box-shadow:inset 2px 0 0 rgba(255,255,255,.14),inset -2px 0 3px rgba(0,0,0,.22),1px 0 0 rgba(0,0,0,.12);
+  transition:transform .32s var(--ease),box-shadow .32s var(--ease)}
+.book::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,.16),rgba(0,0,0,0) 22%,rgba(255,255,255,.07) 46%,rgba(0,0,0,0) 76%,rgba(0,0,0,.2))}
+.book .ttl{position:absolute;left:0;right:0;top:calc(16*var(--bu));bottom:calc(64*var(--bu));display:flex;align-items:center;justify-content:flex-start;
+  writing-mode:vertical-rl;font-size:calc(var(--fs,20)*var(--bu));font-weight:700;font-stretch:78%;letter-spacing:.01em;line-height:1;white-space:nowrap}
+.book .sub{position:absolute;left:0;right:0;bottom:calc(14*var(--bu));height:calc(46*var(--bu));display:flex;align-items:center;justify-content:flex-end;
+  writing-mode:vertical-rl;font-family:var(--serif);font-size:calc(10.5*var(--bu));line-height:1;opacity:.72;white-space:nowrap}
+.book .ttl,.book .sub{width:100%;text-align:center;padding-inline:0}
+.book .ttl>span,.book .sub>span{display:block;margin:0 auto}
+a.book:hover,a.book:focus-visible{transform:translateY(calc(-14*var(--bu)));box-shadow:inset 2px 0 0 rgba(255,255,255,.14),inset -2px 0 3px rgba(0,0,0,.22),0 calc(14*var(--bu)) 14px -8px rgba(0,0,0,.4)}
+a.book[aria-expanded=true]{visibility:hidden}
+/* editions: each spine borrows a little of its design's own manner, in greys */
+.b-gravity{--bg:#f3f3f0;--t:62;--h:236;--fs:22}
+.b-gravity::after{content:"";position:absolute;left:50%;bottom:calc(74*var(--bu));width:calc(13*var(--bu));height:calc(13*var(--bu));margin-left:calc(-6.5*var(--bu));border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9b9d9f 75%)}
+.b-gravity .ttl{bottom:calc(98*var(--bu))}
+.b-particle{--bg:#0f1011;--fg:#e9e9e6;--t:50;--h:252;--fs:19}
+.b-particle::after{content:"";position:absolute;inset:0;border-radius:inherit;opacity:.55;pointer-events:none;
+  background-image:radial-gradient(#fff 0.6px,transparent 1px),radial-gradient(#fff 0.5px,transparent .9px);background-size:7px 9px,11px 13px;background-position:1px 2px,4px 7px;
+  -webkit-mask-image:linear-gradient(180deg,transparent 52%,#000 70%,#000 78%,transparent 96%);mask-image:linear-gradient(180deg,transparent 52%,#000 70%,#000 78%,transparent 96%)}
+.b-particle .ttl{font-weight:500;font-stretch:100%;letter-spacing:.12em;text-transform:uppercase;font-size:calc(13*var(--bu));font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.b-teamwork{--bg:#d8d9d6;--t:58;--h:222;--fs:21}
+.b-teamwork::after{content:"";position:absolute;left:calc(9*var(--bu));right:calc(9*var(--bu));top:calc(10*var(--bu));height:1px;background:currentColor;opacity:.5;box-shadow:0 calc(4*var(--bu)) 0 rgba(19,20,21,.5)}
+.b-teamwork .ttl{top:calc(26*var(--bu))}
+.b-shard{--bg:#2a2c2e;--fg:#f0f0ee;--t:54;--h:244;--fs:21}
+.b-shard::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(118deg,transparent 0 38%,rgba(255,255,255,.13) 38% 39%,rgba(255,255,255,.05) 39% 62%,transparent 62%),linear-gradient(64deg,transparent 0 71%,rgba(255,255,255,.1) 71% 72%,transparent 72%)}
+.b-386{--bg:#6c6e70;--fg:#f4f4f2;--t:46;--h:208;--fs:21}
+.b-386 .ttl{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-weight:700;font-stretch:100%}
+.b-98{--bg:#c3c3c3;--t:52;--h:228;--fs:22;border-radius:0;box-shadow:inset 2px 2px 0 #fff,inset -2px -2px 0 #7d7d7d,1px 0 0 rgba(0,0,0,.2)}
+.b-98::before{display:none}
+.b-98 .ttl{font-family:Tahoma,"MS Sans Serif",Verdana,sans-serif;font-weight:700;font-stretch:100%}
+.b-98::after{content:"";position:absolute;left:calc(6*var(--bu));right:calc(6*var(--bu));top:calc(7*var(--bu));height:calc(15*var(--bu));background:#3d3d3d}
+.b-98 .ttl{top:calc(32*var(--bu))}
+a.b-98:hover,a.b-98:focus-visible{box-shadow:inset 2px 2px 0 #fff,inset -2px -2px 0 #7d7d7d,0 calc(14*var(--bu)) 14px -8px rgba(0,0,0,.4)}
+.b-nocss{--bg:#fbfbf9;--t:26;--h:196;--fs:15;border-radius:0;box-shadow:inset 0 0 0 1px #c9c9c5}
+.b-nocss::before{background:repeating-linear-gradient(90deg,transparent 0 3px,rgba(0,0,0,.07) 3px 4px)}
+.b-nocss .ttl{font-family:"Times New Roman",Times,serif;font-weight:400;font-stretch:100%;bottom:calc(16*var(--bu))}
+.b-nocss .sub{display:none}
+.end{display:block;width:calc(34*var(--bu));height:calc(128*var(--bu));margin-left:calc(3*var(--bu));border-right:calc(5*var(--bu)) solid var(--steel);border-bottom:calc(5*var(--bu)) solid var(--steel)}
+.row>li.stack{display:flex;flex-direction:column-reverse;align-items:flex-start}
+.flat{display:flex;align-items:center;height:calc(var(--t)*var(--bu));width:calc(var(--h)*var(--bu));padding:0 calc(16*var(--bu));background:var(--bg);color:var(--fg,#131415);text-decoration:none;
+  font-size:calc(13*var(--bu));font-weight:600;font-stretch:88%;border-radius:1px 2px 2px 1px;box-shadow:inset 0 2px 0 rgba(255,255,255,.14),inset 0 -2px 3px rgba(0,0,0,.2);transition:transform .32s var(--ease)}
+a.flat:hover,a.flat:focus-visible{transform:translateX(calc(12*var(--bu)))}
+.flat+.flat{margin-left:calc(10*var(--bu))}
+
+/* ---------- caption under the shelf ---------- */
+.caption{width:var(--shelf-w);margin:0 auto;padding:18px 0 clamp(22px,5vh,48px);min-height:92px;display:flex;gap:14px;align-items:baseline}
+.caption b{font-size:15px;font-weight:700;font-stretch:108%;white-space:nowrap}
+.caption span{font-family:var(--serif);font-size:14px;line-height:1.7;color:var(--ink-2)}
+.floor{height:clamp(18px,4.5vh,44px);background:linear-gradient(180deg,#a9a9a5,var(--floor) 30%,#c9c9c5);box-shadow:inset 0 1px 0 rgba(0,0,0,.18)}
+
+/* ---------- opened book ---------- */
+.stage{position:fixed;inset:0;z-index:10;perspective:2200px;perspective-origin:50% 46%}
+.stage[hidden]{display:none}
+.scrim{position:absolute;inset:0;background:rgba(214,214,211,.9);opacity:0;transition:opacity .5s ease;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.stage.is-in .scrim{opacity:1}
+.tome{--pw:min(520px,calc((100vw - 120px)/2),calc((100svh - 150px)/1.3));--ph:calc(var(--pw)*1.3);
+  position:absolute;left:0;top:0;width:var(--pw);height:var(--ph);transform-style:preserve-3d;transform-origin:0 50%;
+  transform:translate3d(var(--x,0px),var(--y,0px),0) scale(var(--s,1)) rotateY(var(--r,0deg));
+  transition:transform .72s var(--ease)}
+.tome.no-anim,.tome.no-anim *{transition:none !important}
+.t-spine{position:absolute;left:0;top:0;height:100%;width:var(--sw,40px);transform-origin:0 50%;transform:rotateY(-90deg);background:var(--bg);color:var(--fg);
+  backface-visibility:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.t-page,.t-cover{position:absolute;inset:0}
+.t-page{background:var(--paper);box-shadow:0 30px 60px -24px rgba(0,0,0,.5),inset 22px 0 30px -22px rgba(0,0,0,.28);border-radius:0 3px 3px 0;overflow:hidden;opacity:0;transition:opacity .2s linear .1s}
+.stage.is-in .t-page{opacity:1}
+.t-cover{transform-style:preserve-3d;transform-origin:0 50%;transition:transform .9s cubic-bezier(.3,.6,.2,1)}
+.t-cover>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.t-front{background:var(--bg);color:var(--fg);border-radius:0 3px 3px 0;padding:11% 10%;display:flex;flex-direction:column;justify-content:space-between;
+  box-shadow:inset 12px 0 16px -10px rgba(0,0,0,.35),inset -1px 0 0 rgba(0,0,0,.1)}
+.t-front .c-name{font-size:calc(var(--pw)*.15);font-weight:700;font-stretch:76%;line-height:.95;letter-spacing:-.01em;overflow-wrap:anywhere}
+.t-front .c-by{font-family:var(--serif);font-size:calc(var(--pw)*.034);line-height:1.6;opacity:.75}
+.t-inside{transform:rotateY(180deg);background:var(--paper);color:var(--ink);border-radius:3px 0 0 3px;box-shadow:inset -22px 0 30px -22px rgba(0,0,0,.28);overflow:hidden}
+.tome.is-open .t-cover{transform:rotateY(-180deg)}
+.leaf{height:100%;padding:11% 10% 9%;display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain}
+.leaf h3{margin:0;font-size:calc(var(--pw)*.105);font-weight:700;font-stretch:112%;line-height:1;letter-spacing:-.02em}
+.leaf .kind{margin:10px 0 0;font-size:13px;color:var(--ink-3);font-weight:500}
+.leaf .body{margin:calc(var(--pw)*.07) 0 0;font-family:var(--serif);font-size:15px;line-height:1.95;color:#2b2d2f;max-width:26em}
+.leaf dl{margin:auto 0 0;padding-top:22px;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:13px;line-height:1.6}
+.leaf dt{color:var(--ink-3)}.leaf dd{margin:0;color:var(--ink)}
+.acts{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.go{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;background:var(--ink);color:#fff;text-decoration:none;font-size:14.5px;font-weight:600;border-radius:2px}
+.go:hover{background:#000}
+.back{font:inherit;font-size:13.5px;color:var(--ink-2);background:none;border:0;padding:8px 0;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.plate{margin:0;display:flex;flex-direction:column;gap:12px}
+.plate img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#ddd;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.plate figcaption{font-size:12.5px;color:var(--ink-3);line-height:1.5}
+.leaf.r{justify-content:center}
+.x{position:absolute;right:20px;top:18px;z-index:2;font:inherit;font-size:13.5px;font-weight:500;color:var(--ink);background:none;border:0;padding:10px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;opacity:0;transition:opacity .4s ease .3s}
+.stage.is-in .x{opacity:1}
+
+/* ---------- phones ---------- */
+@media (max-width:760px){
+  :root{--shelf-w:calc(100vw - 28px);--bu:calc((100vw - 28px)/392);--tier-h:calc(278*var(--bu))}
+  .wall{flex-direction:column;gap:14px;padding-top:26px}
+  .wall .lede{font-size:14px}
+  .skip{margin:0;order:3}
+  .row{padding:0 calc(18*var(--bu))}
+  .d-only{display:none !important}
+  .tier h2{font-size:12px;top:2px;left:16px}
+  .caption{flex-direction:column;gap:2px;min-height:86px;padding-top:14px}
+  .tome{--pw:min(calc(100vw - 36px),420px);--ph:min(calc(var(--pw)*1.55),calc(100svh - 96px))}
+  .t-page{border-radius:3px;box-shadow:0 30px 60px -24px rgba(0,0,0,.5)}
+  .tome.is-open .t-cover{transform:rotateY(-108deg);opacity:0;transition:transform .7s cubic-bezier(.3,.6,.2,1),opacity .35s ease .3s;pointer-events:none}
+  .leaf{padding:22px 22px 20px}
+  .leaf h3{font-size:34px;margin-top:20px}
+  .leaf .body{font-size:14.5px;margin-top:16px;line-height:1.85}
+  .leaf dl{margin-top:20px;padding-top:0}
+  .x{right:8px;top:6px}
+}
+@media (max-width:760px) and (max-height:620px){ .wall .lede{display:none} }
+@media (min-width:761px){
+  :root{--bu:clamp(.74px,min(calc((100svh - 360px)/440),calc((100vw - 96px)/470)),1.5px);--shelf-w:min(calc(560*var(--bu)),calc(100vw - 96px))}
+}
+/* wide screens: the wall text stands beside the shelf like a gallery label */
+@media (min-width:1100px){
+  :root{--bu:clamp(.74px,min(calc((100svh - 210px)/440),calc((100vw - 468px)/470)),1.6px);--shelf-w:min(calc(600*var(--bu)),calc(100vw - 96px - 372px))}
+  body{display:grid;grid-template-columns:308px var(--shelf-w);grid-template-rows:1fr auto;column-gap:64px;justify-content:center}
+  .wall{width:auto;margin:0;padding:0 0 60px;flex-direction:column;align-self:center;gap:26px}
+  .wall h1{font-size:clamp(38px,3.4vw,52px)}
+  .wall h1 span{display:block}
+  .skip{margin:0}
+  .room{justify-content:center;padding-top:28px}
+  .shelf{margin-top:0}
+  .caption{padding-bottom:18px}
+  .floor{grid-column:1/-1;width:100vw;justify-self:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .book,.flat,.tome,.t-cover,.scrim,.t-page,.x{transition-duration:.01s !important;transition-delay:0s !important}
+}
+</style>
 </head>
 <body>
-<a class="skip-link" href="#about">본문으로 건너뛰기</a>
 
-<div id="bg" aria-hidden="true">
-  <div class="layer on" id="bg-hero"></div>
-  <div class="layer" id="bg-about"></div>
-  <div class="layer" id="bg-approach"></div>
-  <div class="layer" id="bg-light"></div>
-</div>
-
-<div id="scene" aria-hidden="true"></div>
-
-<div id="loader" role="status" aria-live="polite">
-  <div class="li" id="loader-status">Calibrating gravity field</div>
-  <div class="li" id="loader-track"><div id="loader-fill"></div></div>
-  <div class="li" id="loader-count">000%</div>
-</div>
-
-<header id="header">
-  <a href="#hero" class="wordmark">JISEOK JUNG</a>
-  <nav class="nav" aria-label="메인 메뉴">
-    <a href="#about">About</a><a href="#work">Work</a><a href="#journey">Journey</a><a href="#contact">Contact</a><a class="nav-design" href="#contact" data-open-design aria-haspopup="dialog" aria-controls="drawer">Design</a>
-  </nav>
-  <div class="hdr-right">
-    <button class="glass-btn" id="open-controls" aria-label="디자인과 색 바꾸기"><i data-icon="sliders"></i></button>
-    <a href="mailto:wjdwltjr3939@naver.com" class="hdr-cta">연락하기<i data-icon="arrow-up-right"></i></a>
+<header class="wall">
+  <div>
+    <h1><span>정지석의 </span><span>포트폴리오</span></h1>
+    <p class="lede">같은 내용을 일곱 가지 디자인으로 엮어 꽂아 두었습니다. 책을 골라 펼치면 그 디자인으로 읽을 수 있습니다.</p>
   </div>
+  <a class="skip" href="./gravity/">책장을 건너뛰고 기본 디자인으로 읽기</a>
 </header>
 
-<main>
-  <!-- 01 HERO -->
-  <section class="sec" id="hero" aria-labelledby="hero-title">
-    <div class="wrap">
-      <div class="hero-row">
-        <div class="hero-left pa">
-          <div class="eyebrow hin" style="--y:14px;--d:0.15s">[ Jiseok Jung · Portfolio ]</div>
-          <h1 id="hero-title" class="hero-h hin" style="--y:22px;--d:0.28s;--dur:1s">Software Engineer.</h1>
-        </div>
-        <div class="hero-right pa hin" style="--y:14px;--d:0.45s">
-          <p>기술로 문제를 풀고,<br>아이디어를 서비스로 만듭니다.</p>
-          <div class="credit">정지석 — Backend · AI integration</div>
-          <a class="scroll-cue" href="#about"><i data-icon="arrow-down"></i>Scroll</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 02 ABOUT (drop) -->
-  <section class="sec" id="about" aria-labelledby="about-title">
-    <div class="grid12">
-      <div class="col7 pa">
-        <div class="mono-label reveal">[ 01 — About ]</div>
-        <h2 id="about-title" class="h-big reveal" style="--d:0.1s">Start from<br>the problem.</h2>
-        <p class="body-copy reveal" style="--d:0.2s">안녕하세요, 소프트웨어 엔지니어 정지석입니다. 필요한 기능을 구현하는 데서 한 걸음 더 나아가, 서비스의 흐름 안에서 기술이 어떤 역할을 하는지 고민합니다.</p>
-      </div>
-      <div class="col5 pa">
-        <div class="cards reveal" style="--d:0.25s" aria-label="사용 기술">
-          <div class="card"><div class="card-in">
-            <div class="card-head"><span class="card-idx">01</span><span class="card-key">Backend &amp; API</span></div>
-            <div class="card-val">Java · Spring Boot · FastAPI</div>
-            <div class="card-desc">인증, 도메인 로직, REST · WebSocket 실시간 통신</div>
-          </div></div>
-          <div class="card"><div class="card-in">
-            <div class="card-head"><span class="card-idx">02</span><span class="card-key">AI &amp; Data</span></div>
-            <div class="card-val">OpenAI · Gemini · pgvector</div>
-            <div class="card-desc">AI 연동, 검색 평가, OpenCV 영상 분석</div>
-          </div></div>
-          <div class="card"><div class="card-in">
-            <div class="card-head"><span class="card-idx">03</span><span class="card-key">Product &amp; Delivery</span></div>
-            <div class="card-val">React · Docker · AWS EC2</div>
-            <div class="card-desc">사용자 화면부터 실행 환경까지</div>
-          </div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 03 APPROACH (shape) -->
-  <section class="sec" id="approach" aria-labelledby="approach-title">
-    <div class="pa" style="align-self:flex-start">
-      <div class="mono-label reveal">[ 02 — Approach ]</div>
-      <h2 id="approach-title" class="h-big reveal" style="--d:0.1s">Chaos, then form.</h2>
-    </div>
-    <div class="shape-bottom pa">
-      <p class="body-copy reveal" style="--d:0.15s">흩어진 요구사항과 데이터를 하나의 구조로 정리합니다. 면접 서비스와 실시간 채팅을 만들고, RAG 검색 평가와 비전 API로 경험을 넓혀가고 있습니다.</p>
-      <div class="reveal scene-only" style="--d:0.28s"><span class="pill"><i data-icon="mouse-pointer"></i><span class="for-mouse">커서로 흩트려 보세요</span><span class="for-touch">탭해서 흩트려 보세요</span></span></div>
-    </div>
-  </section>
-
-  <!-- 04 RELEASE -->
-  <section class="sec" id="release" aria-labelledby="release-title">
-    <div class="inner pa">
-      <div class="mono-label reveal">[ 03 — Selected work ]</div>
-      <h2 id="release-title" class="h-rel reveal" style="--d:0.12s">And then,<br>it ships.</h2>
-      <p class="body-copy reveal" style="--d:0.24s">직접 만들고, 연결하고, 결과를 확인한 네 개의 프로젝트입니다.</p>
-    </div>
-  </section>
-
-  <!-- 05 WORK -->
-  <section class="block" id="work" aria-labelledby="work-title">
-    <div class="block-head">
-      <div class="mono-label reveal">[ 04 — Projects ]</div>
-      <h2 id="work-title" class="h-mid ko reveal" style="--d:0.08s">만들며 쌓은 경험<span class="count">04</span></h2>
-    </div>
-    <div class="work-grid">
-      <div class="reveal"><article class="card work" id="itpt"><div class="card-in work-in">
-        <a class="work-cover cover-itpt" href="https://itpt.cloud/" target="_blank" rel="noopener noreferrer" aria-label="ITPT 서비스 방문">
-          <div class="cover-meta"><span>01 / Interview × AI</span><i data-icon="arrow-up-right"></i></div>
-          <video class="cover-media" src="./itpt-demo/itpt-intro.mp4" poster="./itpt-demo/ITPT_logo.png" muted loop playsinline preload="metadata" aria-label="ITPT 서비스 소개 영상"></video>
-        </a>
-        <div class="work-body">
-          <div class="work-title"><h3>ITPT</h3><span class="work-kind">웹 서비스 · 졸업 프로젝트</span></div>
-          <p class="work-sub">말로 연습하고, 피드백으로 성장하는 CS 면접</p>
-          <p class="work-desc">혼자 하는 면접 준비에 반복 연습과 피드백을 더했습니다. 음성 답변을 기록하고 AI 채점, 꼬리질문, 카테고리별 약점 분석으로 연결합니다.</p>
-          <ul class="tags" aria-label="ITPT 기술"><li>Spring Boot</li><li>React</li><li>MySQL</li><li>OpenAI · STT</li></ul>
-          <details class="work-details"><summary>구현 내용 <span aria-hidden="true">+</span></summary><ul><li>Clova STT 음성 변환과 OpenAI 채점·피드백 연동</li><li>면접 기록, 점수 추이, 카테고리별 분석 대시보드</li><li>Spring Security · JWT · 소셜 로그인 인증</li><li>관리자 기능, Docker Compose 개발 환경과 AWS EC2 배포</li></ul></details>
-          <div class="work-links"><a href="https://itpt.cloud/" target="_blank" rel="noopener noreferrer">서비스 방문 <i data-icon="arrow-up-right"></i></a><a href="https://github.com/CSInterviewProject/ITPT_PUBLIC" target="_blank" rel="noopener noreferrer">GitHub <i data-icon="arrow-up-right"></i></a></div>
-        </div>
-      </div></article></div>
-
-      <div class="reveal" style="--d:0.12s"><article class="card work" id="lawg"><div class="card-in work-in">
-        <a class="work-cover cover-lawg" href="https://github.com/100bee/lawg" target="_blank" rel="noopener noreferrer" aria-label="Lawg GitHub 저장소 열기">
-          <div class="cover-meta"><span>02 / RAG &amp; Legal info</span><i data-icon="arrow-up-right"></i></div>
-          <img class="cover-media" src="./assets/lawg-mockup.png" width="1280" height="720" alt="Lawg 사건 정리 리포트 화면 시안" loading="lazy">
-        </a>
-        <div class="work-body">
-          <div class="work-title"><h3>Lawg</h3><span class="work-kind">개발 중</span></div>
-          <p class="work-sub">게임·커뮤니티 이용자를 위한 온라인 사건 법령 안내</p>
-          <p class="work-desc">평소 말투로 적은 사건을 법률 쟁점으로 바꿔 관련 조문을 찾고, 근거가 있을 때만 사건 정리 리포트를 쓰는 서비스를 개발하고 있습니다.</p>
-          <ul class="tags" aria-label="Lawg 기술"><li>FastAPI</li><li>pgvector</li><li>Next.js</li><li>Gemini</li></ul>
-          <details class="work-details"><summary>구현 내용 <span aria-hidden="true">+</span></summary><ul><li>문서 업로드 → 마스킹 → 청킹 → 임베딩 → 검색 파이프라인</li><li>Vector·Keyword·Hybrid 검색 비교 평가 CLI</li><li>검색·답변 두 단계 거절과 출처 ID 검증</li></ul><p class="detail-note">리포트 화면은 시안 단계이며, 조문·판례 수집은 아직 시작 전입니다.</p></details>
-          <div class="work-links"><a href="https://github.com/100bee/lawg" target="_blank" rel="noopener noreferrer">GitHub <i data-icon="arrow-up-right"></i></a><a href="https://github.com/100bee/lawg#리포트-구성" target="_blank" rel="noopener noreferrer">리포트 구성 <i data-icon="arrow-up-right"></i></a></div>
-        </div>
-      </div></article></div>
-
-      <div class="reveal"><article class="card work" id="gaze"><div class="card-in work-in">
-        <a class="work-cover cover-gaze" href="https://github.com/100bee/gaze-signal-api" target="_blank" rel="noopener noreferrer" aria-label="GazeSignal API GitHub 저장소 열기">
-          <div class="cover-meta"><span>03 / Computer vision</span><i data-icon="arrow-up-right"></i></div>
-          <div class="gaze-mark">Gaze<span>Signal</span><em>API</em></div>
-          <div class="signal-flow" aria-label="웹캠에서 영상 분석을 거쳐 파생 이벤트를 전달"><span>Webcam</span><b aria-hidden="true">→</b><span>Vision</span><b aria-hidden="true">→</b><span>Events</span></div>
-        </a>
-        <div class="work-body">
-          <div class="work-title"><h3>GazeSignal API</h3><span class="work-kind">비전 API</span></div>
-          <p class="work-sub">웹캠의 시각 신호를 구조화된 이벤트로</p>
-          <p class="work-desc">웹캠 영상을 로컬에서 분석해 대략적인 시선 방향, 얼굴 존재, 머리 자세를 전달합니다. 원본 영상 대신 파생된 신호를 REST와 WebSocket으로 연결합니다.</p>
-          <ul class="tags" aria-label="GazeSignal 기술"><li>FastAPI</li><li>OpenCV</li><li>MediaPipe</li><li>WebSocket</li></ul>
-          <details class="work-details"><summary>구현 내용 <span aria-hidden="true">+</span></summary><ul><li>얼굴·눈·홍채 랜드마크와 solvePnP 기반 머리 자세 추정</li><li>5점·9점 캘리브레이션, 상태 평활화와 전환 안정화</li><li>최신 프레임 버퍼, 카메라 연결 해제와 느린 소비자 대응</li><li>SQLite 세션 요약과 WebSocket 이벤트 구독</li></ul><p class="detail-note">일반 웹캠 기반의 대략적인 방향 추정입니다. 집중도·감정·의도를 판정하지 않습니다.</p></details>
-          <div class="work-links"><a href="https://github.com/100bee/gaze-signal-api" target="_blank" rel="noopener noreferrer">GitHub <i data-icon="arrow-up-right"></i></a><a href="https://github.com/100bee/gaze-signal-api#동작-방식" target="_blank" rel="noopener noreferrer">동작 방식 <i data-icon="arrow-up-right"></i></a></div>
-        </div>
-      </div></article></div>
-
-      <div class="reveal" style="--d:0.12s"><article class="card work" id="chronote"><div class="card-in work-in">
-        <a class="work-cover cover-chronote" href="./chronote-demo/" target="_blank" rel="noopener noreferrer" aria-label="Chronote 기존 UI 데모 열기">
-          <div class="cover-meta"><span>04 / Community × AI</span><i data-icon="arrow-up-right"></i></div>
-          <div class="chronote-mark"><img src="./chronote-demo/favicon2.png" width="1024" height="1024" alt="" loading="lazy"><span>chronote<b>.</b></span></div>
-          <div class="cover-foot"><span>관심사로 연결되는 대화</span><span>AI matching</span></div>
-        </a>
-        <div class="work-body">
-          <div class="work-title"><h3>Chronote</h3><span class="work-kind">매칭 · 실시간 채팅</span></div>
-          <p class="work-sub">같은 관심사를 가진 사람들을 연결하는 AI 매칭</p>
-          <p class="work-desc">관심 주제를 입력하면 한국어 임베딩으로 맞는 채팅방을 찾습니다. 적합한 방이 없으면 새로 만들고, 실시간 그룹 채팅으로 함께 공부합니다.</p>
-          <ul class="tags" aria-label="Chronote 기술"><li>Spring Boot</li><li>FastAPI</li><li>React</li><li>MongoDB</li></ul>
-          <details class="work-details"><summary>구현 내용 <span aria-hidden="true">+</span></summary><ul><li>FastAPI 한국어 임베딩 기반 채팅방 유사도 매칭</li><li>STOMP·WebSocket 실시간 그룹 채팅</li><li>MySQL 정형 데이터와 MongoDB 채팅 메시지 저장</li><li>Node.js·Express에서 Java·Spring Boot로 마이그레이션</li></ul><p class="detail-note">UI 데모는 기존 학습 관리 화면입니다. 현재 저장소의 전체 백엔드 기능을 실행하는 데모는 아닙니다.</p></details>
-          <div class="work-links"><a href="./chronote-demo/" target="_blank" rel="noopener noreferrer">기존 UI 데모 <i data-icon="arrow-up-right"></i></a><a href="https://github.com/100bee/Chronote" target="_blank" rel="noopener noreferrer">GitHub <i data-icon="arrow-up-right"></i></a></div>
-        </div>
-      </div></article></div>
-    </div>
-  </section>
-
-  <!-- 06 JOURNEY -->
-  <section class="block" id="journey" aria-labelledby="journey-title">
-    <div class="block-head">
-      <div class="mono-label reveal">[ 05 — Journey ]</div>
-      <h2 id="journey-title" class="h-mid ko reveal" style="--d:0.08s">배우고, 만들어 온 과정.</h2>
-    </div>
-    <div class="card reveal" style="--d:0.16s"><div class="card-in journey">
-      <div class="j-row"><span class="j-date">2024.03 — 2026.08</span><div><h3>단국대학교</h3><p>소프트웨어학과</p></div><span class="j-kind">Education</span></div>
-      <div class="j-row"><span class="j-date">2025.12 — 2026.03</span><div><h3>ITPT</h3><p>CS 기술 면접 준비 플랫폼 · 서비스 개발과 AI 연동</p></div><span class="j-kind">Graduation project</span></div>
-      <div class="j-row"><span class="j-date">2025.06 — 2025.08</span><div><h3>Chronote</h3><p>AI 기반 학습 관리 · 관심사 매칭과 실시간 채팅</p></div><span class="j-kind">Team project</span></div>
-    </div></div>
-  </section>
+<main class="room">
+  <div class="shelf" id="shelf">
+    <section class="tier" aria-labelledby="t1">
+      <h2 id="t1" class="vh">디자인</h2>
+      <span class="upright l"></span><span class="upright r"></span>
+      <ul class="row">
+        <li><a class="book b-gravity" href="./gravity/" data-id="gravity"><span class="ttl"><span>Gravity</span></span><span class="sub"><span>중력 구슬</span></span></a></li>
+        <li><a class="book b-particle" href="./particle/" data-id="particle"><span class="ttl"><span>Particle</span></span><span class="sub"><span>입자</span></span></a></li>
+        <li><a class="book b-teamwork" href="./teamwork/" data-id="teamwork"><span class="ttl"><span>Teamwork</span></span><span class="sub"><span>여러 커서</span></span></a></li>
+        <li><a class="book b-shard" href="./shard/" data-id="shard"><span class="ttl"><span>Shard</span></span><span class="sub"><span>유리 조각</span></span></a></li>
+        <li><a class="book b-386" href="./386/" data-id="386"><span class="ttl"><span>386</span></span><span class="sub"><span>도스 화면</span></span></a></li>
+        <li><a class="book b-98" href="./98/" data-id="98"><span class="ttl"><span>98</span></span><span class="sub"><span>바탕화면</span></span></a></li>
+        <li><a class="book b-nocss" href="./nocss/" data-id="nocss"><span class="ttl"><span>no css</span></span></a></li>
+        <li class="d-only"><span class="end"></span></li>
+      </ul>
+    </section>
+    <div class="board"></div>
+    <section class="tier low" aria-labelledby="t2">
+      <h2 id="t2" class="vh">링크</h2>
+      <span class="upright l"></span><span class="upright r"></span>
+      <ul class="row">
+        <li class="stack">
+          <a class="flat" href="https://github.com/100bee" target="_blank" rel="noopener noreferrer" style="--t:36;--h:226;--bg:#2b2d2f;--fg:#f0f0ee" data-cap="GitHub|github.com/100bee 를 새 탭에서 엽니다.">GitHub</a>
+          <a class="flat" href="./gravity/#contact" style="--t:30;--h:200;--bg:#dcdcd9" data-cap="연락하기|기본 디자인의 연락처로 이동합니다.">연락하기</a>
+        </li>
+      </ul>
+    </section>
+    <div class="board"></div>
+  </div>
+  <p class="caption" id="caption" aria-live="polite"><b>책을 골라 펼쳐 보세요</b><span>일곱 권 모두 내용은 같고 디자인만 다릅니다.</span></p>
 </main>
+<div class="floor" aria-hidden="true"></div>
 
-<footer id="contact">
-  <div class="glow a"></div>
-  <div class="glow b"></div>
-  <div class="marquee" aria-hidden="true"><div class="marquee-track">
-    <span class="it"><span class="w">Backend</span><span class="bd"></span></span><span class="it"><span class="w">AI integration</span><span class="bd"></span></span><span class="it"><span class="w">Ideas into services</span><span class="bd"></span></span><span class="it"><span class="w">Let's build</span><span class="bd"></span></span>
-    <span class="it"><span class="w">Backend</span><span class="bd"></span></span><span class="it"><span class="w">AI integration</span><span class="bd"></span></span><span class="it"><span class="w">Ideas into services</span><span class="bd"></span></span><span class="it"><span class="w">Let's build</span><span class="bd"></span></span>
-  </div></div>
-  <div class="f-body">
-    <div class="f-grid">
-      <div class="f-cta reveal-up" style="--dur:0.9s">
-        <div class="f-label">[ What's next ]</div>
-        <h2 class="f-h ko">다음 이야기를<br>함께 만들어 볼까요?</h2>
-        <p class="f-sub">프로젝트 이야기부터 새로운 기회까지, 편하게 연락 주세요.</p>
-        <a class="email" href="mailto:wjdwltjr3939@naver.com">wjdwltjr3939@naver.com<i data-icon="arrow-up-right"></i></a>
-      </div>
-      <div class="f-links">
-        <div class="f-cols">
-          <div class="f-col reveal-up"><div class="f-col-t">Projects</div><ul>
-            <li><a href="https://itpt.cloud/" target="_blank" rel="noopener noreferrer">ITPT<i data-icon="arrow-up-right"></i></a></li>
-            <li><a href="https://github.com/100bee/lawg" target="_blank" rel="noopener noreferrer">Lawg<i data-icon="arrow-up-right"></i></a></li>
-            <li><a href="https://github.com/100bee/gaze-signal-api" target="_blank" rel="noopener noreferrer">GazeSignal API<i data-icon="arrow-up-right"></i></a></li>
-            <li><a href="https://github.com/100bee/Chronote" target="_blank" rel="noopener noreferrer">Chronote<i data-icon="arrow-up-right"></i></a></li>
-          </ul></div>
-          <div class="f-col reveal-up" style="--d:0.08s"><div class="f-col-t">Sections</div><ul>
-            <li><a href="#about">About<i data-icon="arrow-up-right"></i></a></li>
-            <li><a href="#work">Work<i data-icon="arrow-up-right"></i></a></li>
-            <li><a href="#journey">Journey<i data-icon="arrow-up-right"></i></a></li>
-            <li><a href="#hero">맨 위로<i data-icon="arrow-up-right"></i></a></li>
-          </ul></div>
-          <div class="f-col reveal-up" style="--d:0.16s"><div class="f-col-t">Elsewhere</div><ul>
-            <li><a href="https://github.com/100bee" target="_blank" rel="noopener noreferrer">GitHub<i data-icon="arrow-up-right"></i></a></li>
-            <li><a href="./chronote-demo/" target="_blank" rel="noopener noreferrer">Chronote 데모<i data-icon="arrow-up-right"></i></a></li>
-            <li><a href="./particle/">Particle 디자인<i data-icon="arrow-up-right"></i></a></li>
-            <li><a href="./teamwork/">Teamwork 디자인<i data-icon="arrow-up-right"></i></a></li>
-            <li><a href="./shard/">Shard 디자인<i data-icon="arrow-up-right"></i></a></li>
-            <li><a href="./386/">386 디자인<i data-icon="arrow-up-right"></i></a></li>
-            <li><a href="./98/">98 디자인<i data-icon="arrow-up-right"></i></a></li>
-          </ul></div>
-        </div>
-      </div>
-    </div>
-    <div class="f-bar">
-      <div class="f-bar-l">
-        <span class="f-wm">JISEOK JUNG</span><span class="f-dot"></span>
-        <span class="f-copy">© 2026 Jiseok Jung — Software Engineer</span>
-      </div>
-      <div class="socials">
-        <a href="https://github.com/100bee" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i data-icon="github"></i></a>
-        <a href="mailto:wjdwltjr3939@naver.com" aria-label="이메일"><i data-icon="mail"></i></a>
-      </div>
-    </div>
+<div class="stage" id="stage" hidden>
+  <div class="scrim" data-close></div>
+  <button class="x" type="button" data-close>책장으로 돌아가기</button>
+  <div class="tome" id="tome" role="dialog" aria-modal="true" aria-labelledby="tome-title">
+    <div class="t-spine"></div>
+    <div class="t-page" id="t-page"></div>
+    <div class="t-cover"><div class="t-front" id="t-front"></div><div class="t-inside" id="t-inside"></div></div>
   </div>
-</footer>
-
-<div id="scrim"></div>
-<aside id="drawer" aria-hidden="true" aria-labelledby="drawer-title">
-  <div class="dr-head">
-    <div class="dr-title" id="drawer-title"><i data-icon="sliders"></i>Design</div>
-    <button class="dr-close" id="close-controls" aria-label="닫기"><i data-icon="x"></i></button>
-  </div>
-  <div class="dr-sec">
-    <div class="dr-sec-t"><i data-icon="layers"></i>Theme</div>
-    <nav class="designs" aria-label="디자인 고르기">
-      <span class="design sel" aria-current="page"><span class="design-name">Gravity</span><span class="design-desc">중력 구슬 씬 · 기본</span></span>
-      <a class="design" href="./particle/"><span class="design-name">Particle</span><span class="design-desc">검은 배경 파티클</span></a>
-      <a class="design" href="./teamwork/"><span class="design-name">Teamwork</span><span class="design-desc">여러 커서가 함께 조립</span></a>
-      <a class="design" href="./shard/"><span class="design-name">Shard</span><span class="design-desc">유리 조각 · 깨지며 넘어가는 화면</span></a>
-      <a class="design" href="./386/"><span class="design-name">386</span><span class="design-desc">도스 텍스트 모드 · 파란 화면</span></a>
-      <a class="design" href="./98/"><span class="design-name">98</span><span class="design-desc">90년대 데스크톱 · 창과 시작 메뉴</span></a>
-    </nav>
-  </div>
-  <div class="dr-palette">
-    <p class="dr-note">사이트 전체의 색 계열을 고릅니다. 고른 계열 안에서 스크롤에 따라 구슬과 배경의 밝기가 바뀝니다.</p>
-    <div class="dr-sec">
-      <div class="dr-sec-t"><i data-icon="sparkles"></i>Palette</div>
-      <div class="themes" id="themes"></div>
-    </div>
-  </div>
-  <div class="dr-foot">
-    <div class="dr-row"><span>RENDER ENGINE</span><span>THREE.JS WEBGL</span></div>
-    <div class="dr-row"><span>DYNAMICS SOLVER</span><span>3D COLLISION VERLET</span></div>
-    <button class="reset" id="reset-theme"><i data-icon="rotate-ccw"></i>Reset Defaults</button>
-  </div>
-</aside>
+</div>
 
 <script>
-// Drawer (design picker + palette). A classic script, so the design picker still opens
-// when the WebGL module or its CDN is unavailable. gravity.js reads window.__drawer.
-(function () {
-  var drawer = document.getElementById('drawer'), scrim = document.getElementById('scrim');
-  var closeBtn = document.getElementById('close-controls'), lastFocus = null;
-  function isOpen() { return drawer.classList.contains('open'); }
-  function open(e) {
-    if (e) { e.preventDefault(); e.stopPropagation(); }
-    // Palettes are drawn by gravity.js; without it the drawer shows the designs only.
-    drawer.classList.toggle('lite', !document.querySelector('#themes .theme'));
-    lastFocus = document.activeElement;
-    drawer.classList.add('open'); scrim.classList.add('open'); drawer.setAttribute('aria-hidden', 'false');
-    closeBtn.focus();
-  }
-  function close() {
-    if (!isOpen()) return;
-    drawer.classList.remove('open'); scrim.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true');
-    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
-  }
-  document.getElementById('open-controls').addEventListener('click', open);
-  document.querySelectorAll('[data-open-design]').forEach(function (b) { b.addEventListener('click', open); });
-  closeBtn.addEventListener('click', close);
-  scrim.addEventListener('click', close);
-  window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) close(); });
-  window.__drawer = { open: open, close: close, isOpen: isOpen };
-})();
-</script>
-
-<script>
-// Icons (lucide, inline SVG) — classic script so they render even without WebGL.
-(function () {
-  var I = {
-    'sliders': '<line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/>',
-    'chevron-right': '<path d="m9 18 6-6-6-6"/>',
-    'arrow-down': '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
-    'mouse-pointer': '<path d="m3 3 7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/><path d="m13 13 6 6"/>',
-    'arrow-up-right': '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
-    'github': '<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',
-    'mail': '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
-    'x': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
-    'sparkles': '<path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/>',
-    'layers': '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
-    'rotate-ccw': '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>'
+(() => {
+  // Every book is a plain link first: without this script a click goes straight to that design.
+  const BOOKS = {
+    gravity:  { name: 'Gravity', kind: '기본 디자인', href: './gravity/', cta: 'Gravity로 읽기',
+      body: '파란 구슬이 화면 위로 쏟아지고, 스크롤을 내리면 한데 모여 </> 모양을 만듭니다. 커서나 손가락으로 흩트릴 수 있습니다.',
+      facts: [['만든 방식', 'Three.js, 물리 시뮬레이션'], ['어울리는 때', '처음 보는 분께 권합니다']], img: 'gravity' },
+    particle: { name: 'Particle', kind: '검은 배경의 입자', href: './particle/', cta: 'Particle로 읽기',
+      body: '검은 화면에서 수만 개의 입자가 프로젝트마다 다른 형상으로 흘러 모입니다. 내용은 오른쪽 단에서 차례로 읽습니다.',
+      facts: [['만든 방식', 'WebGL, GPU 입자 시뮬레이션'], ['어울리는 때', '어두운 화면이 편할 때']], img: 'particle' },
+    teamwork: { name: 'Teamwork', kind: '여러 커서가 함께 조립', href: './teamwork/', cta: 'Teamwork로 읽기',
+      body: 'PM, 개발자, 리뷰어, 디자이너, QA, 인턴의 커서가 모여 글자를 치고 카드를 그리며 페이지를 함께 완성합니다.',
+      facts: [['만든 방식', 'HTML, CSS, 캔버스'], ['어울리는 때', '흰 배경에서 차분히 읽을 때']], img: 'teamwork' },
+    shard:    { name: 'Shard', kind: '유리 조각', href: './shard/', cta: 'Shard로 읽기',
+      body: '검은 유리판을 조각내 조각마다 내용을 새겼습니다. 프로젝트 조각을 누르면 유리가 깨지며 상세 화면으로 넘어갑니다.',
+      facts: [['만든 방식', 'Three.js, 굴절 셰이더'], ['어울리는 때', '프로젝트부터 보고 싶을 때']], img: 'shard' },
+    386:      { name: '386', kind: '도스 텍스트 모드', href: './386/', cta: '386으로 읽기',
+      body: '파란 화면과 고정폭 글자, 기능키 메뉴. 예전 PC의 텍스트 모드 프로그램처럼 포트폴리오를 읽습니다.',
+      facts: [['만든 방식', 'HTML과 CSS'], ['어울리는 때', '키보드로 넘기고 싶을 때']], img: '386' },
+    98:       { name: '98', kind: '바탕화면과 창', href: './98/', cta: '98로 읽기',
+      body: '청록색 바탕화면의 아이콘을 열면 소개와 프로젝트가 창으로 뜹니다. 창을 옮기고 겹쳐 놓고 읽을 수 있습니다.',
+      facts: [['만든 방식', 'HTML, CSS, 창 관리 스크립트'], ['어울리는 때', '여러 내용을 나란히 볼 때']], img: '98' },
+    nocss:    { name: 'no css', kind: '꾸밈 없는 판본', href: './nocss/', cta: 'no css로 읽기',
+      body: 'CSS를 한 줄도 쓰지 않고 HTML만으로 엮었습니다. 브라우저가 기본으로 보여 주는 모습 그대로, 내용만 남았습니다.',
+      facts: [['만든 방식', 'HTML'], ['어울리는 때', '빠르게 내용만 확인할 때']], img: 'nocss' },
   };
-  document.querySelectorAll('i[data-icon]').forEach(function (el) {
-    el.outerHTML = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + (I[el.dataset.icon] || '') + '</svg>';
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const stage = $('#stage'), tome = $('#tome'), front = $('#t-front'), inside = $('#t-inside'), page = $('#t-page');
+  const spineEl = $('.t-spine', tome), caption = $('#caption');
+  const narrow = matchMedia('(max-width: 760px)');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let current = null, busy = false;
+
+  /* caption under the shelf follows the hovered or focused book */
+  const capDefault = caption.innerHTML;
+  const setCap = (el) => {
+    if (!el) { caption.innerHTML = capDefault; return; }
+    const b = BOOKS[el.dataset.id];
+    const [t, d] = b ? [b.name, b.kind + '. 눌러서 펼칩니다.'] : (el.dataset.cap || '|').split('|');
+    caption.innerHTML = '<b>' + esc(t) + '</b><span>' + esc(d) + '</span>';
+  };
+  document.querySelectorAll('a.book, a.flat').forEach((a) => {
+    a.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') setCap(a); });
+    a.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') setCap(null); });
+    a.addEventListener('focus', () => setCap(a));
+    a.addEventListener('blur', () => setCap(null));
   });
+
+  const textLeaf = (b) =>
+    '<h3 id="tome-title">' + esc(b.name) + '</h3><p class="kind">' + esc(b.kind) + '</p><p class="body">' + esc(b.body) + '</p>' +
+    (b.facts ? '<dl>' + b.facts.map((f) => '<dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd>').join('') + '</dl>' : '') +
+    '<div class="acts"><a class="go" href="' + b.href + '">' + esc(b.cta) + '</a><button class="back" type="button" data-close>덮기</button></div>';
+  const plateLeaf = (b) => b.img
+    ? '<figure class="plate"><img src="library/previews/' + b.img + '.jpg" width="960" height="600" alt="' + esc(b.name) + ' 디자인의 첫 화면"><figcaption>' + esc(b.name) + ' 디자인의 첫 화면</figcaption></figure>'
+    : '';
+
+  const fill = (a, b) => {
+    const cs = getComputedStyle(a);
+    tome.style.setProperty('--bg', cs.backgroundColor);
+    tome.style.setProperty('--fg', cs.color);
+    front.innerHTML = '<div class="c-name">' + esc(b.name) + '</div><div class="c-by">정지석의 포트폴리오<br>' + esc(b.kind) + '</div>';
+    if (narrow.matches) {
+      inside.innerHTML = '';
+      page.innerHTML = '<div class="leaf">' + plateLeaf(b) + textLeaf(b) + '</div>';
+    } else {
+      inside.innerHTML = '<div class="leaf">' + textLeaf(b) + '</div>';
+      page.innerHTML = '<div class="leaf r">' + plateLeaf(b) + '</div>';
+    }
+  };
+
+  // where the closed book rests in the middle of the screen, and where it sits once opened
+  const rest = () => {
+    const pw = tome.offsetWidth, ph = tome.offsetHeight, vw = innerWidth, vh = innerHeight;
+    const y = Math.max(narrow.matches ? 56 : 40, (vh - ph) / 2 + (narrow.matches ? 14 : 0));
+    return { closed: { x: (vw - pw) / 2, y }, open: { x: narrow.matches ? (vw - pw) / 2 : vw / 2, y } };
+  };
+  const place = (x, y, s, r) => {
+    tome.style.setProperty('--x', x + 'px'); tome.style.setProperty('--y', y + 'px');
+    tome.style.setProperty('--s', s); tome.style.setProperty('--r', r + 'deg');
+  };
+  const atSpine = (a) => {
+    const r = a.getBoundingClientRect(), ph = tome.offsetHeight, s = r.height / ph;
+    spineEl.style.setProperty('--sw', (r.width / s) + 'px');
+    tome.style.setProperty('--sw', (r.width / s) + 'px');
+    // the tome scales about its left-centre, so line that point up with the spine's left-centre
+    place(r.left, r.top + r.height / 2 - ph / 2, s, 90);
+  };
+  const after = (el, ms) => new Promise((res) => {
+    if (still.matches) return res();
+    let done = false; const fin = () => { if (!done) { done = true; res(); } };
+    el.addEventListener('transitionend', (e) => { if (e.target === el && e.propertyName === 'transform') fin(); }, { once: true });
+    setTimeout(fin, ms);
+  });
+
+  async function open(a, instant) {
+    if (busy || current) return;
+    const b = BOOKS[a.dataset.id]; if (!b) return;
+    busy = true; current = a;
+    stage.hidden = false;
+    fill(a, b);
+    tome.classList.remove('is-open'); tome.classList.add('no-anim');
+    atSpine(a);
+    void tome.offsetWidth;
+    a.setAttribute('aria-expanded', 'true');
+    const R = rest();
+    if (instant || still.matches) {
+      place(R.open.x, R.open.y, 1, 0); tome.classList.add('is-open'); stage.classList.add('is-in');
+      void tome.offsetWidth; tome.classList.remove('no-anim');
+    } else {
+      tome.classList.remove('no-anim');
+      stage.classList.add('is-in');
+      place(R.closed.x, R.closed.y, 1, 0);
+      await after(tome, 800);
+      place(R.open.x, R.open.y, 1, 0);
+      tome.classList.add('is-open');
+      await after($('.t-cover', tome), 1000);
+    }
+    history.replaceState(null, '', '#' + a.dataset.id);
+    const go = $('.go', tome); if (go) go.focus({ preventScroll: true });
+    busy = false;
+  }
+
+  async function close() {
+    if (busy || !current) return;
+    busy = true;
+    const a = current, R = rest();
+    if (!still.matches) {
+      tome.classList.remove('is-open');
+      place(R.closed.x, R.closed.y, 1, 0);
+      await after($('.t-cover', tome), narrow.matches ? 500 : 950);
+      stage.classList.remove('is-in');
+      atSpine(a);
+      await after(tome, 800);
+    }
+    stage.classList.remove('is-in'); stage.hidden = true;
+    a.removeAttribute('aria-expanded');
+    history.replaceState(null, '', location.pathname + location.search);
+    current = null; busy = false;
+    a.focus({ preventScroll: true });
+  }
+
+  document.querySelectorAll('a.book').forEach((a) => a.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;   // new tab and friends keep working
+    e.preventDefault(); open(a);
+  }));
+  stage.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) close(); });
+  addEventListener('keydown', (e) => {
+    if (!current) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (e.key === 'Tab') {                                   // keep focus inside the opened book
+      const f = [...stage.querySelectorAll('a[href], button')].filter((el) => el.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      else if (!stage.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    }
+  });
+  addEventListener('resize', () => {
+    if (!current || busy) return;
+    const a = current, b = BOOKS[a.dataset.id], R = rest();
+    tome.classList.add('no-anim'); fill(a, b); place(R.open.x, R.open.y, 1, 0); void tome.offsetWidth; tome.classList.remove('no-anim');
+  });
+  addEventListener('pageshow', (e) => {                     // back from a design: the book is still in hand, put it back
+    if (e.persisted && current) { stage.classList.remove('is-in'); stage.hidden = true; current.removeAttribute('aria-expanded'); current = null; busy = false; history.replaceState(null, '', location.pathname); }
+  });
+  const want = location.hash.slice(1);
+  if (BOOKS[want]) { const a = document.querySelector('a.book[data-id="' + want + '"]'); if (a) requestAnimationFrame(() => open(a, true)); }
 })();
 </script>
 </body>
