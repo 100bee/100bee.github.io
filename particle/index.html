@@ -127,9 +127,11 @@ button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;
 .ticks button.on i{height:18px;background:var(--accent)}
 
 @media (max-width:1100px){.read{right:24px;width:320px}}
+.for-touch{display:none}
+@media (hover:none) and (pointer:coarse){.for-mouse{display:none}.for-touch{display:inline}}
 /* phones: the UI layer becomes one scrolling column over the fixed cloud */
 @media (max-width:760px){
-  .ui{display:flex;flex-direction:column;overflow-y:auto;pointer-events:auto;padding:24px 24px 40px;scrollbar-width:none;
+  .ui{display:flex;flex-direction:column;overflow-y:auto;pointer-events:auto;padding:24px 24px calc(40px + env(safe-area-inset-bottom,0px));scrollbar-width:none;overscroll-behavior:contain;
     background-image:linear-gradient(to bottom,transparent 0,transparent 44vh,rgba(0,0,0,.7) 58vh);background-attachment:local}
   .ui::-webkit-scrollbar{display:none}
   .brand,.tags,.list{position:static;width:auto}
@@ -212,7 +214,7 @@ button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;
             <h2>[ 02 — Approach ]</h2>
             <p class="lead">Chaos, then form.</p>
             <p>흩어진 요구사항과 데이터를 하나의 구조로 정리합니다. 면접 서비스와 실시간 채팅을 만들고, RAG 검색 평가와 비전 API로 경험을 넓혀가고 있습니다.</p>
-            <p class="mut">커서로 흩트려 보세요</p>
+            <p class="mut"><span class="for-mouse">커서로 흩트려 보세요</span><span class="for-touch">손가락으로 흩트려 보세요</span></p>
           </section>
           <section data-fx="3">
             <h2>[ 03 — Selected work ]</h2>
@@ -486,7 +488,7 @@ if (gl) try {
   const isMobile = matchMedia('(pointer: coarse)').matches;
   const N = isMobile ? 256 : 512, COUNT = N * N;          // 65,536 / 262,144 points
   const SIM = 256, DYE = 512;
-  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  const DPR = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);   // phones: fewer pixels to fill with additive points
   const CFG = { velDiss: .98, denDiss: .97, presDiss: .95, presIter: 5, curl: 30, dt: 1 / 60, mouse: .4, force: .25 };   // force scales px deltas into the fluid's texel/s units
   const hasFloat = !!gl.getExtension('EXT_color_buffer_float');
   gl.getExtension('EXT_color_buffer_half_float');
@@ -888,10 +890,27 @@ void main(){
 
   /* ---- pointer ---- */
   let mx = innerWidth / 2, my = innerHeight / 2, px = mx, py = my, fresh = true, lastSplat = 0;
-  const setPointer = (x, y) => { mx = x; my = y; if (fresh) { px = x; py = y; fresh = false; } };
-  addEventListener('mousemove', (e) => setPointer(e.clientX, e.clientY), { passive: true });
-  addEventListener('touchstart', (e) => { const t = e.touches[0]; if (t) { fresh = true; setPointer(t.clientX, t.clientY); } }, { passive: true });
+  // gx/gy steer the camera. With a mouse they are the cursor. On touch the finger is
+  // mostly scrolling the text column, so the camera only leans a little toward it and
+  // returns to the centre when the finger lifts (it used to stay wherever the last
+  // touch ended, leaving the cloud off to one side).
+  let gx = mx, gy = my, touching = false, touchTimer = 0;
+  const GAZE_TOUCH = .3;
+  const setPointer = (x, y) => {
+    mx = x; my = y; if (fresh) { px = x; py = y; fresh = false; }
+    if (touching) { gx = innerWidth / 2 + (x - innerWidth / 2) * GAZE_TOUCH; gy = innerHeight / 2 + (y - innerHeight / 2) * GAZE_TOUCH; }
+    else { gx = x; gy = y; }
+  };
+  addEventListener('mousemove', (e) => { if (!touching) setPointer(e.clientX, e.clientY); }, { passive: true });
+  addEventListener('touchstart', (e) => { const t = e.touches[0]; if (t) { clearTimeout(touchTimer); touching = true; fresh = true; setPointer(t.clientX, t.clientY); } }, { passive: true });
   addEventListener('touchmove', (e) => { const t = e.touches[0]; if (t) setPointer(t.clientX, t.clientY); }, { passive: true });
+  const endTouch = (e) => {
+    if (e.touches.length) return;
+    fresh = true; gx = innerWidth / 2; gy = innerHeight / 2;
+    touchTimer = setTimeout(() => { touching = false; }, 500);   // swallow the compatibility mousemove that follows a tap
+  };
+  addEventListener('touchend', endTouch, { passive: true });
+  addEventListener('touchcancel', endTouch, { passive: true });
   document.documentElement.addEventListener('mouseleave', () => { fresh = true; });
   const cmap = (v, a, b, c, d) => c + (d - c) * Math.min(1, Math.max(0, (v - a) / (b - a)));
 
@@ -964,7 +983,7 @@ void main(){
 
     // gaze camera; on portrait screens pull back so the whole form fits
     const asp = W / Hh, back = asp < 1 ? Math.min(2.2, 1 / asp) : 1;
-    const tx = (BASE[0] + (mx / W * 2 - 1) * -1) * back, ty = (BASE[1] + (my / Hh * 2 - 1) * 2) * back, tz = BASE[2] * back;
+    const tx = (BASE[0] + (gx / W * 2 - 1) * -1) * back, ty = (BASE[1] + (gy / Hh * 2 - 1) * 2) * back, tz = BASE[2] * back;
     cam[0] += (tx - cam[0]) * .05; cam[1] += (ty - cam[1]) * .05; cam[2] += (tz - cam[2]) * .05;
     const { view, rot } = lookAtOrigin(cam);
     const proj = perspective(30, asp, .1, 1000);
