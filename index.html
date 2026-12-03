@@ -7,6 +7,15 @@
 <link rel="canonical" href="https://100bee.github.io/">
 <meta name="description" content="소프트웨어 엔지니어 정지석의 포트폴리오 책장. 같은 내용을 일곱 가지 디자인으로 엮었습니다. 책을 골라 펼쳐 보세요.">
 <title>정지석 · 포트폴리오 책장</title>
+<script>
+/* First visit of a session: the title is typed out. Decide before first paint so the full title never flashes.
+   The class is always dropped after a few seconds, even if the main script fails. */
+(function(){try{
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash.length>1||sessionStorage.getItem('shelf-intro'))return;
+  document.documentElement.classList.add('intro');
+  setTimeout(function(){document.documentElement.classList.remove('intro')},7000);
+}catch(e){}})();
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23161718'/%3E%3Crect x='17' y='14' width='9' height='36' fill='%23f4f4f2'/%3E%3Crect x='29' y='20' width='7' height='30' fill='%23a9abab'/%3E%3Crect x='39' y='17' width='8' height='33' fill='%236e7072'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,6 +53,15 @@ a{color:inherit}
 .wall .lede{margin:14px 0 0;max-width:30em;font-family:var(--serif);font-size:15px;line-height:1.8;color:var(--ink-2)}
 .skip{flex:none;margin-top:6px;font-size:13.5px;font-weight:500;text-underline-offset:4px;text-decoration-thickness:1px;color:var(--ink-2)}
 .skip:hover{color:var(--ink)}
+
+/* ---------- typed title ---------- */
+.wall h1{cursor:pointer}
+.intro .wall h1>span{visibility:hidden}
+.intro .wall h1.is-typing>span{visibility:visible}
+.wall .lede,.skip,.caption{transition:opacity .6s ease}
+.intro .wall .lede,.intro .skip,.intro .caption{opacity:0}
+.wall h1 .caret{display:inline-block;width:.07em;height:.82em;margin-left:.06em;background:currentColor;vertical-align:-.06em;animation:caret .9s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
 
 /* ---------- shelf ---------- */
 .room{flex:1;display:flex;flex-direction:column;justify-content:flex-end}
@@ -199,7 +217,7 @@ a.flat:hover,a.flat:focus-visible{transform:translateX(calc(12*var(--bu)))}
 
 <header class="wall">
   <div>
-    <h1><span>정지석의 </span><span>포트폴리오</span></h1>
+    <h1 id="title" aria-label="정지석의 포트폴리오" title="눌러서 다시 타이핑"><span aria-hidden="true">정지석의 </span><span aria-hidden="true">포트폴리오</span></h1>
     <p class="lede">같은 내용을 일곱 가지 디자인으로 엮어 꽂아 두었습니다. 책을 골라 펼치면 그 디자인으로 읽을 수 있습니다.</p>
   </div>
   <a class="skip" href="./gravity/">책장을 건너뛰고 기본 디자인으로 읽기</a>
@@ -416,6 +434,77 @@ a.flat:hover,a.flat:focus-visible{transform:translateX(calc(12*var(--bu)))}
   addEventListener('pageshow', (e) => {                     // back from a design: the book is still in hand, put it back
     if (e.persisted && current) { stage.classList.remove('is-in'); stage.hidden = true; current.removeAttribute('aria-expanded'); current = null; busy = false; history.replaceState(null, '', location.pathname); }
   });
+  /* ---------- typed title: every keystroke of a Korean keyboard is one frame (ㅈ, 저, 정, 정ㅈ, 정지 …) ---------- */
+  const CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+  const JONG = ['', 'ㄱ', 'ㄲ', 'ㄳ', 'ㄴ', 'ㄵ', 'ㄶ', 'ㄷ', 'ㄹ', 'ㄺ', 'ㄻ', 'ㄼ', 'ㄽ', 'ㄾ', 'ㄿ', 'ㅀ', 'ㅁ', 'ㅂ', 'ㅄ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
+  const V1 = { 9: 8, 10: 8, 11: 8, 14: 13, 15: 13, 16: 13, 19: 18 };              // ㅘ is typed ㅗ then ㅏ, ㅢ is ㅡ then ㅣ …
+  const T1 = { 3: 1, 5: 4, 6: 4, 9: 8, 10: 8, 11: 8, 12: 8, 13: 8, 14: 8, 15: 8, 18: 17 };
+  const syl = (c, j, t) => String.fromCharCode(0xAC00 + (c * 21 + j) * 28 + t);
+  const keystrokes = (str) => {
+    const out = []; let done = '';
+    for (const ch of str) {
+      const code = ch.charCodeAt(0) - 0xAC00;
+      if (code < 0 || code > 11171) { done += ch; out.push(done); continue; }
+      const c = Math.floor(code / 588), j = Math.floor((code % 588) / 28), t = code % 28;
+      out.push(done + CHO[c]);
+      if (V1[j] !== undefined) out.push(done + syl(c, V1[j], 0));
+      out.push(done + syl(c, j, 0));
+      if (t) { if (T1[t] !== undefined) out.push(done + syl(c, j, T1[t])); out.push(done + syl(c, j, t)); }
+      done += ch;
+    }
+    return out;
+  };
+
+  // Key sound, synthesised. Browsers keep audio silent until the visitor has clicked or tapped the page, so the
+  // first automatic run is usually quiet; clicking the title replays the typing with sound.
+  let audio = null;
+  const click = () => {
+    try {
+      if (!audio) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; audio = new AC(); }
+      if (audio.state !== 'running') { audio.resume().catch(() => {}); return; }
+      const t = audio.currentTime, n = Math.floor(audio.sampleRate * 0.03);
+      const buf = audio.createBuffer(1, n, audio.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+      const src = audio.createBufferSource(); src.buffer = buf;
+      const bp = audio.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1900 + Math.random() * 900; bp.Q.value = 1.1;
+      const g = audio.createGain(); g.gain.value = 0.16;
+      src.connect(bp).connect(g).connect(audio.destination); src.start(t);
+      const o = audio.createOscillator(), og = audio.createGain();            // the low knock of the key bottoming out
+      o.frequency.setValueAtTime(150 + Math.random() * 30, t); o.frequency.exponentialRampToValueAtTime(70, t + 0.05);
+      og.gain.setValueAtTime(0.09, t); og.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
+      o.connect(og).connect(audio.destination); o.start(t); o.stop(t + 0.07);
+    } catch (e) {}
+  };
+
+  const h1 = $('#title'), parts = [...h1.children], full = parts.map((el) => el.textContent);
+  const root = document.documentElement;
+  let typing = false;
+  const typeTitle = async () => {
+    if (typing) return;
+    typing = true;
+    h1.style.minHeight = h1.offsetHeight + 'px';                              // the block keeps its size while it is empty
+    const caret = document.createElement('span'); caret.className = 'caret';
+    parts.forEach((el) => { el.textContent = ''; });
+    h1.classList.add('is-typing');
+    const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+    parts[0].appendChild(caret);
+    await pause(450);
+    for (let k = 0; k < parts.length; k++) {
+      const body = full[k].trimEnd(), tail = full[k].slice(body.length);
+      for (const f of keystrokes(body)) { parts[k].textContent = f; parts[k].appendChild(caret); click(); await pause(78 + Math.random() * 44); }
+      parts[k].textContent = full[k].slice(0, body.length) + tail;
+      if (k < parts.length - 1) { parts[k].appendChild(caret); click(); await pause(240); }
+    }
+    parts[parts.length - 1].appendChild(caret);
+    root.classList.remove('intro');                                           // the rest of the wall text fades in
+    try { sessionStorage.setItem('shelf-intro', '1'); } catch (e) {}
+    await pause(1600);
+    caret.remove(); h1.classList.remove('is-typing'); h1.style.minHeight = '';
+    typing = false;
+  };
+  if (root.classList.contains('intro')) typeTitle();
+  h1.addEventListener('click', () => { if (!still.matches) typeTitle(); });
+
   const want = location.hash.slice(1);
   if (BOOKS[want]) { const a = document.querySelector('a.book[data-id="' + want + '"]'); if (a) requestAnimationFrame(() => open(a, true)); }
 })();
