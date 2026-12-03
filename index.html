@@ -208,10 +208,13 @@ a.flat:hover,a.flat:focus-visible{transform:translateX(calc(12*var(--bu)))}
   .tier h2{font-size:12px;top:2px;left:16px}
   .caption{flex-direction:column;gap:2px;min-height:86px;padding-top:14px}
   .tome{--pw:min(calc(100vw - 36px),420px);--ph:min(calc(var(--pw)*1.55),calc(100svh - 96px))}
-  .t-page{border-radius:4px;transform:none;transition:opacity .2s linear .1s,visibility 0s linear .7s}
+  .t-page{border-radius:4px;transform:none;transition:opacity .2s linear .1s,visibility 0s linear .9s}
   .sheet{inset:7px;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
   .t-page::after{background:rgba(0,0,0,.3);transition:opacity .6s ease}
-  .tome.is-open .t-cover{transform:rotateY(-108deg);opacity:0;transition:transform .7s cubic-bezier(.3,.6,.2,1),opacity .35s ease .3s;pointer-events:none}
+  /* a phone shows one page: the cover turns all the way over, off the left edge, like a real book held open.
+     Its inside stays in sight as a sliver of the left-hand page. (It used to stop part-way and fade out.) */
+  .t-cover{transition:transform .9s cubic-bezier(.42,0,.18,1)}
+  .tome.is-open .t-cover{pointer-events:none}
   .leaf{padding:22px 22px 20px}
   .leaf h3{font-size:34px;margin-top:20px}
   .leaf .body{font-size:14.5px;margin-top:16px;line-height:1.85}
@@ -358,7 +361,7 @@ a.flat:hover,a.flat:focus-visible{transform:translateX(calc(12*var(--bu)))}
     front.className = 't-front cv-' + a.dataset.id;
     front.innerHTML = '<div class="c-mark"></div><div class="c-name">' + esc(b.name) + '</div><div class="c-by">정지석의 포트폴리오<br>' + esc(b.kind) + '</div>';
     if (narrow.matches) {
-      inside.innerHTML = '';
+      inside.innerHTML = '<div class="sheet"></div>';
       page.innerHTML = '<div class="sheet"><div class="leaf">' + plateLeaf(b) + textLeaf(b) + '</div></div>';
     } else {
       inside.innerHTML = '<div class="sheet"><div class="leaf">' + textLeaf(b) + '</div></div>';
@@ -370,7 +373,7 @@ a.flat:hover,a.flat:focus-visible{transform:translateX(calc(12*var(--bu)))}
   const rest = () => {
     const pw = tome.offsetWidth, ph = tome.offsetHeight, vw = innerWidth, vh = innerHeight;
     const y = Math.max(narrow.matches ? 56 : 40, (vh - ph) / 2 + (narrow.matches ? 14 : 0));
-    return { closed: { x: (vw - pw) / 2, y }, open: { x: narrow.matches ? (vw - pw) / 2 : vw / 2, y } };
+    return { closed: { x: (vw - pw) / 2, y }, open: { x: narrow.matches ? (vw - pw) / 2 + 9 : vw / 2, y } };
   };
   const place = (x, y, s, r) => {
     tome.style.setProperty('--x', x + 'px'); tome.style.setProperty('--y', y + 'px');
@@ -428,7 +431,7 @@ a.flat:hover,a.flat:focus-visible{transform:translateX(calc(12*var(--bu)))}
     if (!still.matches) {
       tome.classList.remove('is-open');
       place(R.closed.x, R.closed.y, 1, 0);
-      await after($('.t-cover', tome), narrow.matches ? 720 : 1150);
+      await after($('.t-cover', tome), narrow.matches ? 950 : 1150);
       stage.classList.remove('is-in');
       atSpine(a);
       await after(tome, 800);
