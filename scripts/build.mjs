@@ -8,11 +8,12 @@ import { basename, dirname, extname, join, relative } from 'node:path';
 // cached HTML document still has its styles.
 //
 // Pages:
-//   index.html     — Gravity design (default)
+//   index.html     — the shelf: pick a design as a book (self-contained, no build)
+//   gravity/index.html — Gravity design (the default design; sources stay at the root as gravity.css / gravity.js)
 //   teamwork/index.html — Teamwork design (the previous portfolio; /orbit/ redirects here)
 //   particle/index.html, shard/index.html, 386/index.html and 98/index.html are self-contained and need no build
 const pages = [
-  { html: 'index.html', sources: ['gravity.css', 'gravity.js'] },
+  { html: 'gravity/index.html', sources: ['gravity.css', 'gravity.js'] },
   { html: 'teamwork/index.html', sources: ['teamwork/portfolio.css', 'teamwork/navigation.js', 'teamwork/hero.css', 'teamwork/hero-motion.js', 'teamwork/cursor-build.css', 'teamwork/cursor-build.js'] },
 ];
 
@@ -42,7 +43,7 @@ for (const page of pages) {
   await writeFile(page.html, html);
 }
 
-const publicFiles = ['index.html', 'styles.css', 'script.js', 'assets', 'itpt-demo', 'chronote-demo', 'christmas', 'teamwork/index.html', 'orbit/index.html', 'particle', 'library', 'shard', '386', '98', 'v1/index.html', 'v3/index.html'];
+const publicFiles = ['index.html', 'gravity/index.html', 'nocss', 'styles.css', 'script.js', 'assets', 'itpt-demo', 'chronote-demo', 'christmas', 'teamwork/index.html', 'orbit/index.html', 'particle', 'library', 'shard', '386', '98', 'v1/index.html', 'v3/index.html'];
 for (const file of publicFiles) await access(file);
 await rm('dist', { recursive: true, force: true });
 await mkdir('dist', { recursive: true });
