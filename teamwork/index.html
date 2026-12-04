@@ -6,13 +6,13 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="robots" content="noindex">
   <link rel="canonical" href="https://100bee.github.io/">
-  <meta name="description" content="소프트웨어 엔지니어 정지석의 포트폴리오. ITPT, Chronote, Lawg, GazeSignal API를 통해 서비스 개발과 AI 연동 경험을 소개합니다.">
+  <meta name="description" content="소프트웨어 엔지니어 정지석의 포트폴리오. ITPT, Lawg, claude-code-mods, GazeSignal API, Chronote로 웹 서비스, AI 연동, 개발 도구를 만든 경험을 소개합니다.">
   <title>정지석 · Software Engineer</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232f54eb'/%3E%3Ctext x='11' y='43' font-family='Arial' font-weight='700' font-size='29' fill='white'%3EJS%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/portfolio.faf444e49cea.css">
+  <link rel="stylesheet" href="../assets/portfolio.fa208be89754.css">
   <link rel="stylesheet" href="../assets/hero.8495d8736709.css">
   <link rel="stylesheet" href="../assets/cursor-build.108e20f22d61.css">
   <script>(function(){try{var d=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('cb-on','cb-hero');setTimeout(function(){if(!window.__cursorBuild)d.classList.remove('cb-on','cb-hero')},3000)}catch(e){}})();</script>
@@ -27,7 +27,7 @@
       <a class="wordmark" href="#home"><span class="monogram" aria-hidden="true">js.</span> Jiseok Jung<span class="wordmark-dot">.</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" hidden><span class="menu-label">메뉴</span><span aria-hidden="true">☰</span></button>
       <div class="nav-links" id="nav-links">
-        <a href="#projects">Projects <span class="nav-count">04</span></a>
+        <a href="#projects">Projects <span class="nav-count">05</span></a>
         <a href="#about">About</a><a href="#skills">Skills</a><a href="#timeline">Journey</a>
         <details class="design-menu">
           <summary>Design</summary>
@@ -73,7 +73,7 @@
 
     <section class="section projects-section container" id="projects" aria-labelledby="projects-title">
       <div class="section-heading">
-        <div><p class="eyebrow">01 / SELECTED WORK</p><h2 id="projects-title" data-cb="type" data-cursor="PM">만들며 쌓은 경험<span class="heading-count">04</span></h2></div>
+        <div><p class="eyebrow">01 / SELECTED WORK</p><h2 id="projects-title" data-cb="type" data-cursor="PM">만들며 쌓은 경험<span class="heading-count">05</span></h2></div>
         <p class="section-caption" data-cb="type" data-cursor="Designer" data-cb-delay="350">서비스를 만들고, AI를 연결하고,<br>그 결과를 확인합니다.</p>
       </div>
       <div class="project-grid">
@@ -105,9 +105,23 @@
             <div class="project-links"><a href="https://github.com/100bee/lawg" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><a href="https://github.com/100bee/lawg#리포트-구성" target="_blank" rel="noopener noreferrer">리포트 구성 <span aria-hidden="true">↗</span></a></div>
           </div>
         </article>
+        <article class="project-card" id="mods" data-cb="draw" data-cursor="QA" data-cb-click=".project-links a">
+          <a class="project-cover rag-cover mods-cover" href="https://github.com/100bee/claude-code-mods" target="_blank" rel="noopener noreferrer" aria-label="claude-code-mods GitHub 저장소 열기">
+            <div class="cover-top mono"><span>03 / DEVELOPER TOOLS</span><span aria-hidden="true">↗</span></div>
+            <img src="../assets/claude-code-mods.jpg" width="1280" height="720" alt="채팅 상자, 계절 스피너, 진행률 게이지, 사이드바가 켜진 Claude Code 터미널" loading="lazy">
+          </a>
+          <div class="project-body">
+            <div class="project-title-row"><h3 data-cb="type" data-cursor="Developer" data-cb-after="#mods">claude-code-mods</h3><span class="project-kind">오픈소스 · 개발 도구</span></div>
+            <p class="project-subtitle" data-cb="type" data-cursor="PM" data-cb-after="#mods" data-cb-delay="150">Claude Code를 내 손에 맞게 바꾸는 mod 모음</p>
+            <p class="project-description" data-cb="type" data-cursor="Reviewer" data-cb-after="#mods" data-cb-delay="300">터미널에서 쓰는 Claude Code에 얹는 mod 다섯 가지를 만들어 마켓플레이스로 배포하고 있습니다. 컨텍스트·비용·캐시를 사이드바에 보여 주고, 팔레트 하나로 모든 mod의 색을 맞춥니다.</p>
+            <ul class="tech-tags" data-cb="type" data-cursor="Designer" data-cb-after="#mods" data-cb-delay="500" aria-label="claude-code-mods 기술"><li>TypeScript</li><li>TSX</li><li>Claude Code 플러그인</li><li>i18n</li></ul>
+            <details class="project-details"><summary>구현 내용 <span aria-hidden="true">+</span></summary><ul><li>컨텍스트·한도·비용, 캐시 남은 시간, 채팅방, Git 변경을 보여 주는 사이드바</li><li>chat-theme이 팔레트 색을 공개하고 다른 mod가 따라 그리는 구조</li><li>mod별 버전 관리와 마켓플레이스 배포, 한국어·영어 지원</li><li>테스트 111개, Issue 양식과 기여 안내, MIT 라이선스</li></ul><p class="detail-note">Claude Code CLI(터미널) 전용입니다. 데스크톱 앱·VS Code에서는 동작하지 않습니다.</p></details>
+            <div class="project-links"><a href="https://github.com/100bee/claude-code-mods" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><a href="https://github.com/100bee/claude-code-mods/blob/main/README.ko.md" target="_blank" rel="noopener noreferrer">한국어 설명 <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </article>
         <article class="project-card" id="gaze" data-cb="draw" data-cursor="Reviewer" data-cb-click=".project-links a">
           <a class="project-cover gaze-cover" href="https://github.com/100bee/gaze-signal-api" target="_blank" rel="noopener noreferrer" aria-label="GazeSignal API GitHub 저장소 열기">
-            <div class="cover-top mono"><span>03 / COMPUTER VISION</span><span aria-hidden="true">↗</span></div>
+            <div class="cover-top mono"><span>04 / COMPUTER VISION</span><span aria-hidden="true">↗</span></div>
             <div class="gaze-wordmark">Gaze<span>Signal</span><span class="api-label mono">API</span></div>
             <div class="signal-flow" aria-label="웹캠에서 영상 분석을 거쳐 파생 이벤트를 전달"><span>Webcam</span><span aria-hidden="true">→</span><span>Vision</span><span aria-hidden="true">→</span><span>Events</span></div>
             <div class="cover-bottom mono"><span>LOCAL PROCESSING</span><span>REST + WEBSOCKET</span></div>
@@ -123,7 +137,7 @@
         </article>
         <article class="project-card" id="chronote" data-cb="draw" data-cursor="PM" data-cb-delay="300" data-cb-click=".project-links a">
           <a class="project-cover chronote-cover" href="../chronote-demo/" target="_blank" rel="noopener noreferrer" aria-label="Chronote 기존 UI 데모 열기">
-            <div class="cover-top mono"><span>04 / COMMUNITY × AI</span><span aria-hidden="true">↗</span></div>
+            <div class="cover-top mono"><span>05 / COMMUNITY × AI</span><span aria-hidden="true">↗</span></div>
             <div class="chronote-brand"><img src="../chronote-demo/favicon2.png" width="1024" height="1024" alt="" loading="lazy"><span>chronote<span class="brand-period">.</span></span></div>
             <div class="cover-bottom mono"><span>관심사로 연결되는 대화</span><span>AI MATCHING</span></div>
           </a>
@@ -149,7 +163,7 @@
     <section class="section container" id="skills" aria-labelledby="skills-title">
       <div class="section-heading"><div><p class="eyebrow">03 / TOOLKIT</p><h2 id="skills-title" data-cb="type" data-cursor="Developer">필요한 곳에, 필요한 기술.</h2></div><p class="section-caption" data-cb="type" data-cursor="Intern" data-cb-delay="300">프로젝트에서 사용한 기술들</p></div>
       <div class="skills-grid">
-        <div class="skill" id="skill-backend" data-cb="draw" data-cursor="Developer" data-cb-delay="0"><span class="skill-symbol" aria-hidden="true">{ }</span><span class="mono skill-number">01</span><h3 data-cb="type" data-cursor="PM" data-cb-after="#skill-backend">Backend & API</h3><p data-cb="type" data-cursor="Reviewer" data-cb-after="#skill-backend" data-cb-delay="200">Java · Spring Boot · Python<br>FastAPI · REST · WebSocket</p><span class="skill-context">인증, 도메인 로직, 실시간 통신</span></div>
+        <div class="skill" id="skill-server" data-cb="draw" data-cursor="Developer" data-cb-delay="0"><span class="skill-symbol" aria-hidden="true">{ }</span><span class="mono skill-number">01</span><h3 data-cb="type" data-cursor="PM" data-cb-after="#skill-server">Server & API</h3><p data-cb="type" data-cursor="Reviewer" data-cb-after="#skill-server" data-cb-delay="200">Java · Spring Boot · Python<br>FastAPI · REST · WebSocket</p><span class="skill-context">인증, 도메인 로직, 실시간 통신</span></div>
         <div class="skill" id="skill-ai" data-cb="draw" data-cursor="Designer" data-cb-delay="200"><span class="skill-symbol" aria-hidden="true">↗</span><span class="mono skill-number">02</span><h3 data-cb="type" data-cursor="Intern" data-cb-after="#skill-ai">AI & Data</h3><p data-cb="type" data-cursor="PM" data-cb-after="#skill-ai" data-cb-delay="200">pgvector · PostgreSQL · MySQL<br>Gemini · OpenAI · OpenCV</p><span class="skill-context">AI 연동, 검색 평가, 영상 분석</span></div>
         <div class="skill" id="skill-product" data-cb="draw" data-cursor="QA" data-cb-delay="400"><span class="skill-symbol" aria-hidden="true">[ ]</span><span class="mono skill-number">03</span><h3 data-cb="type" data-cursor="Reviewer" data-cb-after="#skill-product">Product & Delivery</h3><p data-cb="type" data-cursor="Intern" data-cb-after="#skill-product" data-cb-delay="200">React · Next.js · TypeScript<br>Docker · AWS EC2 · GitHub Actions</p><span class="skill-context">사용자 화면부터 실행 환경까지</span></div>
       </div>

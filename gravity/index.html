@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ecefff">
-  <meta name="description" content="소프트웨어 엔지니어 정지석의 포트폴리오. ITPT, Lawg, GazeSignal API, Chronote를 통해 서비스 개발과 AI 연동 경험을 소개합니다.">
+  <meta name="description" content="소프트웨어 엔지니어 정지석의 포트폴리오. ITPT, Lawg, claude-code-mods, GazeSignal API, Chronote로 웹 서비스, AI 연동, 개발 도구를 만든 경험을 소개합니다.">
   <link rel="canonical" href="https://100bee.github.io/gravity/">
   <title>정지석 · Software Engineer</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232f54eb'/%3E%3Ctext x='11' y='43' font-family='Arial' font-weight='700' font-size='29' fill='white'%3EJS%3C/text%3E%3C/svg%3E">
@@ -15,7 +15,7 @@
   { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
   </script>
   <link rel="modulepreload" href="https://unpkg.com/three@0.160.0/build/three.module.js" crossorigin>
-  <link rel="stylesheet" href="../assets/gravity.529c1bd24588.css">
+  <link rel="stylesheet" href="../assets/gravity.099a67c612f2.css">
   <script>
   // Boot: hide content behind the loader only when JS runs. If the WebGL module
   // never arrives (CDN blocked, old browser), reveal the page without the scene.
@@ -80,7 +80,7 @@
         </div>
         <div class="hero-right pa hin" style="--y:14px;--d:0.45s">
           <p>기술로 문제를 풀고,<br>아이디어를 서비스로 만듭니다.</p>
-          <div class="credit">정지석 — Backend · AI integration</div>
+          <div class="credit">정지석 — Web · AI · Developer tools</div>
           <a class="scroll-cue" href="#about"><i data-icon="arrow-down"></i>Scroll</a>
         </div>
       </div>
@@ -98,7 +98,7 @@
       <div class="col5 pa">
         <div class="cards reveal" style="--d:0.25s" aria-label="사용 기술">
           <div class="card"><div class="card-in">
-            <div class="card-head"><span class="card-idx">01</span><span class="card-key">Backend &amp; API</span></div>
+            <div class="card-head"><span class="card-idx">01</span><span class="card-key">Server &amp; API</span></div>
             <div class="card-val">Java · Spring Boot · FastAPI</div>
             <div class="card-desc">인증, 도메인 로직, REST · WebSocket 실시간 통신</div>
           </div></div>
@@ -142,7 +142,7 @@
   <section class="block" id="work" aria-labelledby="work-title">
     <div class="block-head">
       <div class="mono-label reveal">[ 04 — Projects ]</div>
-      <h2 id="work-title" class="h-mid ko reveal" style="--d:0.08s">만들며 쌓은 경험<span class="count">04</span></h2>
+      <h2 id="work-title" class="h-mid ko reveal" style="--d:0.08s">만들며 쌓은 경험<span class="count">05</span></h2>
     </div>
     <div class="work-grid">
       <div class="reveal"><article class="card work" id="itpt"><div class="card-in work-in">
@@ -175,9 +175,24 @@
         </div>
       </div></article></div>
 
-      <div class="reveal"><article class="card work" id="gaze"><div class="card-in work-in">
+      <div class="reveal"><article class="card work" id="mods"><div class="card-in work-in">
+        <a class="work-cover cover-mods" href="https://github.com/100bee/claude-code-mods" target="_blank" rel="noopener noreferrer" aria-label="claude-code-mods GitHub 저장소 열기">
+          <div class="cover-meta"><span>03 / Developer tools</span><i data-icon="arrow-up-right"></i></div>
+          <img class="cover-media" src="../assets/claude-code-mods.jpg" width="1280" height="720" alt="채팅 상자, 계절 스피너, 진행률 게이지, 사이드바가 켜진 Claude Code 터미널" loading="lazy">
+        </a>
+        <div class="work-body">
+          <div class="work-title"><h3>claude-code-mods</h3><span class="work-kind">오픈소스 · 개발 도구</span></div>
+          <p class="work-sub">Claude Code를 내 손에 맞게 바꾸는 mod 모음</p>
+          <p class="work-desc">터미널에서 쓰는 Claude Code에 얹는 mod 다섯 가지를 만들어 마켓플레이스로 배포하고 있습니다. 컨텍스트·비용·캐시를 사이드바에 보여 주고, 팔레트 하나로 모든 mod의 색을 맞춥니다.</p>
+          <ul class="tags" aria-label="claude-code-mods 기술"><li>TypeScript</li><li>TSX</li><li>Claude Code 플러그인</li><li>i18n</li></ul>
+          <details class="work-details"><summary>구현 내용 <span aria-hidden="true">+</span></summary><ul><li>컨텍스트·한도·비용, 캐시 남은 시간, 채팅방, Git 변경을 보여 주는 사이드바</li><li>chat-theme이 팔레트 색을 공개하고 다른 mod가 따라 그리는 구조</li><li>mod별 버전 관리와 마켓플레이스 배포, 한국어·영어 지원</li><li>테스트 111개, Issue 양식과 기여 안내, MIT 라이선스</li></ul><p class="detail-note">Claude Code CLI(터미널) 전용입니다. 데스크톱 앱·VS Code에서는 동작하지 않습니다.</p></details>
+          <div class="work-links"><a href="https://github.com/100bee/claude-code-mods" target="_blank" rel="noopener noreferrer">GitHub <i data-icon="arrow-up-right"></i></a><a href="https://github.com/100bee/claude-code-mods/blob/main/README.ko.md" target="_blank" rel="noopener noreferrer">한국어 설명 <i data-icon="arrow-up-right"></i></a></div>
+        </div>
+      </div></article></div>
+
+      <div class="reveal" style="--d:0.12s"><article class="card work" id="gaze"><div class="card-in work-in">
         <a class="work-cover cover-gaze" href="https://github.com/100bee/gaze-signal-api" target="_blank" rel="noopener noreferrer" aria-label="GazeSignal API GitHub 저장소 열기">
-          <div class="cover-meta"><span>03 / Computer vision</span><i data-icon="arrow-up-right"></i></div>
+          <div class="cover-meta"><span>04 / Computer vision</span><i data-icon="arrow-up-right"></i></div>
           <div class="gaze-mark">Gaze<span>Signal</span><em>API</em></div>
           <div class="signal-flow" aria-label="웹캠에서 영상 분석을 거쳐 파생 이벤트를 전달"><span>Webcam</span><b aria-hidden="true">→</b><span>Vision</span><b aria-hidden="true">→</b><span>Events</span></div>
         </a>
@@ -191,9 +206,9 @@
         </div>
       </div></article></div>
 
-      <div class="reveal" style="--d:0.12s"><article class="card work" id="chronote"><div class="card-in work-in">
+      <div class="reveal"><article class="card work" id="chronote"><div class="card-in work-in">
         <a class="work-cover cover-chronote" href="../chronote-demo/" target="_blank" rel="noopener noreferrer" aria-label="Chronote 기존 UI 데모 열기">
-          <div class="cover-meta"><span>04 / Community × AI</span><i data-icon="arrow-up-right"></i></div>
+          <div class="cover-meta"><span>05 / Community × AI</span><i data-icon="arrow-up-right"></i></div>
           <div class="chronote-mark"><img src="../chronote-demo/favicon2.png" width="1024" height="1024" alt="" loading="lazy"><span>chronote<b>.</b></span></div>
           <div class="cover-foot"><span>관심사로 연결되는 대화</span><span>AI matching</span></div>
         </a>
@@ -227,8 +242,8 @@
   <div class="glow a"></div>
   <div class="glow b"></div>
   <div class="marquee" aria-hidden="true"><div class="marquee-track">
-    <span class="it"><span class="w">Backend</span><span class="bd"></span></span><span class="it"><span class="w">AI integration</span><span class="bd"></span></span><span class="it"><span class="w">Ideas into services</span><span class="bd"></span></span><span class="it"><span class="w">Let's build</span><span class="bd"></span></span>
-    <span class="it"><span class="w">Backend</span><span class="bd"></span></span><span class="it"><span class="w">AI integration</span><span class="bd"></span></span><span class="it"><span class="w">Ideas into services</span><span class="bd"></span></span><span class="it"><span class="w">Let's build</span><span class="bd"></span></span>
+    <span class="it"><span class="w">Web</span><span class="bd"></span></span><span class="it"><span class="w">AI</span><span class="bd"></span></span><span class="it"><span class="w">Developer tools</span><span class="bd"></span></span><span class="it"><span class="w">Ideas into services</span><span class="bd"></span></span><span class="it"><span class="w">Let's build</span><span class="bd"></span></span>
+    <span class="it"><span class="w">Web</span><span class="bd"></span></span><span class="it"><span class="w">AI</span><span class="bd"></span></span><span class="it"><span class="w">Developer tools</span><span class="bd"></span></span><span class="it"><span class="w">Ideas into services</span><span class="bd"></span></span><span class="it"><span class="w">Let's build</span><span class="bd"></span></span>
   </div></div>
   <div class="f-body">
     <div class="f-grid">
@@ -243,6 +258,7 @@
           <div class="f-col reveal-up"><div class="f-col-t">Projects</div><ul>
             <li><a href="https://itpt.cloud/" target="_blank" rel="noopener noreferrer">ITPT<i data-icon="arrow-up-right"></i></a></li>
             <li><a href="https://github.com/100bee/lawg" target="_blank" rel="noopener noreferrer">Lawg<i data-icon="arrow-up-right"></i></a></li>
+            <li><a href="https://github.com/100bee/claude-code-mods" target="_blank" rel="noopener noreferrer">claude-code-mods<i data-icon="arrow-up-right"></i></a></li>
             <li><a href="https://github.com/100bee/gaze-signal-api" target="_blank" rel="noopener noreferrer">GazeSignal API<i data-icon="arrow-up-right"></i></a></li>
             <li><a href="https://github.com/100bee/Chronote" target="_blank" rel="noopener noreferrer">Chronote<i data-icon="arrow-up-right"></i></a></li>
           </ul></div>
