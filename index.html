@@ -53,6 +53,13 @@ a{color:inherit}
 .wall .lede{margin:14px 0 0;max-width:30em;font-family:var(--serif);font-size:15px;line-height:1.8;color:var(--ink-2)}
 .skip{flex:none;margin-top:6px;font-size:13.5px;font-weight:500;text-underline-offset:4px;text-decoration-thickness:1px;color:var(--ink-2)}
 .skip:hover{color:var(--ink)}
+.aside{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+/* 시즌 한정 링크 (크리스마스가 끝나면 지운다) */
+.xmas{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:500;color:var(--ink-2);text-decoration:none;
+  padding:6px 12px 6px 6px;border:1px solid var(--rule);border-radius:999px;background:rgba(255,255,255,.45);transition:color .2s,border-color .2s,opacity .6s ease}
+.xmas:hover{color:var(--ink);border-color:var(--ink-3)}
+.xmas-tag{font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--paper);background:var(--ink);border-radius:999px;padding:3px 8px}
+.intro .xmas{opacity:0}
 
 /* ---------- typed title ---------- */
 .wall h1{cursor:pointer}
@@ -202,7 +209,8 @@ a.flat:hover,a.flat:focus-visible{transform:translateX(calc(12*var(--bu)))}
   :root{--shelf-w:calc(100vw - 28px);--bu:calc((100vw - 28px)/392);--tier-h:calc(278*var(--bu))}
   .wall{flex-direction:column;gap:14px;padding-top:26px}
   .wall .lede{font-size:14px}
-  .skip{margin:0;order:3}
+  .skip{margin:0}
+  .aside{order:3;align-items:flex-start;gap:10px}
   .row{padding:0 calc(18*var(--bu))}
   .d-only{display:none !important}
   .tier h2{font-size:12px;top:2px;left:16px}
@@ -233,6 +241,7 @@ a.flat:hover,a.flat:focus-visible{transform:translateX(calc(12*var(--bu)))}
   .wall h1{font-size:clamp(38px,3.4vw,52px)}
   .wall h1 span{display:block}
   .skip{margin:0}
+  .aside{align-items:flex-start}
   .room{justify-content:center;padding-top:28px}
   .shelf{margin-top:0}
   .caption{padding-bottom:18px}
@@ -250,7 +259,11 @@ a.flat:hover,a.flat:focus-visible{transform:translateX(calc(12*var(--bu)))}
     <h1 id="title" aria-label="정지석의 포트폴리오" title="눌러서 다시 타이핑"><span aria-hidden="true">정지석의 </span><span aria-hidden="true">포트폴리오</span></h1>
     <p class="lede">같은 내용을 일곱 가지 디자인으로 엮어 꽂아 두었습니다. 책을 골라 펼치면 그 디자인으로 읽을 수 있습니다.</p>
   </div>
-  <a class="skip" href="./gravity/">책장을 건너뛰고 기본 디자인으로 읽기</a>
+  <div class="aside">
+    <a class="skip" href="./gravity/">책장을 건너뛰고 기본 디자인으로 읽기</a>
+    <!-- 시즌 한정: 크리스마스가 끝나면 이 링크와 .xmas 스타일을 지운다 -->
+    <a class="xmas" href="./christmas/"><span class="xmas-tag">12월 한정</span>크리스마스 트리에 한마디 남기기 ↗</a>
+  </div>
 </header>
 
 <main class="room">
