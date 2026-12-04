@@ -193,6 +193,7 @@ img.cover-media{height:auto}
 .work-cover:hover .cover-media{transform:translateY(-6px)}
 .cover-itpt{background:radial-gradient(circle at 50% 120%, #2a3e78 0%, #111c34 60%);color:#bbc9e9}
 .cover-lawg{background:radial-gradient(circle at 50% 120%, #ffffff 0%, #e3e9fd 60%);color:#3b527c}
+.cover-mods{background:radial-gradient(circle at 50% 120%, #3c3d43 0%, #1c1d21 62%);color:#c9cad0}
 .cover-gaze{background:radial-gradient(circle at 80% 0%, #ffffff 0%, #e8edff 55%, #d6e0ff 100%);color:#465b91;padding-bottom:18px}
 .cover-chronote{background:radial-gradient(circle at 50% 120%, #2c4877 0%, #192a45 60%);color:#bed0eb;padding-bottom:16px}
 .gaze-mark{margin-top:auto;display:flex;align-items:center;font-family:var(--font-display);font-weight:500;font-size:clamp(2rem,6vw,2.8rem);letter-spacing:-0.06em;color:#192a54}

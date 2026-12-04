@@ -6,6 +6,7 @@ https://100bee.github.io/
 
 - [ITPT](https://github.com/CSInterviewProject/ITPT_PUBLIC): 음성 답변과 AI 피드백을 연결한 CS 면접 연습
 - [Lawg](https://github.com/100bee/lawg): 게임·커뮤니티 온라인 사건 법령 안내 (개발 중)
+- [claude-code-mods](https://github.com/100bee/claude-code-mods): Claude Code CLI용 mod 모음(사이드바, 채팅 테마 등)
 - [GazeSignal API](https://github.com/100bee/gaze-signal-api): 로컬 웹캠 분석과 REST·WebSocket 이벤트
 - [Chronote](https://github.com/100bee/Chronote): 관심사 기반 AI 매칭과 실시간 채팅
 
@@ -19,7 +20,7 @@ https://100bee.github.io/
 - `/gravity/` — **Gravity** (기본 디자인): Three.js 중력 씬(구슬이 모이고 → 떨어지고 → `</>` 모양으로 조립되고 → 화면 밖으로 날아감) 뒤에 프로젝트·이력·연락처
 - `/particle/` — **Particle**: 검은 배경의 WebGL2 파티클을 커서가 유체처럼 흩트리고, 섹션마다 파티클 형태가 바뀝니다. 파일 하나(`particle/index.html`)로 동작하며 빌드가 필요 없습니다.
 - `/teamwork/` — **Teamwork**: 이전 포트폴리오 디자인(흰 배경, 궤도선). PM·Developer·Reviewer·Designer·QA·Intern 커서가 함께 페이지를 조립합니다. 예전 이름은 Orbit이었고 `/orbit/`은 이 주소로 이동합니다.
-- `/shard/` — **Shard**: 화면 전체가 두꺼운 유리 조각으로 갈라져 있고, 큰 조각에 소개를, 나머지 네 조각에 프로젝트를 새깁니다. 유리 뒤에는 페이지 배경과 같은 점 격자와 빛이 깔려 있어, 조각이 그것을 굴절시킵니다(면은 서리 낀 유리, 가장자리는 렌즈처럼 휘고 RGB가 갈라짐). 포인터를 따라 유리 뒤의 빛과 테두리 하이라이트가 움직입니다. 조각이나 메뉴를 누르면 유리가 깨지면서 해당 섹션으로 넘어가고(`#about` `#work` `#journey` `#contact` `#itpt` `#lawg` `#gaze` `#chronote`), 프로젝트마다 배경·맡은 역할·동작 흐름·구현·설계 근거·한계를 각 저장소 문서(ITPT 결과 보고서, Lawg·GazeSignal·Chronote README와 docs) 기준으로 자세히 적었습니다. 파일 하나(`shard/index.html`)로 동작하며 빌드가 필요 없고, Three.js 0.169는 jsDelivr에서 불러옵니다. WebGL2가 없거나 `prefers-reduced-motion`이면 같은 배치의 정적 화면을 보여 줍니다.
+- `/shard/` — **Shard**: 화면 전체가 두꺼운 유리 조각으로 갈라져 있고, 큰 조각에 소개를, 나머지 다섯 조각에 프로젝트를 새깁니다(가로 화면은 위 둘·아래 셋, 세로 화면은 둘·넓은 하나·둘). 유리 뒤에는 페이지 배경과 같은 점 격자와 빛이 깔려 있어, 조각이 그것을 굴절시킵니다(면은 서리 낀 유리, 가장자리는 렌즈처럼 휘고 RGB가 갈라짐). 포인터를 따라 유리 뒤의 빛과 테두리 하이라이트가 움직입니다. 조각이나 메뉴를 누르면 유리가 깨지면서 해당 섹션으로 넘어가고(`#about` `#work` `#journey` `#contact` `#itpt` `#lawg` `#gaze` `#chronote`), 프로젝트마다 배경·맡은 역할·동작 흐름·구현·설계 근거·한계를 각 저장소 문서(ITPT 결과 보고서, Lawg·GazeSignal·Chronote README와 docs) 기준으로 자세히 적었습니다. 파일 하나(`shard/index.html`)로 동작하며 빌드가 필요 없고, Three.js 0.169는 jsDelivr에서 불러옵니다. WebGL2가 없거나 `prefers-reduced-motion`이면 같은 배치의 정적 화면을 보여 줍니다.
 - `/386/` — **386**: Bootstrap 386 풍의 도스 텍스트 모드. 파란 화면에 CGA 16색, 이중선 테두리와 검은 그림자가 있는 회색 창으로 소개·프로젝트·이력·연락처를 보여 줍니다. 세션마다 처음 한 번 BIOS 부팅 화면이 뜨고(아무 키나 누르거나 탭하면 건너뜀), 첫 화면 제목이 한 글자씩 타이핑되며, 창마다 스크롤로 보일 때 위에서부터 그려집니다. 메뉴바의 빨간 글자(A·W·J·C·D)나 `F1`–`F4`·`F10`으로 섹션과 Design 창을 엽니다. Design 창에서 화면 색(파랑·남색·검정)과 CRT 주사선 효과를 고르면 `localStorage`에 저장됩니다. 글꼴은 VT323(Google Fonts)과 갈무리(Galmuri, jsDelivr). 파일 하나(`386/index.html`)로 동작하며 빌드가 필요 없고, JavaScript가 없거나 `prefers-reduced-motion`이면 부팅 화면과 애니메이션 없이 바로 보여 줍니다.
 - `/98/` — **98**: 90년대 데스크톱 OS(JISEOK 98)처럼 섹션마다 창이 열립니다. 청록 바탕 화면의 아이콘·시작 메뉴로 환영 창(소개), 내 소개 등록 정보(기술 스택·접근 방식 탭), 프로젝트 폴더와 프로젝트별 창, 메모장(걸어온 길), 새 메시지(연락하기), 디스플레이 등록 정보(디자인 바꾸기)를 열고, 창은 끌어서 옮기거나 최소화·최대화할 수 있습니다. 주소의 `#about` `#work` `#journey` `#contact` `#design` `#itpt` `#lawg` `#gaze` `#chronote`로 해당 창을 바로 엽니다. 세션마다 처음 한 번 짧은 부팅 화면이 뜨고(클릭하거나 아무 키나 누르면 건너뜀), 화면 폭 720px 이하에서는 창이 화면 폭에 맞춰 열립니다. 글꼴은 갈무리(Galmuri, jsDelivr)이고 막히면 굴림·돋움으로 대체합니다. Windows 로고·이름과 원래 아이콘은 쓰지 않고 아이콘을 직접 그렸습니다. 파일 하나(`98/index.html`)로 동작하며 빌드가 필요 없고, JavaScript가 없으면 창이 차례로 놓인 일반 페이지로, `prefers-reduced-motion`이면 부팅 화면 없이 보여 줍니다.
 - `/library/` — 예전 책장 주소. `/`로 이동합니다.
