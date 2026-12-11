@@ -10,7 +10,7 @@ https://100bee.github.io/
 - [GazeSignal API](https://github.com/100bee/gaze-signal-api): 로컬 웹캠 분석과 REST·WebSocket 이벤트
 - [Chronote](https://github.com/100bee/Chronote): 관심사 기반 AI 매칭과 실시간 채팅
 
-프로젝트 설명은 2026-09-09 공개 README 기준입니다. Lawg 이미지는 저장소의 리포트 화면 시안입니다. 기존 소개·학력·연락처와 Chronote UI 데모를 유지합니다.
+프로젝트 설명은 2026-09-09 공개 README 기준입니다. Lawg 이미지는 저장소의 리포트 화면 시안입니다. 기존 소개·학력·연락처와 Chronote UI 데모를 유지합니다. ITPT는 서비스 서버 운영을 마쳐 모든 디자인에서 `itpt-demo/`의 데모로 연결합니다.
 
 ## 디자인
 
@@ -58,6 +58,7 @@ Shard (`shard/`)
 98 (`98/`)
 - `98/index.html`: 본문·스타일·창 관리 코드가 모두 이 파일 안에 있습니다.
 - `itpt-demo/`, `chronote-demo/`: 여러 디자인이 함께 쓰는 로고·영상과 UI 데모
+- `itpt-demo/`의 `index.html`·`assets/`·`favicon.png`: ITPT 저장소 `client`에서 `npm run build:demo`로 만든 `build/demo/`를 복사한 결과물입니다. 서버 없이 질문 seed와 예시 기록으로 동작합니다. 다시 만들 때는 `itpt-demo/assets/`를 지운 뒤 복사합니다.
 
 CSS·JS를 바꾼 뒤에는 반드시 `npm run build`를 실행하고, 갱신된 HTML과 생성된 해시 파일을 함께 반영합니다. 같은 파일명으로 다른 내용이 캐시되는 것을 방지하기 위한 구성입니다. 이전 해시 파일과 루트의 `styles.css`, `script.js`는 이전 HTML을 캐시한 방문자의 화면을 위해 유지합니다.
 
