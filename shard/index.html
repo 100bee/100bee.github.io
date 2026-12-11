@@ -228,7 +228,7 @@ body.past #back{opacity:0;pointer-events:none;transition:opacity .2s}
       <div class="tiles">
         <div class="tile"><div class="tk">Server &amp; API</div><div class="tv">Java · Spring Boot · Python · FastAPI</div><p>인증, 도메인 로직, REST · WebSocket 실시간 통신</p></div>
         <div class="tile"><div class="tk">AI &amp; Data</div><div class="tv">OpenAI · Gemini · pgvector · OpenCV</div><p>AI 연동, 검색 평가, 영상 분석 · PostgreSQL · MySQL · MongoDB</p></div>
-        <div class="tile"><div class="tk">Product &amp; Delivery</div><div class="tv">React · Next.js · TypeScript</div><p>사용자 화면부터 실행 환경까지 · Docker · AWS EC2 · GitHub Actions</p></div>
+        <div class="tile"><div class="tk">Product &amp; Delivery</div><div class="tv">React · Next.js · TypeScript</div><p>사용자 화면부터 실행 환경까지 · Docker · AWS EC2 · NCP · GitHub Actions</p></div>
       </div>
       <h3>Approach — Chaos, then form.</h3>
       <ul class="probs">
@@ -263,7 +263,7 @@ body.past #back{opacity:0;pointer-events:none;transition:opacity .2s}
       <p class="sub">말로 연습하고, 피드백으로 성장하는 CS 면접</p>
       <p class="meta">2025.12 — 2026.03 · 2인 팀 · 팀장, 풀스택</p>
       <div class="acts"><a class="btn" href="../itpt-demo/" target="_blank" rel="noopener noreferrer">데모 체험 ↗</a><a class="btn ghost" href="https://youtu.be/8fGrmMGGxuA" target="_blank" rel="noopener noreferrer">시연 영상 ↗</a><a class="btn ghost" href="https://github.com/CSInterviewProject/ITPT_PUBLIC" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
-      <ul class="chips"><li>Java 17</li><li>Spring Boot 3.4</li><li>Spring Security · JWT</li><li>Spring Data JPA</li><li>MySQL 8</li><li>React · TypeScript</li><li>CLOVA Speech</li><li>OpenAI gpt-4.1-mini</li><li>Docker Compose</li><li>AWS EC2</li></ul>
+      <ul class="chips"><li>Java 17</li><li>Spring Boot 3.4</li><li>Spring Security · JWT</li><li>Spring Data JPA</li><li>MySQL 8</li><li>React · TypeScript</li><li>CLOVA Speech</li><li>OpenAI gpt-4.1-mini</li><li>Docker Compose</li><li>AWS EC2</li><li>NCP</li></ul>
     </header>
     <div class="vb">
       <p class="lead">CS 기술면접은 반복 연습과 피드백이 핵심이지만, 혼자서는 어디가 부족한지 바로 알기 어렵고 연습한 답변도 쌓이지 않습니다. ITPT는 질문 → 음성 답변 → AI 채점 → 꼬리질문 → 기록·분석을 하나의 흐름으로 묶어, 혼자서도 실전에 가깝게 반복할 수 있게 만든 서비스입니다.</p>
@@ -285,7 +285,7 @@ body.past #back{opacity:0;pointer-events:none;transition:opacity .2s}
         <li class="tile"><h4><i>03</i>AI 채점과 꼬리질문</h4><p>답변과 질문의 모범답안·핵심 키워드를 프롬프트에 묶고, 평가 기준과 JSON 출력 형식을 명시해 점수와 피드백을 일관되게 받습니다. 빈 답변이나 너무 짧은 답변은 서버에서 재답변을 유도해 의미 없는 API 호출을 막습니다.</p></li>
         <li class="tile"><h4><i>04</i>인증과 권한 분리</h4><p>ID/PW와 OAuth2 소셜 로그인 후 JWT를 발급합니다. <code>/api/admin/**</code>는 Spring Security FilterChain에서 <code>ROLE_ADMIN</code>만 통과시켜 사용자 데이터와 운영 기능의 경계를 나눴습니다.</p></li>
         <li class="tile"><h4><i>05</i>대시보드</h4><p>누적된 Turn을 JPQL 그룹핑으로 집계해 평균 점수, 카테고리별 점수, 시간순 추이를 보여 줍니다. 응답 DTO를 TypeScript 타입으로 고정해 프론트와의 계약을 명확히 했습니다.</p></li>
-        <li class="tile"><h4><i>06</i>히스토리 코칭 챗 · 운영</h4><p>지난 Turn을 고르면 그 질문·답변·피드백을 맥락으로 한 채팅이 열려 "왜 감점됐는지" 같은 후속 질문에 답합니다. 질문 은행·사용자·기록을 다루는 관리자 기능, Docker Compose 개발 환경, AWS EC2 배포까지 갖췄습니다.</p></li>
+        <li class="tile"><h4><i>06</i>히스토리 코칭 챗 · 운영</h4><p>지난 Turn을 고르면 그 질문·답변·피드백을 맥락으로 한 채팅이 열려 "왜 감점됐는지" 같은 후속 질문에 답합니다. 질문 은행·사용자·기록을 다루는 관리자 기능, Docker Compose 개발 환경, AWS EC2·NCP 배포까지 갖췄습니다.</p></li>
       </ul>
       <h3>한계와 다음 단계</h3>
       <ul class="lim">
