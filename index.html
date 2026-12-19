@@ -65,10 +65,9 @@ a{color:inherit}
 .skip:hover{color:var(--ink)}
 .aside{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
 /* 시즌 한정 링크 (크리스마스가 끝나면 지운다) */
-.xmas{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:500;color:var(--ink-2);text-decoration:none;
-  padding:6px 12px 6px 6px;border:1px solid var(--rule);border-radius:999px;background:rgba(255,255,255,.45);transition:color .2s,border-color .2s,opacity .6s ease}
+.xmas{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;color:var(--ink-2);text-decoration:none;
+  padding:6px 12px;border:1px solid var(--rule);border-radius:999px;background:rgba(255,255,255,.45);transition:color .2s,border-color .2s,opacity .6s ease}
 .xmas:hover{color:var(--ink);border-color:var(--ink-3)}
-.xmas-tag{font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--paper);background:var(--ink);border-radius:999px;padding:3px 8px}
 .intro .xmas{opacity:0}
 
 /* ---------- typed title ---------- */
@@ -272,7 +271,7 @@ a.flat:hover,a.flat:focus-visible{transform:translateX(calc(12*var(--bu)))}
   <div class="aside">
     <a class="skip" href="./gravity/">책장을 건너뛰고 기본 디자인으로 읽기</a>
     <!-- 시즌 한정: 크리스마스가 끝나면 이 링크와 .xmas 스타일을 지운다 -->
-    <a class="xmas" href="./christmas/"><span class="xmas-tag">12월 한정</span>크리스마스 트리 같이 장식하기 ↗</a>
+    <a class="xmas" href="./christmas/">크리스마스 트리 같이 장식하기 ↗</a>
   </div>
 </header>
 
