@@ -1,4 +1,4 @@
--- 크리스마스 방명록 커피 기프티콘 이벤트 (2026-12-26 밤 12시 마감, 27일에 직접 3명 선정)
+-- 크리스마스 방명록 커피 기프티콘 추첨 (2026-12-26 밤 12시 마감, 27일 추첨, 3명)
 -- 지금 쓰는 방명록 프로젝트의 SQL Editor에서 한 번 실행한다. 기존 글과 함수는 바꾸지 않는다.
 -- 이 파일은 공개되므로 연락처나 비밀 키를 적지 않는다.
 
@@ -49,11 +49,11 @@ grant execute on function public.submit_wish_raffle(text, text, text, uuid, text
 
 commit;
 
--- ---------------------------------------------------------------- 27일: 응모자 보기
--- 이 목록에서 직접 3명을 고른다. 검토 대기 글은 빠진다.
+-- ---------------------------------------------------------------- 27일: 추첨
+-- 실행할 때마다 결과가 바뀌므로 한 번만 실행하고 결과를 저장한다. 검토 대기 글은 빠진다.
 -- select w.name, w.text, r.contact
 -- from public.raffle_entries r join public.wishes w on w.id = r.wish_id
--- where w.status = 'approved' order by w.created_at;
+-- where w.status = 'approved' order by random() limit 3;
 
 -- ---------------------------------------------------------------- 31일까지: 연락처 삭제 (방문자에게 약속한 내용)
 -- drop function public.submit_wish_raffle(text, text, text, uuid, text, text, real, real, text);
