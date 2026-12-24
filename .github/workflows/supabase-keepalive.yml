@@ -1,0 +1,23 @@
+name: Supabase keepalive
+
+# 무료 Supabase 프로젝트는 활동이 적으면 정지되므로, 하루 한 번 방명록을 조회한다.
+on:
+  schedule:
+    - cron: "17 3 * * *"   # 매일 12:17 KST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read one guestbook note
+        run: |
+          url=$(sed -n 's/^const SUPABASE_URL = "\([^"]*\)".*/\1/p' christmas/index.html)
+          key=$(sed -n 's/^const SUPABASE_KEY = "\([^"]*\)".*/\1/p' christmas/index.html)
+          curl -sS --fail-with-body --max-time 30 --retry 3 --retry-all-errors \
+            -H "apikey: $key" "$url/rest/v1/wishes?select=id&limit=1"
