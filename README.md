@@ -28,7 +28,7 @@ https://100bee.github.io/
 - `/v1/`, `/orbit/`, `/v3/` — 예전 주소. 앞의 둘은 `/teamwork/`, `/v3/`은 `/particle/`로 이동합니다.
 
 Gravity 외의 디자인은 검색 노출을 막고(`noindex`) 기본 주소를 canonical로 둡니다. 모든 디자인과 책장에는 링크 미리보기용 Open Graph 태그가 있고, 대표 이미지는 `library/previews/`의 각 디자인 캡처입니다(책장은 Gravity 캡처).
-- `/christmas/` — ASCII 크리스마스 트리 토이 프로젝트. 파일 하나(`christmas/index.html`)로 동작하며 빌드 과정이 필요 없습니다. 방명록은 Supabase `wishes` 테이블에 저장돼 모든 방문자가 함께 보고(글쓴이는 자기 글만 삭제 가능, `#admin`으로 로그인한 관리자는 모든 글 삭제 가능), 페이지에 넣은 DejaVu Sans Mono 폰트의 라이선스는 `christmas/FONT-LICENSE.txt`에 있습니다.
+- `/christmas/` — ASCII 크리스마스 트리 토이 프로젝트. 파일 하나(`christmas/index.html`)로 동작하며 빌드 과정이 필요 없습니다. 방명록은 Supabase `wishes` 테이블에 저장돼 모든 방문자가 함께 보고(글쓴이는 자기 글만 삭제 가능, `#admin`으로 로그인한 관리자는 모든 글 삭제 가능), 12월 25일 0시에는 10초 카운트다운과 점등식이 열리고 그날 하루 금색 선물이 놓입니다(`?xmas=1`로 미리 보기). DB를 새로 만들 때는 `christmas/supabase/schema.sql`을, 커피 이벤트 응모(2026-12-26까지)는 `raffle.sql`을 SQL Editor에서 실행합니다. 페이지에 넣은 DejaVu Sans Mono 폰트의 라이선스는 `christmas/FONT-LICENSE.txt`에 있습니다.
 
 ## 실행과 배포 준비
 
