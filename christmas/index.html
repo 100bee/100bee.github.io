@@ -54,8 +54,8 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(-
 #hint { position: absolute; left: 50%; bottom: calc(max(14px, env(safe-area-inset-bottom)) + 66px);
   transform: translateX(-50%); width: max-content; max-width: 92vw; text-align: center; font-size: 14px;
   color: var(--ink); padding: 6px 14px; border-radius: 999px; background: rgba(4, 6, 15, 0.55);
-  pointer-events: none; transition: opacity 0.8s; animation: hint 1s 7s forwards; }
-#hint.gone { opacity: 0; }
+  pointer-events: none; transition: opacity 0.8s, visibility 0s; animation: hint 1s 7s forwards; }
+#hint.gone { opacity: 0; visibility: hidden; transition: opacity 0.8s, visibility 0s 0.8s; }   /* hidden, so Safari stops blurring behind it */
 @keyframes hint { to { opacity: 0; } }
 #stats { position: absolute; left: clamp(14px, 3vw, 28px); bottom: 22px; font: 12px var(--mono);
   color: var(--muted); white-space: pre; pointer-events: none; }
@@ -1764,6 +1764,7 @@ function drop_hit(x, y) {
 // one fortune per visitor. On the 26th everything is back to normal.
 const SHOW = { t0: null, live: false, shots: 0, year: 0 };
 const SHOW_KEY = "xmas100bee.show", GOLD_KEY = "xmas100bee.gift";
+const GOLD_ON = false;              // the golden present is off: phones dropped frames with it on the 25th
 const SHOW_ON = 1.4, SHOW_CLIMB = 2.8, SHOW_UP = SHOW_ON + SHOW_CLIMB, SHOTS = 14;   // seconds; fireworks
 const FORTUNES = [
   "새해에는 미뤄둔 일이 생각보다 쉽게 풀려요.",
@@ -1852,7 +1853,7 @@ function xmas_layer() {
     SHOW.shots++;
     if (MOTION === 1) shooting_star(L.w * (0.1 + 0.8 * Math.random()), 0);
   }
-  if (ready && e > SHOW_UP + 2 && !DROPS.some(g => g.gold)) {
+  if (GOLD_ON && ready && e > SHOW_UP + 2 && !DROPS.some(g => g.gold)) {
     DROPS.push({ gold: true, x: L.cx, y: -40, vx: 0, vy: 0, rot: 0, vr: 0, size: 40, t: S.clock, floor: L.h, landed: -1,
       bounce: 0, col: [rgb(255, 200, 60), rgb(255, 250, 225)] });
     if (kept(GOLD_KEY) === null) show_hint("오늘만 열리는 금색 선물이 트리 앞에 있어요. 눌러보세요!");
@@ -4495,6 +4496,11 @@ function show_note(text, x, y, from = "from @100bee") {
 
 function hide_hint() { HUD.hint.classList.add("gone"); }
 
+function hint_faded() {             // a faded hint is hidden too, and can be shown again later
+  HUD.hint.classList.add("gone");
+  HUD.hint.style.animation = "none";
+}
+
 function show_hint(text) {
   HUD.hint.textContent = text;
   HUD.hint.classList.remove("gone");
@@ -4606,6 +4612,7 @@ async function main() {
   MOTION = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0.3 : 1;
   HUD = { count: document.getElementById("count"), stats: document.getElementById("stats"),
     note: document.getElementById("note"), hint: document.getElementById("hint") };
+  HUD.hint.addEventListener("animationend", hint_faded);
   code_setup(document.getElementById("tree-src").textContent.replace(/^\n/, ""));
   make_tree3d();
   make_gifts3d();
